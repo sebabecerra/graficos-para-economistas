@@ -146,7 +146,7 @@ The line in the centre never moves, and even so the conclusion for the person wh
 - [ ] Are the source and the date of the last figure there?
 - [ ] Can it be read in black and white?
 
-The second part ends here. With what you already know you can do well almost everything that appears in an economic report. What remains are the others, the charts you see, admire and think you could never make: the oil that crosses a strait drawn as a river, a century and a half of the stock market in one figure, six hundred funds joined by lines. The third part is five challenges with charts of that kind. The first returns to a familiar place, the Strait of Hormuz.
+The second part ends here. With what you already know you can do well almost everything that appears in an economic report. What remains are the others, the charts you see, admire and think you could never make: the oil that crosses a strait drawn as a river, a century and a half of the stock market in one figure, six hundred funds joined by lines. The third part is six challenges with charts of that kind. The first returns to a familiar place, the Strait of Hormuz.
 
 ## Exercises
 

@@ -26,9 +26,9 @@ Los primeros cuatro capítulos son los cimientos. Empezamos por la pregunta que 
 
 La segunda parte se ocupa de los datos que un economista usa todos los días. Aprendemos a traerlos desde su fuente y a desconfiar de ellos ([capítulo 5](#from-api-to-chart)), a leer una serie que sube y baja con las estaciones ([capítulo 6](#time-series)), a comparar cosas medidas en unidades distintas ([capítulo 7](#comparing-assets-and-countries)) y a mirar relaciones sin confundirlas con causas ([capítulo 8](#relationships)). El [capítulo 9](#interactivity) pregunta cuándo vale la pena que un gráfico se pueda tocar, y el [capítulo 10](#inflation-fan) dibuja lo que todavía no ocurre.
 
-La tercera parte es un desafío. Son cinco gráficos que se ven difíciles, y lo son: un embudo con el petróleo que cruza Ormuz ([capítulo 11](#oil-funnel)), un histograma hecho de años ([capítulo 12](#histogram-of-years)), una serie con sus episodios anotados ([capítulo 13](#series-with-episodes)), una red de cientos de fondos ([capítulo 14](#fund-network)) y un año contra todos los anteriores ([capítulo 15](#year-against-years)). Vienen de proyectos del autor. En cada uno ves primero el gráfico terminado, intentas resolverlo con pistas y después lo construimos por partes.
+La tercera parte es un desafío. Son seis gráficos que se ven difíciles, y lo son: un embudo con el petróleo que cruza Ormuz ([capítulo 11](#oil-funnel)), un histograma hecho de años ([capítulo 12](#histogram-of-years)), una serie con sus episodios anotados ([capítulo 13](#series-with-episodes)), una red de cientos de fondos ([capítulo 14](#fund-network)), un año contra todos los anteriores ([capítulo 15](#year-against-years)) y una curva de tasas que se da vuelta ([capítulo 16](#yield-curve)). Vienen de proyectos del autor. En cada uno ves primero el gráfico terminado, intentas resolverlo con pistas y después lo construimos por partes.
 
-La última parte trata de lo que pasa después de hacer un buen gráfico: hacer muchos con el mismo estilo, rehacerlos cuando cambian los datos y no revelar lo que no se debe ([capítulo 16](#publish-it-well)). El libro termina con un proyecto en que haces tu propio informe de una página ([capítulo 17](#final-project)).
+La última parte trata de lo que pasa después de hacer un buen gráfico: hacer muchos con el mismo estilo, rehacerlos cuando cambian los datos y no revelar lo que no se debe ([capítulo 17](#publish-it-well)). El libro termina con un proyecto en que haces tu propio informe de una página ([capítulo 18](#final-project)).
 
 Los capítulos están pensados para leerse en orden, porque las ideas y varios datos vuelven. El petróleo que comparamos con las monedas en el capítulo 7, por ejemplo, es el mismo que recorre los estrechos del mapa del capítulo 9. Aun así, si buscas algo puntual puedes entrar directamente ahí.
 
@@ -40,13 +40,13 @@ Las figuras llevan el número de su capítulo, de modo que la figura 3.2 es la s
 
 ## Sobre los datos {-}
 
-La mayoría de las cifras viene de fuentes públicas y cada figura cita la suya. Los capítulos 2, 4, 10, 12, 13 y 14 y una sección del 16 usan datos simulados, parecidos a los reales, y lo dicen. Los bancos, fondos y empresas de esos datos son inventados. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
+La mayoría de las cifras viene de fuentes públicas y cada figura cita la suya. Los capítulos 2, 4, 10, 12, 13, 14 y 16 y una sección del 17 usan datos simulados, parecidos a los reales, y lo dicen. Los bancos, fondos y empresas de esos datos son inventados. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
 
 Puedes leer el libro completo aquí y usar su código para aprender. Todo está en el [repositorio de GitHub](https://github.com/sebabecerra/graficos-para-economistas). El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
 
 ## Qué está listo {-}
 
-Los diecisiete capítulos están completos. El libro se sigue corrigiendo con lo que encuentran sus lectores.
+Los dieciocho capítulos están completos. El libro se sigue corrigiendo con lo que encuentran sus lectores.
 
 ## Comentarios y errores {-}
 

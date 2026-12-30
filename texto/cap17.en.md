@@ -1,130 +1,163 @@
-# Final project {#final-project}
+# Publish it well {#publish-it-well}
 
-This chapter does not teach a new technique. It asks for something you may not have done yet, a complete report of your own. It is **one page** long, and not for convenience. On one page there is nowhere to hide a chart that adds nothing.
+In 2010 two Harvard economists, Carmen Reinhart and Kenneth Rogoff, published a short paper with a result that was easy to remember. When a country's debt goes above 90% of its output, average growth turns negative, −0.1%. The figure was quoted in parliaments and ministries during the austerity years that followed the crisis.
 
-This is the result we are aiming for. It is made only with data that have already appeared in the book.
+Three years later Thomas Herndon, a doctoral student at the University of Massachusetts, tried to repeat the calculation and could not. He asked the authors for the spreadsheet and they sent it. Inside was an averaging formula that stopped too early and left five countries out. With his professors Michael Ash and Robert Pollin he also found differences in which years had been included and in how they were weighted. With their corrections, growth above the threshold was 2.2%. Reinhart and Rogoff acknowledged the spreadsheet error and rejected the other criticisms.
 
-[[pagina|A one-page report, generated entirely by a program.]]
+The underlying debate went on. What matters to us is something else. **Nobody looking at the result could see the flaw**, and it was found only because someone was able to redo the work. This chapter is about what happens between a good chart and a published chart. There are three problems: making many charts look like the work of one hand, being able to redo a report without copying anything, and keeping in what should not go out.
 
-Yours does not have to look like it. It can be about your town, your degree, a football team or the price of bread. It has to meet three conditions: it answers a question, it can be rebuilt with a single command, and someone who never studied economics understands it.
+## A style that lives in code
 
-## The question
+At first, the BBC data team adjusted every chart made in R by hand to take it from the look of the program to the look of the broadcaster. They solved it with a function. Today anyone on the team makes a chart, adds one line and gets the house style. Many institutions still have the opposite, a forty-page PDF saying which blue to use that nobody opens.
 
-Almost everyone starts from the data they have at hand, and the result is a collection of unrelated charts. Start from a question somebody cares about. Ours was: *oil rose a lot in 2026, how unusual was that and what was it connected to?*
-
-A good question for a project like this is easy to recognise. It can be written in one line, its answer could go either way, and there are public data to settle it. "The Chilean economy" is not a question. "Did rents rise more than wages?" is.
-
-Before writing any code, also write down **what answer you expect**. At the end it will tell you whether you learned something.
-
-## Three messages
-
-Three ideas fit on a page. Write them as full sentences, with a verb, before you draw. They are the titles of your charts. These were ours.
-
-1. No year had started like this since 1988.
-2. Inflation in Chile left the range.
-3. The exposed shipping passage was one of the largest in the world.
-
-Now run the test that saves the most reports. Read only the three sentences, in order. Do they tell something? Is one of them unnecessary? While building this page we left out the dollar in reais and in yen, which has an interesting chart in chapter 15 and does not help answer this question. Removing a chart that took work hurts, and it almost always improves the page.
-
-## The data, and the figures apart
-
-Each message needs its source. Write down where each file comes from, up to what date it runs and whether you may publish it.
+Ours fits on one screen.
 
 <<datos>>
 
-Then comes a step that saves many errors. We compute **in a single place** every figure that will appear on the page. The rest of the program takes them from there, and if something looks odd you know where to look.
+<<estilo>>
 
-<<cifras>>
+Look at what it takes. There is one type size, `base`, and all the others are computed from it. We will see why in a moment.
 
-The average price went from 69 to 96 dollars. That backs the word "expensive" in the headline. A headline is a claim too, and it needs its number even if it does not show it.
+<<comparar>>
 
-Two sentences remain to be checked, the ones that say "more than" and "the highest since".
+[[estilo|Above, the charts as the program draws them. Below, the same ones with the style function.]]
 
-<<comprobar>>
+None of the lower charts in figure {f:estilo} is a masterpiece. But they look like parts of the same report, and a reader who learned to read the first already knows how to read the second. That is what a style buys, **fewer things to learn on each page**.
 
-In no previous year had Brent risen more than 72.4% within the first 66 trading days, and in 2026 it reached 125%. The last time inflation stood at 4.8% or more was March 2025. Both sentences hold.
+A good style function decides what repeats, such as type, colours, lines and the position of the title. It does not decide what changes, which is the form, the title and what to highlight. If you find yourself adding options for every odd case, leave it as it was and fix the odd case separately.
 
-## The page
+### One chart, two sizes {-}
 
-Paper first. Draw a rectangle and divide the space according to how much each message matters. In ours the first takes almost half and the other two share what is left. The three large figures at the top are for someone who will look for only five seconds.
+The same chart goes into the report and into the presentation. The usual thing is to copy it from one and stretch it in the other.
 
-In code, first the parts that repeat.
+[[lamina|The same chart on a projector, with two type sizes.]]
 
-<<piezas>>
+The slide on the left uses the report's type. On paper it was easy to read, because paper is forty centimetres away. The one on the right can be read from the back row. Since everything in the function depends on `base`, it is enough to say where the chart will be used.
 
-And then the assembly. It is long, but there is nothing in it we have not seen: the grey lines from chapter 15, the target band from chapter 10 and the bars from chapter 3.
+<<medidas>>
 
-<<pagina>>
+The numbers are a starting point. The real test is to project the slide and stand at the back of the room.
 
-Colours do a job here. Orange is oil, blue is inflation and black is Hormuz, both in the figure at the top and in its chart below. The reader joins the two parts without reading a legend.
+## A report that writes itself
 
-Look at the footnote. It says that oil and inflation are shown *together, not as cause and effect*. Putting two charts on the same page suggests that one explains the other. That may be true, because oil moves the price of petrol. But this report does not prove it, and Chilean inflation also depends on the dollar, on food and on demand. The honest thing is to say so right there.
+It is the night before publication and a figure changes. The chart has to be redone, and so does the sentence in the second paragraph that mentions it, and the summary, and slide seven. Most errors in reports are born there, in a number that was copied by hand and went stale.
+
+The solution is never to copy. If the chart comes from the data, the sentence can too.
+
+<<parrafo>>
+
+The function has more to do with writing than with programming. Someone had to think about which words fit when inflation is above the target, below it or exactly on it, and when it is worth saying "the highest since". Let us try it with a different figure and with the report from four months earlier.
+
+<<cambio>>
+
+The number changed and "above" became "below". With a sentence written by hand, the number gets corrected and the word stays.
+
+Do not write the whole report like this. It works for what repeats every month. The interpretation, the *why* and the *what it means*, is written by a person, and afresh each time.
+
+### The document {-}
+
+[Quarto](https://quarto.org) is a free program that combines text and code and produces a PDF, a Word file or a web page. The file is plain text. The paragraph above would look like this:
+
+<pre class="sourceCode"><code>---
+title: "Monthly price report"
+format: pdf
+---
+&#8203;
+&#96;&#96;&#96;{python}
+&#35;| echo: false
+from report import cpi, paragraph, line_chart, check
+assert check(cpi, "2026-11-01") == "Data are up to date"
+&#96;&#96;&#96;
+&#8203;
+&#96;{python} paragraph(cpi)&#96;
+&#8203;
+&#96;&#96;&#96;{python}
+&#35;| echo: false
+line_chart()
+&#96;&#96;&#96;</code></pre>
+
+Here `report.py` would be a file of yours with the functions from this chapter. In R you write the same, changing `{python}` to `{r}`. When the new figure arrives you build the document again and everything changes together. This book is made with the same idea: no result you see below a block of code was copied by hand.
+
+### Make it stop when something is wrong {-}
+
+Automation has a danger. A report that builds itself also builds itself from bad data. That is why a check comes before the first chart.
+
+<<revisar>>
+
+The first line is the real series. The second is a copy damaged on purpose, with a month missing, 48% inflation and the wrong cut-off date. A spreadsheet would have drawn it without complaint. This function stops it and says why. The cut-off date looks like a detail, and it is the one that catches the most common error, publishing the December report with November data.
+
+## What you cannot show
+
+People who work at a central bank, a regulator or a statistics office see data on firms and people by name. They may publish totals and never individual cases. It sounds easy: add up sales by sector and that is it.
 
 ::: {.aviso}
-**The page has a flaw we left in on purpose.** The figures change by themselves when new data arrive, but "7 April", "March 2025" and "in February" are written by hand in the text. Next month they could be false. With the functions from [chapter 16](#publish-it-well) you know how to fix it, and that is the first exercise.
+**The thirty firms in this section are invented.** It is the only way to show a confidentiality error without committing one.
 :::
 
-## The review
+[[secreto|Sales by sector, before and after grouping.]]
 
-Before showing it, review it yourself with this table. It gathers what matters from the lists in every chapter. Give each row 0 to 2 points.
+The upper chart names nobody and gives several firms away. There are two ports. The manager of one knows its own sales, 172, subtracts them from the total of 412 and gets the competitor's, 240, with no error at all. In energy there are three firms, which looks better. But one is huge. The second subtracts its own 61 and reaches 948, when the true figure is 910. It is off by 4%.
 
-| | 0 | 1 | 2 |
-|:--|:--|:--|:--|
-| **Message** | Titles name topics | Some make a claim | All three read in a row and tell something |
-| **Form** | The chart closest to hand | It works | It is the one that best answers *that* question |
-| **Data** | No source or no date | With a source | With source, cut-off date and permission |
-| **Honesty** | Suggests more than it proves | Correct if read carefully | Says what is not known |
-| **Reading** | It has to be explained | Understood with effort | Understood on its own, in black and white too |
-| **Code** | There are manual steps | Runs on my computer | Runs on someone else's |
+So counting firms is not enough. You have to put yourself in the place of the second largest and ask how close it could get.
 
-With 9 points or more, publish it. If any row has a zero, fix that one before improving the others.
+<<secreto>>
 
-Then comes the review you cannot do. Give the page to someone who is not an economist, wait a minute, take it away and ask what it said. What they tell you is your report. What you thought you had written no longer matters.
+The error column says by what percentage that competitor would miss. Here we ask for two things before publishing, at least four firms and an error of 20% or more. These thresholds are examples. Each office sets its own, and many do not disclose them. Statistics offices call these tests the *frequency rule* and the *p% rule*.
 
-## Five minutes
+What if we delete the two orange bars? Do the subtraction. If the total for the economy, 4,264, was published anywhere, someone can take away the four visible sectors and get the sum of the two hidden ones. With a single sector deleted they would have the exact figure. **A hidden number that can be calculated is not hidden.**
 
-Sooner or later you will have to present it. A simple order helps.
+The cleanest way out is to group.
 
-1. **The answer**, in the first sentence. "The year started like no other in almost four decades of data."
-2. **How to read** the main chart, before saying what it shows. "Each grey line is a year. The orange one is this one."
-3. **The evidence**, one chart per message, one minute each.
-4. **What we do not know.** Said by you, it sounds serious. Said by someone in the audience, it does not.
-5. **What would change** the conclusion, or what to watch next month.
+<<agrupar>>
 
-Do not read the slide aloud. The audience reads it faster than you do.
+<<barras>>
 
-## Before you hand it in
+Some detail was lost, and now it can be published. The new group has five firms, and the second largest would be off by almost 30%. The note should say that two sectors go together and why. Readers understand, and nobody thinks something was hidden for convenience.
 
-- [ ] Does the question fit on one line?
-- [ ] Does each chart answer a part of it, with none left over?
-- [ ] Do all the figures on the page come from the same place?
-- [ ] Did I check every "more than", "never" and "since"?
-- [ ] Can the page be rebuilt with a single command?
-- [ ] Did someone who is not an economist tell me the three messages?
+The same care applies to maps with one dot per firm, averages of small groups and charts where an extreme case can be seen. It also applies to files: a chart pasted into a presentation sometimes carries the whole spreadsheet inside.
 
-## To finish
+## Having permission
 
-We began this book by saying that a chart is an argument. We have seen lines, dots, maps, fans, funnels and networks, and none of them was the important part. What repeated itself in every chapter was a way of working. First the question. Then the form that answers it, the calculation that checks the title, and the care to say what is not known.
+Being able to download a dataset does not mean you can publish it again. While preparing this book we met three different situations.
 
-Programs will change. Much of the code in these pages will be written differently in a few years, or a machine will write it. Deciding what is worth showing, and answering for it, will still be your job.
+- Chile's National Statistics Institute allows its data to be reused if it is cited and if anything derived from them is shared under the same licence. They are included.
+- The Central Bank of Chile requires permission to distribute its material. We did not need it to teach a method, and so the rate in [chapter 4](#setting-up-the-workshop) and the projections in [chapter 10](#inflation-fan) are invented.
+- Data from the EIA, part of the US government, are in the public domain. We cite them anyway, because the citation is for the reader and not for the lawyer.
 
-Now close the book and make one.
+When there is no permission, one path remains, the one we used in chapters 4, 10, 12, 13 and 14: simulate data with the same shape and say so in the figure itself. It works for teaching a method. It does not work for claiming anything about the world.
+
+## Before you publish
+
+- [ ] Can someone else redo everything with what I hand over?
+- [ ] Does every number in the text come from code?
+- [ ] Does the report stop if the data arrive incomplete or late?
+- [ ] Is the cut-off date in plain view?
+- [ ] Can it be read from the back of the room, if it is a slide?
+- [ ] Could anyone work out a firm's or a person's figure by subtracting?
+- [ ] Do I have permission to publish every dataset, and did I cite them all?
+- [ ] Has someone who did not make it read it?
+
+The last one is the cheapest, and it finds the most errors. What remains is to use all of this together and without a guide. In the next chapter, the report is yours.
 
 ## Exercises
 
-1. Change the messages of the three figures so that the dates also come from the data. Test it by removing the last month of inflation.
-2. Make a second version of the page with half the elements. Which one does a friend prefer?
-3. Write the same report for a twelve-year-old. Which chart survives?
-4. **The project.** Hand in a folder with the data, a program, the page and a text file with the question, the sources and what you could not find out. Ask someone else to run it without help.
+1. Apply `house_style` to three old charts of yours. Note what had to be fixed by hand in each. Does anything repeat, so that it should be in the function?
+2. Add to `paragraph` the case where inflation has risen for three months in a row. Which sentence fits?
+3. Write one more test for `check`, the one that would have caught an error you have already made.
+4. With the data in `firms.csv`:
+    a. Add transport to the group as well. How much does the error change? What is lost?
+    b. Raise the threshold from 20% to 35%. Which groupings still comply?
+5. Harder: suppose the total by sector is published and so is the total by region. How could someone combine the two tables to uncover a firm?
 
 ## Further reading
 
-Two books to keep close when this one falls short. The first is about telling stories with data at work, and the second is the clearest reference we know on what makes a chart good. Schwabish wrote his article with economists in mind.
+The paper by Herndon, Ash and Pollin reads well without any macroeconomics and is the best defence there is of handing over your code. The guide by Australia's statistics office explains the confidentiality rules with short examples.
 
-- Knaflic, C. N. (2015). *Storytelling with Data*. Wiley.
-- Schwabish, J. A. (2014). [An Economist's Guide to Visualizing Data](https://doi.org/10.1257/jep.28.1.209). *Journal of Economic Perspectives*, 28(1).
-- Wilke, C. O. (2019). [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/). O'Reilly.
+- Australian Bureau of Statistics. [Treating aggregate data](https://www.abs.gov.au/about/data-services/data-confidentiality-guide/treating-aggregate-data).
+- BBC Visual and Data Journalism. [How the BBC Visual and Data Journalism team works with graphics in R](https://medium.com/bbc-visual-and-data-journalism/how-the-bbc-visual-and-data-journalism-team-works-with-graphics-in-r-ed0b35693535).
+- Herndon, T., Ash, M. and Pollin, R. (2014). [Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff](https://doi.org/10.1093/cje/bet075). *Cambridge Journal of Economics*, 38(2).
+- Wickham, H. (2010). [A Layered Grammar of Graphics](https://doi.org/10.1198/jcgs.2009.07098). *Journal of Computational and Graphical Statistics*, 19(1).
 
-**Data.** Oil and passages: EIA. Inflation: INE.
+**Data.** Inflation: INE. Oil: EIA. Firms: simulated for this book with [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py).
 
-Full code: [ch17.R](code/ch17.R) and [ch17.py](code/ch17.py). Data: [daily_prices.csv](data/daily_prices.csv), [cpi_chile.csv](data/cpi_chile.csv) and [chokepoints.csv](data/chokepoints.csv).
+Full code: [ch17.R](code/ch17.R) and [ch17.py](code/ch17.py). Data: [cpi_chile.csv](data/cpi_chile.csv), [daily_prices.csv](data/daily_prices.csv) and [firms.csv](data/firms.csv).

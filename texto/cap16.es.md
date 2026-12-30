@@ -1,163 +1,189 @@
-# Publicar bien {#publish-it-well}
+# El desafío de la curva que se da vuelta {#yield-curve}
 
-En 2010 dos economistas de Harvard, Carmen Reinhart y Kenneth Rogoff, publicaron un artículo corto con un resultado fácil de recordar. Cuando la deuda de un país pasa de 90% de su producto, el crecimiento promedio se vuelve negativo, −0,1%. La cifra se citó en parlamentos y ministerios durante los años de ajuste que vinieron después de la crisis.
+El 14 de agosto de 2019, el índice Dow Jones cayó 800 puntos, su mayor baja en lo que iba del año. Dos semanas antes la Reserva Federal había bajado las tasas, una medida que suele alegrar a la bolsa. Lo que asustó al mercado fue un cruce de líneas. Por un momento, prestarle al gobierno de Estados Unidos a diez años pagó menos que prestarle a dos, algo que no pasaba desde 2007.
 
-Tres años más tarde Thomas Herndon, un estudiante de doctorado de la Universidad de Massachusetts, trató de repetir el cálculo y no pudo. Les pidió la planilla a los autores, que se la mandaron. Adentro había una fórmula de promedio que terminaba antes de tiempo y dejaba fuera a cinco países. Junto con sus profesores Michael Ash y Robert Pollin encontró además diferencias en qué años se habían incluido y en cómo se ponderaban. Con sus correcciones, el crecimiento sobre el umbral era de 2,2%. Reinhart y Rogoff reconocieron el error de la planilla y rechazaron las otras críticas.
+Lo normal es lo contrario. Quien presta su plata por más tiempo suele pedir más. Si se dibuja la tasa de interés según el plazo del préstamo, sale una línea que sube, y se la llama **curva de rendimiento** o *yield curve*. En los años ochenta, Campbell Harvey mostró en su tesis doctoral que en Estados Unidos esa curva se daba vuelta antes de las recesiones. Desde entonces hay gente que la mira todas las mañanas.
 
-El debate de fondo siguió. Para nosotros importa otra cosa. **Nadie que mirara el resultado podía ver la falla**, y se descubrió solo porque alguien pudo rehacer el trabajo. Este capítulo trata de lo que pasa entre un buen gráfico y un gráfico publicado. Son tres problemas: que muchos gráficos parezcan de la misma mano, que un informe se pueda rehacer sin copiar nada y que no salga lo que no debía salir.
+[[final|Tres curvas, lo que cada una espera del futuro y veinte años en un solo mapa.]]
 
-## Un estilo que vive en el código
+La figura {f:final} viene de un proyecto del autor, un [terminal que estima curvas de tasas en el navegador](https://sebabecerra.github.io/yield_curve/). Se lee de arriba hacia abajo. Primero tres momentos, después lo que cada uno dice del futuro y al final la historia completa. El desafío es llegar hasta ahí partiendo de una tabla de nueve columnas.
 
-Al principio, el equipo de datos de la BBC ajustaba a mano cada gráfico hecho en R para llevarlo del aspecto del programa al de la cadena. Lo resolvió con una función. Hoy cualquiera del equipo hace su gráfico, agrega una línea y queda con el estilo de la casa. Muchas instituciones todavía tienen lo contrario, un PDF de cuarenta páginas que dice qué azul usar y que nadie abre.
+::: {.aviso}
+**Estos datos son simulados.** Son 240 meses de un país inventado, con tasas de tamaño y ruido parecidos a los reales. Las construimos sumando tres movimientos lentos y un error al azar en cada plazo. Por eso el modelo de este capítulo calza tan bien. Con datos de verdad calza un poco peor.
+:::
 
-La nuestra cabe en una pantalla.
+## Qué lo hace difícil
+
+1. **Hay pocos puntos y se quiere una curva.** El mercado muestra nueve plazos, y alguien va a preguntar por la tasa a siete años.
+2. **El eje engaña.** Entre 1 y 3 meses hay dos meses. Entre 5 y 10 años hay sesenta. En la tabla son columnas vecinas.
+3. **Unir los puntos no basta.** Dos curvas que se ven iguales pueden esperar futuros muy distintos.
+4. **La curva se mueve.** Cada mes hay una nueva, y doscientas cuarenta líneas encima no se pueden leer.
+
+## Inténtalo primero
+
+Mira de nuevo la figura {f:final}. ¿Cómo harías pasar una línea por esos puntos sin decidir a mano cada tramo? ¿Y cómo mostrarías veinte años sin hacer una película?
+
+<details>
+<summary>Pista 1: ¿cuántas formas distintas ves?</summary>
+
+Una curva puede estar más arriba o más abajo, más o menos inclinada, y puede tener una joroba al medio. Con esas tres cosas se describe casi todo lo que hace.
+
+</details>
+
+<details>
+<summary>Pista 2: ¿cómo se convierte eso en una cuenta?</summary>
+
+Si cada forma es una función fija del plazo, la curva es una suma de tres columnas con distinto peso. Encontrar los pesos es una regresión con nueve datos.
+
+</details>
+
+<details>
+<summary>Pista 3: ¿y los veinte años?</summary>
+
+Una curva mirada desde arriba, con color en lugar de altura, ocupa una franja muy delgada. Caben doscientas cuarenta, una al lado de la otra.
+
+</details>
+
+## Nueve líneas que cuentan lo mismo
+
+Cada fila es un mes y cada columna un plazo, en meses. Miremos los tres momentos del gráfico final.
 
 <<datos>>
 
-<<estilo>>
+Hoy, en el mes 240, prestar a 1 mes paga 4,34% y a 10 años 5,60%. En el mes 209 era al revés, 9,05 contra 5,41%.
 
-Fíjate en lo que recibe. Hay un tamaño de letra, `base`, y todos los demás se calculan a partir de él. En un momento veremos por qué.
+El primer impulso es dibujar las nueve columnas en el tiempo.
 
-<<comparar>>
+<<crudo>>
 
-[[estilo|Arriba, los gráficos como salen del programa. Abajo, los mismos con la función de estilo.]]
+[[crudo|Las nueve tasas mes a mes.]]
 
-En la figura {f:estilo} ningún gráfico de abajo es una obra maestra. Pero parecen parte del mismo informe, y el lector que aprendió a leer el primero ya sabe leer el segundo. Eso es lo que compra un estilo, **menos cosas que aprender en cada página**.
+La figura {f:crudo} muestra que las tasas suben y bajan juntas, y se intuye que a veces cambia el orden de los colores. Ese cambio de orden es la noticia, y el lector tiene que descubrirlo entre nueve líneas. El problema es que la pregunta trata del plazo, y el plazo quedó escondido en la leyenda. Hay que llevarlo al eje.
 
-Una buena función de estilo decide lo que se repite, como letras, colores, líneas y la posición del título. No decide lo que cambia, que es la forma, el título y qué se destaca. Si empiezas a agregarle opciones para cada caso raro, déjala como estaba y arregla el caso raro aparte.
+## El plazo es un número
 
-### Un gráfico, dos tamaños {-}
+Tomamos un solo mes, el 170, y ponemos el plazo en el eje horizontal. Hay dos maneras.
 
-El mismo gráfico va al informe y a la presentación. Lo habitual es copiarlo de uno y estirarlo en la otra.
+<<eje>>
 
-[[lamina|El mismo gráfico proyectado, con dos tamaños de letra.]]
+[[eje|Los mismos nueve datos con dos ejes.]]
 
-La lámina de la izquierda usa la letra del informe. En el papel se leía muy bien, porque el papel está a cuarenta centímetros. La de la derecha se lee desde la última fila. Como en la función todo depende de `base`, alcanza con decir dónde se va a usar.
+A la izquierda de la figura {f:eje}, el programa recibió los plazos como etiquetas y los puso a la misma distancia. La curva parece casi una recta. A la derecha están donde corresponde, y se ve que la tasa sube rápido al comienzo y después se aplana. Es la forma verdadera. Las planillas de cálculo hacen lo primero sin avisar cuando se pide un gráfico de líneas.
 
-<<medidas>>
+Queda un hueco grande entre 60 y 120 meses. La recta que lo cruza es una suposición, y no la hicimos nosotros. La hizo el programa.
 
-Los números son un punto de partida. La prueba verdadera es proyectar la lámina y pararse al fondo de la sala.
+## Tres piezas
 
-## Un informe que se escribe solo
+En 1987 Charles Nelson y Andrew Siegel propusieron una forma de llenar los huecos con muy poco. Toda curva es la suma de tres piezas, cada una con su peso:
 
-Es la noche antes de publicar y cambia un dato. Hay que rehacer el gráfico, y también la frase del segundo párrafo que lo menciona, y el resumen, y la lámina siete. Casi todos los errores de los informes nacen ahí, en una cifra que se copió a mano y quedó vieja.
+$$y(\tau) = \beta_1 + \beta_2 \, \frac{1 - e^{-\lambda \tau}}{\lambda \tau} + \beta_3 \left( \frac{1 - e^{-\lambda \tau}}{\lambda \tau} - e^{-\lambda \tau} \right)$$
 
-La solución es no copiar nunca. Si el gráfico sale del dato, la frase también puede.
+Aquí $\tau$ es el plazo en meses, $y(\tau)$ la tasa a ese plazo y $\lambda$ un número que decide dónde va la joroba. La fórmula asusta más que el dibujo.
 
-<<parrafo>>
+<<cargas>>
 
-La función tiene más que ver con escribir que con programar. Alguien tuvo que pensar qué palabras corresponden cuando la inflación está sobre la meta, bajo ella o justo en ella, y cuándo vale la pena decir "la más alta desde". Probémosla con un dato distinto y con el informe de cuatro meses atrás.
+<<piezas>>
 
-<<cambio>>
+[[piezas|Las tres piezas del modelo.]]
 
-El número cambió y el "por encima" pasó a ser "por debajo". Con una frase escrita a mano, el número se corrige y la palabra se queda.
+En la figura {f:piezas}, la primera pieza vale lo mismo en todos los plazos. Si crece, la curva entera sube, y por eso se la llama **nivel**. La segunda pesa mucho en los plazos cortos y casi nada en los largos, así que inclina la curva. Es la **pendiente**. La tercera pesa sobre todo en el medio y hace la joroba. Es la **curvatura**.
 
-No escribas así todo el informe. Sirve para lo que se repite todos los meses. La interpretación, el *por qué* y el *qué significa*, la escribe una persona, y cada vez de nuevo.
+El valor $\lambda = 0{,}0609$ viene de Diebold y Li, que lo eligieron para que la joroba quede en los 30 meses. Podríamos estimarlo cada mes. Dejarlo fijo hace que las piezas sean siempre las mismas y que los tres pesos se puedan comparar entre fechas.
 
-### El documento {-}
+Con las piezas fijas, buscar los pesos es una regresión común.
 
-[Quarto](https://quarto.org) es un programa gratuito que junta texto y código, y entrega un PDF, un Word o una página web. El archivo es un texto común. El párrafo de arriba quedaría así:
+<<ajuste>>
 
-<pre class="sourceCode"><code>---
-title: "Informe mensual de precios"
-format: pdf
----
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-from informe import ipc, parrafo, linea, revisar
-assert revisar(ipc, "2026-11-01") == "Datos al día"
-&#96;&#96;&#96;
-&#8203;
-&#96;{python} parrafo(ipc)&#96;
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-linea()
-&#96;&#96;&#96;</code></pre>
+Cada mes de nueve datos quedó resumido en tres números. La pendiente tiene un signo que confunde: es **negativa cuando la curva sube**, porque resta en los plazos cortos. En el mes 209 vale 3,72, positiva, y la curva está al revés. El error típico es de 0,05 puntos y el peor de los 2.160 datos se equivoca en 0,23.
 
-Aquí `informe.py` sería un archivo tuyo con las funciones de este capítulo. En R se escribe igual, cambiando `{python}` por `{r}`. Cuando llega el dato nuevo se vuelve a generar el documento y todo cambia junto. Este libro está hecho con la misma idea: ningún resultado que ves debajo de un código fue copiado a mano.
+## ¿Por qué no pasar por todos los puntos?
 
-### Que se detenga cuando algo está mal {-}
+Un error de cero suena mejor que uno de 0,05. Existe una herramienta para eso, el **spline cúbico**, que une los puntos con curvas suaves y no falla ninguno. El terminal original ofrece las dos cosas. Para elegir hay que preguntarle a cada curva qué espera del futuro.
 
-Automatizar tiene un peligro. Un informe que se arma solo también se arma solo con datos malos. Por eso, antes del primer gráfico, va una revisión.
+Si un préstamo a un año paga 4% y uno a dos años paga 5%, el segundo año tiene que pagar cerca de 6% para que las cuentas cuadren. Nadie firmó ese 6%, pero está adentro de las otras dos tasas. Se llama **tasa forward**, y se puede calcular para cualquier momento hacia adelante.
 
-<<revisar>>
+<<forward>>
 
-La primera línea es la serie de verdad. La segunda es una copia estropeada a propósito, sin un mes, con un 48% de inflación y con el cierre equivocado. Una planilla la habría dibujado sin protestar. Esta función la detiene y dice por qué. La fecha de cierre parece un detalle, y es la que atrapa el error más común, publicar el informe de diciembre con los datos de noviembre.
+[[forward|La misma información ajustada de dos maneras.]]
 
-## Lo que no se puede mostrar
+En el panel izquierdo de la figura {f:forward} las dos curvas casi se tapan. En el derecho parecen de países distintos. Según el spline, la tasa sube a 6,1% en menos de cuatro años, a los cinco baja a 5,1% y termina en 7,1%. No hay ninguna historia detrás de ese vaivén. Es el ruido de cada punto, que la forward multiplica porque depende de la inclinación de la curva y no de su altura.
 
-Quien trabaja en un banco central, un regulador o una oficina de estadísticas ve datos de empresas y personas con nombre. Puede publicar totales y nunca los casos. Parece fácil: se suman las ventas por sector y listo.
+Nelson y Siegel fallan por poco en cada punto y a cambio cuentan un futuro creíble. **Pasar por todos los puntos es obedecer también al error.** La lección sirve para cualquier línea suave que dibujes sobre datos con ruido.
 
-::: {.aviso}
-**Las treinta empresas de esta sección son inventadas.** Es la única manera de mostrar un error de confidencialidad sin cometerlo.
-:::
+## Comprobar el título
 
-[[secreto|Ventas por sector, antes y después de agrupar.]]
+Antes de dibujar el gráfico final hay que saber qué dice. Restamos la tasa a 1 mes de la tasa a 10 años y contamos los meses seguidos en que el resultado es negativo.
 
-El gráfico de arriba no nombra a nadie y revela a varias. Hay dos puertos. El gerente de uno conoce sus propias ventas, 172, las resta del total de 412 y obtiene las de su competencia, 240, sin error alguno. En energía hay tres empresas, lo que parece mejor. Pero una es enorme. La segunda resta lo suyo, 61, y llega a 948, cuando la cifra verdadera es 910. Se equivoca en un 4%.
+<<titulo>>
 
-Entonces no basta con contar empresas. Hay que ponerse en el lugar del segundo más grande y preguntar cuánto podría acercarse.
+Hubo dos episodios, uno de 25 meses y otro de 37, que terminó en el mes 225. El peor momento fue el 209, con 3,64 puntos de diferencia. Hoy la diferencia es de 1,26 a favor del plazo largo. El título sale de ahí, y usa la tasa observada, no la del modelo.
 
-<<secreto>>
+## Todo junto
 
-La columna del error dice en qué porcentaje se equivocaría ese competidor. Aquí pedimos dos cosas para publicar, al menos cuatro empresas y un error de 20% o más. Son umbrales de ejemplo. Cada oficina fija los suyos, y muchas no los hacen públicos. Las oficinas de estadística llaman a estas pruebas *regla de frecuencia* y *regla p%*.
+<<final>>
 
-¿Y si borramos las dos barras de color naranja? Haz la resta. Si en alguna parte se publicó el total de la economía, 4.264, alguien puede quitarle los cuatro sectores visibles y obtener la suma de los dos escondidos. Con un solo sector borrado tendría la cifra exacta. **Un dato oculto que se puede calcular no está oculto.**
+Los colores hacen un solo trabajo en toda la figura. El ámbar es hoy, el blanco es la curva al revés y el azul la empinada. Las mismas tres marcas aparecen sobre el mapa, y el lector puede ubicar cada curva en su mes sin leer una leyenda.
 
-La salida más limpia es agrupar.
+El mapa es la curva vista desde arriba. Cada columna es un mes, la altura es el plazo y la claridad es la tasa. Con un solo tono de oscuro a claro basta, porque la tasa es una magnitud, como vimos en el [capítulo 2](#how-the-eye-reads). Una columna normal se aclara hacia arriba. En los dos episodios pasa lo contrario, y el brillo se junta abajo. La franja blanca lo confirma para quien no lo note.
 
-<<agrupar>>
+No esperes leer una tasa exacta en el mapa. Para eso están los paneles de arriba. El mapa contesta cuántas veces pasó, cuánto duró y si lo de hoy se parece a algo.
 
-<<barras>>
+## La película
 
-Se perdió detalle y ahora se puede publicar. El grupo nuevo tiene cinco empresas, y la segunda más grande se equivocaría en casi 30%. La nota debería decir que dos sectores van juntos y por qué. El lector lo entiende, y así nadie cree que se escondió algo por conveniencia.
+El proyecto original tiene además una animación con todas las fechas. En papel no se puede, y en la pantalla sirve para una cosa muy concreta, que es ver *cómo* se da vuelta la curva. Mueve el control o pon la película desde el mes 176.
 
-El mismo cuidado vale para los mapas con un punto por empresa, los promedios de grupos chicos y los gráficos donde se ve un caso extremo. También para los archivos: un gráfico pegado en una presentación a veces lleva la planilla completa adentro.
+<div class="curva-viva"></div>
 
-## Tener permiso
+Fíjate en qué extremo se mueve más. El plazo largo se mueve mucho menos. El corto sube y baja como si la curva fuera una regla sujeta por la punta. La curva no se da vuelta porque caigan las tasas largas, sino porque las cortas suben hasta pasarlas. Las líneas tenues son los doce meses anteriores.
 
-Que un dato se pueda descargar no significa que se pueda volver a publicar. Al preparar este libro encontramos tres situaciones distintas.
+## ¿Esto anuncia una recesión?
 
-- El Instituto Nacional de Estadísticas de Chile permite reutilizar sus datos si se lo cita y si lo derivado se comparte con la misma licencia. Van incluidos.
-- El Banco Central de Chile pide autorización para distribuir su material. No la necesitábamos para enseñar un método, y por eso la tasa del [capítulo 4](#setting-up-the-workshop) y las proyecciones del [capítulo 10](#inflation-fan) son inventadas.
-- Los datos de la EIA, del gobierno de Estados Unidos, son de dominio público. Se citan igual, porque la cita es para el lector y no para el abogado.
+En nuestro país inventado, no. No le pusimos recesiones, y una curva al revés no anuncia nada.
 
-Cuando no hay permiso queda un camino que usamos en los capítulos 4, 10, 12, 13 y 14, simular datos con la misma forma y decirlo en la propia figura. Sirve para enseñar un método. No sirve para afirmar nada sobre el mundo.
+En el mundo real la relación existe y se ha estudiado mucho para Estados Unidos. Aun así, el gráfico no la muestra. Después de aquel agosto de 2019 hubo una recesión, que empezó en febrero de 2020 y la trajo una pandemia. ¿Cuenta como acierto? Depende de a quién le preguntes, y el gráfico no puede decidirlo.
 
-## Antes de publicar
+Lo que sí puedes escribir debajo es lo que la curva contiene. En el mes 209 las tasas forward bajaban de casi 9% a cerca de 5% en dos años. Eso dice que quienes prestaban a plazos largos aceptaban tasas mucho más bajas que las de ese día. Una parte es lo que esperan y otra es lo que cobran por el riesgo de esperar. Separarlas exige otro modelo.
 
-- [ ] ¿Otra persona puede rehacer todo con lo que le entrego?
-- [ ] ¿Cada número del texto sale del código?
-- [ ] ¿El informe se detiene si los datos llegan incompletos o atrasados?
-- [ ] ¿La fecha de cierre está a la vista?
-- [ ] ¿Se lee desde el fondo de la sala, si es una lámina?
-- [ ] ¿Alguien podría deducir el dato de una empresa o persona restando?
-- [ ] ¿Tengo permiso para publicar cada dato, y cité a todos?
-- [ ] ¿Lo leyó alguien que no lo hizo?
+## Tu versión
 
-La última es la más barata y la que más errores encuentra. Falta usar todo esto junto y sin guía. En el capítulo que viene, el informe es tuyo.
+El Tesoro de Estados Unidos publica su curva todos los días y sus datos son públicos. Baja un año, ajusta las tres piezas y elige tres fechas. Antes de dibujar, escribe qué esperas encontrar en cada una. Si prefieres otro tema, busca una medida que dependa de un número y cambie en el tiempo: el salario según la edad, el consumo de luz según la hora, el precio de un auto según sus años de uso. Todas son curvas que se mueven.
+
+## Antes de entregar
+
+- [ ] ¿El plazo está en el eje como número, con sus distancias verdaderas?
+- [ ] ¿Se ven los datos observados además de la línea del modelo?
+- [ ] ¿Dije qué modelo es y cuánto se equivoca?
+- [ ] ¿Miré la tasa forward antes de confiar en una curva suave?
+- [ ] ¿El mapa usa un solo tono y cada fecha destacada se encuentra en él?
+- [ ] ¿El título sale de los datos observados y se puede contar?
+- [ ] ¿Evité anunciar una recesión que el gráfico no muestra?
+- [ ] ¿Está dicho que los datos son simulados?
+
+Con esto terminan los seis desafíos. Vistos de lejos, los seis se resolvieron igual. Ninguno salió de un botón. Se hizo una pregunta, se eligió qué dejar al fondo, se escribió una regla para lo que el programa no sabía hacer y se comprobó el título con una cuenta. Falta lo último, que es sacar el gráfico de tu computador. Un gráfico que se hace una vez es una imagen. Uno que se puede volver a hacer mañana, sin errores y con permiso, es un trabajo publicado.
 
 ## Ejercicios
 
-1. Aplica `estilo` a tres gráficos tuyos antiguos. Anota qué hubo que arreglar a mano en cada uno. ¿Algo se repite y debería estar en la función?
-2. Agrega a `parrafo` el caso en que la inflación lleva tres meses seguidos subiendo. ¿Qué frase le corresponde?
-3. Escribe una revisión más para `revisar`, la que habría atrapado un error que ya cometiste.
-4. Con los datos de `empresas.csv`:
-    a. Suma también transporte al grupo. ¿Cuánto cambia el error? ¿Qué se pierde?
-    b. Sube el umbral de 20% a 35%. ¿Qué agrupaciones siguen cumpliendo?
-5. Más difícil: supón que se publica el total por sector y también el total por región. ¿Cómo podría alguien combinar las dos tablas para descubrir una empresa?
+1. Repite el ajuste con $\lambda = 0{,}03$ y con $\lambda = 0{,}12$.
+    a. ¿En qué plazo queda la joroba en cada caso?
+    b. ¿Cambia el error típico? ¿Y la tasa forward de hoy?
+2. Quita el dato a 120 meses y vuelve a ajustar el mes 240 con los dos métodos. ¿Qué tasa a 10 años predice cada uno?
+3. Dibuja en el tiempo los tres pesos en vez de las nueve tasas.
+    a. ¿Se ven los dos episodios?
+    b. ¿A quién le mostrarías este gráfico y a quién el del capítulo?
+4. Cambia el eje vertical del mapa a escala logarítmica. ¿Qué plazos ganan espacio y qué parte de la historia se ve mejor?
+5. Más difícil: agrega la cuarta pieza de Svensson, otra joroba con su propio $\lambda$. ¿Cuánto baja el error y qué le pasa a la tasa forward?
 
 ## Para seguir leyendo
 
-El artículo de Herndon, Ash y Pollin se lee bien sin saber macroeconomía y es la mejor defensa que hay de entregar el código. La guía de la oficina de estadística de Australia explica las reglas de confidencialidad con ejemplos cortos.
+El artículo de Diebold y Li explica por qué las tres piezas se pueden leer como nivel, pendiente y curvatura, y las usa para proyectar. El de Alfaro, Becerra y Sagner aplica el mismo modelo a Chile.
 
-- Australian Bureau of Statistics. [Treating aggregate data](https://www.abs.gov.au/about/data-services/data-confidentiality-guide/treating-aggregate-data).
-- BBC Visual and Data Journalism. [How the BBC Visual and Data Journalism team works with graphics in R](https://medium.com/bbc-visual-and-data-journalism/how-the-bbc-visual-and-data-journalism-team-works-with-graphics-in-r-ed0b35693535).
-- Herndon, T., Ash, M. y Pollin, R. (2014). [Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff](https://doi.org/10.1093/cje/bet075). *Cambridge Journal of Economics*, 38(2).
-- Wickham, H. (2010). [A Layered Grammar of Graphics](https://doi.org/10.1198/jcgs.2009.07098). *Journal of Computational and Graphical Statistics*, 19(1).
+- Alfaro, R., Becerra, S. y Sagner, A. (2011). [Estimación de la estructura de tasas nominales de Chile: aplicación del modelo dinámico Nelson-Siegel](https://ideas.repec.org/a/chb/bcchec/v14y2011i3p57-74.html). *Economía Chilena*, 14(3), 57–74.
+- Diebold, F. X. y Li, C. (2006). [Forecasting the term structure of government bond yields](https://www.nber.org/papers/w10048). *Journal of Econometrics*, 130(2), 337–364.
+- Estrella, A. y Mishkin, F. S. (1998). [Predicting U.S. Recessions: Financial Variables as Leading Indicators](https://doi.org/10.1162/003465398557320). *The Review of Economics and Statistics*, 80(1).
+- Nelson, C. R. y Siegel, A. F. (1987). [Parsimonious Modeling of Yield Curves](https://doi.org/10.1086/296409). *The Journal of Business*, 60(4).
 
-**Datos.** Inflación: INE. Petróleo: EIA. Empresas: simuladas para este libro con [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py).
+**Fuentes de la historia.** La caída del 14 de agosto de 2019: [PBS NewsHour](https://www.pbs.org/newshour/economy/dow-slumps-800-points-as-bond-yield-spooks-investors). La tesis de Harvey: [NPR](https://www.npr.org/sections/money/2018/08/09/637226188/the-og-yield-curve-whisperer).
 
-Código completo: [cap16.R](codigo/cap16.R) y [cap16.py](codigo/cap16.py). Datos: [ipc_chile.csv](datos/ipc_chile.csv), [precios_diarios.csv](datos/precios_diarios.csv) y [empresas.csv](datos/empresas.csv).
+**Datos.** Simulados para este libro con semilla fija, con el guion `simular.py`. No describen a Chile ni a ningún otro país.
+
+Código completo: [cap16.R](codigo/cap16.R) y [cap16.py](codigo/cap16.py). Datos: [tasas.csv](datos/tasas.csv).

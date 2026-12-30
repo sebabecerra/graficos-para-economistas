@@ -2,149 +2,162 @@
 library(ggplot2)
 library(patchwork)
 
-{{ipc}} <- read.csv("{{csv}}")
-{{ipc}}${{fecha}} <- as.Date({{ipc}}${{fecha}})
-{{precios}} <- read.csv("{{csv3}}")
-{{precios}}${{fecha}} <- as.Date({{precios}}${{fecha}})
-{{precios}} <- subset({{precios}}, {{fecha}} >= as.Date("2026-01-01") & !is.na(brent))
+{{tasas}} <- read.csv("{{csv}}")
+{{plazos}} <- c(1, 3, 6, 12, 24, 36, 48, 60, 120)
+{{Y}} <- as.matrix({{tasas}}[, -1])
+{{tasas}}[c(170, 209, 240), ]
 
-## ---- r-estilo ----
-{{azul}} <- "#257de0"
+## ---- r-crudo ----
+{{largo}} <- data.frame({{mes}} = rep(1:240, 9), {{plazo}} = rep({{plazos}}, each = 240), {{tasa}} = c({{Y}}))
+ggplot({{largo}}, aes({{mes}}, {{tasa}}, colour = factor({{plazo}}))) +
+  geom_line() +
+  labs(title = "{{t_crudo}}", subtitle = "{{s_crudo}}", caption = "{{n_sim}}", x = "{{mes}}", y = NULL, colour = "{{leyenda}}") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title.position = "plot", plot.caption.position = "plot",
+        plot.title = element_text(face = "bold"), plot.subtitle = element_text(colour = "#666666", size = 9),
+        plot.caption = element_text(colour = "#666666", hjust = 0))
 
-{{estilo}} <- function({{base}} = 9) {
-  theme_minimal(base_size = {{base}}) +
-    theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
-          panel.grid.major.y = element_line(colour = "#e6e6e6"),
-          axis.line.x = element_line(colour = "#cccccc"), axis.title = element_blank(),
-          axis.text = element_text(colour = "#666666", size = rel(1)),
-          plot.title.position = "plot", plot.caption.position = "plot",
-          plot.title = element_text(face = "bold", colour = "#191919", size = rel(1.25)),
-          plot.subtitle = element_text(colour = "#666666", size = rel(1)),
-          plot.caption = element_text(colour = "#666666", hjust = 0, size = rel(0.8)))
+## ---- r-guardar0 ----
+ggsave("{{out}}/{{f}}-crudo-r.png", width = 7, height = 3.8, dpi = 200, bg = "white")
+
+## ---- r-eje ----
+{{un_mes}} <- data.frame({{plazo}} = {{plazos}}, {{tasa}} = {{Y}}[170, ])
+{{limpio}} <- theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank(), plot.title.position = "plot", plot.title = element_text(size = 10))
+{{panel}} <- function(x, {{titulo}}) {
+  ggplot({{un_mes}}, aes(x, {{tasa}}, group = 1)) +
+    geom_line(colour = "#257de0") + geom_point(colour = "#257de0", size = 2) +
+    ylim(0, 4) + labs(title = {{titulo}}, x = "{{eje_plazo}}", y = NULL) + {{limpio}}
 }
-
-## ---- r-comparar ----
-a <- ggplot({{ipc}}, aes({{fecha}}, {{doce}})) + geom_line()
-b <- ggplot({{precios}}, aes({{fecha}}, brent)) + geom_line()
-
-c <- ggplot({{ipc}}, aes({{fecha}}, {{doce}})) +
-  geom_line(colour = {{azul}}, linewidth = 0.8) +
-  scale_x_date(date_labels = "%Y") + coord_cartesian(ylim = c(0, NA)) +
-  labs(title = "{{t_inf}}", subtitle = "{{s_inf}}", caption = "{{n_inf}}") + {{estilo}}(7.5)
-d <- ggplot({{precios}}, aes({{fecha}}, brent)) +
-  geom_line(colour = {{azul}}, linewidth = 0.8) +
-  scale_x_date(date_labels = "%m", date_breaks = "2 months") + coord_cartesian(ylim = c(0, NA)) +
-  labs(title = "{{t_pet}}", subtitle = "{{s_pet}}", caption = "{{n_pet}}") + {{estilo}}(7.5)
-(a + b) / (c + d)
+({{panel}}(factor({{plazos}}), "{{t_cat}}") + {{panel}}({{plazos}}, "{{t_num}}")) +
+  plot_annotation(
+    title = "{{t_eje}}", subtitle = "{{s_eje}}", caption = "{{n_sim}}",
+    theme = theme(plot.title = element_text(face = "bold"), plot.subtitle = element_text(colour = "#666666", size = 9),
+                  plot.caption = element_text(colour = "#666666", hjust = 0)))
 
 ## ---- r-guardar1 ----
-ggsave("{{out}}/{{f}}-estilo-r.png", width = 7, height = 5.6, dpi = 200, bg = "white")
+ggsave("{{out}}/{{f}}-eje-r.png", width = 7, height = 3.6, dpi = 200, bg = "white")
 
-## ---- r-medidas ----
-{{medidas}} <- list({{informe}} = c(6.5, 3.8, 9), {{lamina}} = c(13.3, 7.5, 24))  # {{ancho}}, {{alto}}, {{base}}
-
-{{guardar}} <- function({{grafico}}, {{uso}}, {{nota}}) {
-  m <- {{medidas}}[[{{uso}}]]
-  ggsave(paste0({{nota}}, "-", {{uso}}, ".png"), {{grafico}}(m[3]), width = m[1], height = m[2], dpi = 200, bg = "white")
+## ---- r-cargas ----
+lambda <- 0.0609
+{{cargas}} <- function({{plazo}}) {
+  x <- lambda * {{plazo}}
+  s <- (1 - exp(-x)) / x
+  cbind({{nivel}} = 1, {{pendiente}} = s, {{curvatura}} = s - exp(-x))
 }
+round({{cargas}}(c(1, 30, 120)), 2)
 
-{{linea}} <- function({{base}}) {
-  ggplot({{ipc}}, aes({{fecha}}, {{doce}})) +
-    geom_line(colour = {{azul}}, linewidth = {{base}} / 11) +
-    scale_x_date(date_labels = "%Y") + coord_cartesian(ylim = c(0, 15)) +
-    labs(title = "{{t_inf}}", subtitle = "{{s_inf}}", caption = "{{n_inf}}") + {{estilo}}({{base}})
-}
-{{guardar}}({{linea}}, "{{informe}}", "{{out}}/{{f}}-{{inflacion}}")
-{{guardar}}({{linea}}, "{{lamina}}", "{{out}}/{{f}}-{{inflacion}}")
+## ---- r-piezas ----
+m <- 1:120
+{{piezas}} <- data.frame({{plazo}} = rep(m, 3), {{peso}} = c({{cargas}}(m)),
+                     {{pieza}} = rep(c("{{p1}}", "{{p2}}", "{{p3}}"), each = 120))
+{{fin}} <- subset({{piezas}}, {{plazo}} == 120)
+ggplot({{piezas}}, aes({{plazo}}, {{peso}}, colour = {{pieza}})) +
+  geom_line(linewidth = 1) +
+  geom_text(aes(label = {{pieza}}), {{fin}}, hjust = 0, nudge_x = 2, nudge_y = c(0, 0.05, -0.05), size = 3.5) +
+  scale_colour_manual(values = c("{{p1}}" = "#191919", "{{p2}}" = "#257de0", "{{p3}}" = "#b84a10"), guide = "none") +
+  scale_x_continuous(breaks = c(1, 12, 30, 60, 120)) +
+  coord_cartesian(xlim = c(0, 140), ylim = c(0, 1.05)) +
+  labs(title = "{{t_piezas}}", subtitle = "{{s_piezas}}", x = "{{eje_plazo}}", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title.position = "plot",
+        plot.title = element_text(face = "bold"), plot.subtitle = element_text(colour = "#666666", size = 9))
 
 ## ---- r-guardar2 ----
-r <- function(t) plot_annotation(title = t, theme = theme(plot.title = element_text(size = 8, face = "bold", colour = "#c2410c")))
-wrap_elements({{linea}}(3.2) + r("{{lam_mal}}")) + wrap_elements({{linea}}(7.6) + r("{{lam_bien}}"))
-ggsave("{{out}}/{{f}}-lamina-r.png", width = 7, height = 2.7, dpi = 200, bg = "white")
-unlink(paste0("{{out}}/{{f}}-{{inflacion}}-", c("{{informe}}", "{{lamina}}"), ".png"))
+ggsave("{{out}}/{{f}}-piezas-r.png", width = 7, height = 3.4, dpi = 200, bg = "white")
 
-## ---- r-parrafo ----
-{{meses}} <- strsplit("{{meses_t}}", ",")[[1]]
-{{num}} <- function(x) sub(".", "{{sep}}", sprintf("%.1f", x), fixed = TRUE)
-{{mes_f}} <- function(f) paste0({{meses}}[as.integer(format(f, "%m"))], " {{de}}", format(f, "%Y"))
-{{poner}} <- function(s, ...) {
-  v <- list(...)
-  for (k in names(v)) s <- gsub(paste0("{", k, "}"), v[[k]], s, fixed = TRUE)
-  s
+## ---- r-ajuste ----
+{{X}} <- {{cargas}}({{plazos}})
+{{betas}} <- t(solve(t({{X}}) %*% {{X}}, t({{X}}) %*% t({{Y}})))  # {{c_mco}}
+round({{betas}}[c(170, 209, 240), ], 2)
+
+{{error}} <- {{Y}} - {{betas}} %*% t({{X}})
+round(c({{medio}} = mean(abs({{error}})), {{maximo}} = max(abs({{error}}))), 3)
+
+## ---- r-forward ----
+{{adelante}} <- function(beta, m) {  # {{c_fwd}}
+  x <- lambda * m
+  beta[1] + beta[2] * exp(-x) + beta[3] * x * exp(-x)
 }
+{{spline}} <- splinefun({{plazos}}, {{Y}}[240, ], method = "natural")
 
-{{parrafo}} <- function({{ipc}}) {
-  n <- nrow({{ipc}})
-  v <- {{ipc}}${{doce}}[n]
-  d <- round(v - 3, 1)
-  {{compara}} <- if (d == 0) "{{igual}}" else {{poner}}(if (d > 0) "{{sobre}}" else "{{bajo}}", d = {{num}}(abs(d)))
-  {{altos}} <- which({{ipc}}${{doce}}[-n] >= v)
-  c <- round(v - {{ipc}}${{doce}}[n - 1], 1)
-  {{lugar}} <- if (c > 0 && length({{altos}}) && max({{altos}}) < n - 6) {
-    {{poner}}("{{desde}}", m = {{mes_f}}({{ipc}}${{fecha}}[max({{altos}})]))
-  } else if (c == 0) {
-    "{{queda}}"
-  } else {{poner}}(if (c > 0) "{{sube}}" else "{{baja}}", d = {{num}}(abs(c)))
-  {{poner}}("{{frase}}", {{mes}} = {{mes_f}}({{ipc}}${{fecha}}[n]), v = {{num}}(v), {{compara}} = {{compara}}, {{lugar}} = {{lugar}})
-}
-writeLines(strwrap({{parrafo}}({{ipc}}), 76))
+{{hoy}} <- rbind(
+  data.frame({{plazo}} = m, {{tasa}} = {{spline}}(m), {{panel}} = "{{f1}}", {{modelo}} = "{{m1}}"),
+  data.frame({{plazo}} = m, {{tasa}} = {{cargas}}(m) %*% {{betas}}[240, ], {{panel}} = "{{f1}}", {{modelo}} = "{{m2}}"),
+  data.frame({{plazo}} = m, {{tasa}} = {{spline}}(m) + m * {{spline}}(m, deriv = 1), {{panel}} = "{{f2}}", {{modelo}} = "{{m1}}"),
+  data.frame({{plazo}} = m, {{tasa}} = {{adelante}}({{betas}}[240, ], m), {{panel}} = "{{f2}}", {{modelo}} = "{{m2}}"))
+{{hoy}}${{panel}} <- factor({{hoy}}${{panel}}, unique({{hoy}}${{panel}}))
+{{puntos}} <- data.frame({{plazo}} = {{plazos}}, {{tasa}} = {{Y}}[240, ], {{panel}} = {{hoy}}${{panel}}[1])
+aggregate({{tasa}} ~ {{modelo}} + {{panel}}, {{hoy}}, function(v) round(range(v), 2))
 
-## ---- r-cambio ----
-{{ensayo}} <- {{ipc}}
-{{ensayo}}${{doce}}[nrow({{ensayo}})] <- 2.7
-writeLines(strwrap({{parrafo}}({{ensayo}}), 76))
-writeLines(strwrap({{parrafo}}(head({{ipc}}, -4)), 76))
-
-## ---- r-revisar ----
-{{revisar}} <- function({{ipc}}, {{cierre}}) {
-  {{todos}} <- seq(min({{ipc}}${{fecha}}), max({{ipc}}${{fecha}}), by = "month")
-  x <- {{ipc}}${{doce}}
-  {{problemas}} <- c("{{p1}}", "{{p2}}", "{{p3}}", "{{p4}}")[c(
-    length({{todos}}) != nrow({{ipc}}),
-    anyNA(x),
-    any(x < -5 | x > 30, na.rm = TRUE),
-    max({{ipc}}${{fecha}}) != as.Date({{cierre}}))]
-  if (length({{problemas}})) paste({{problemas}}, collapse = "; ") else "{{ok}}"
-}
-cat({{revisar}}({{ipc}}, "2026-11-01"), "\n")
-{{ensayo}}${{doce}}[4] <- 48
-cat({{revisar}}({{ensayo}}[-11, ], "2026-12-01"), "\n")
-
-## ---- r-secreto ----
-{{empresas}} <- read.csv("{{csv2}}")
-
-{{peligro}} <- function({{empresas}}) {
-  r <- do.call(rbind, lapply(split({{empresas}}, {{empresas}}${{sector}}), function(g) {
-    v <- sort(g${{ventas}}, decreasing = TRUE)
-    data.frame({{sector}} = g${{sector}}[1], {{n}} = length(v), {{total}} = sum(v), {{mayor}} = v[1], {{segunda}} = v[2])
-  }))
-  r${{error}} <- round(100 * (r${{total}} - r${{segunda}} - r${{mayor}}) / r${{mayor}}, 1)
-  r${{sale}} <- r${{n}} >= 4 & r${{error}} >= 20
-  r
-}
-print({{peligro}}({{empresas}}), row.names = FALSE)
-
-## ---- r-agrupar ----
-{{grupos}} <- {{empresas}}
-{{grupos}}${{sector}}[{{grupos}}${{sector}} %in% c("{{energia}}", "{{puertos}}")] <- "{{fusion}}"
-print({{peligro}}({{grupos}}), row.names = FALSE)
-
-## ---- r-barras ----
-{{barras}} <- function(r, t) {
-  ggplot(r, aes({{total}}, reorder({{sector}}, {{total}}), fill = {{sale}})) +
-    geom_col(width = 0.72) +
-    geom_text(aes(label = format({{total}}, big.mark = "{{miles}}", decimal.mark = "{{sep}}", trim = TRUE)), hjust = -0.15, size = 3, colour = "#191919") +
-    scale_fill_manual(values = c(`TRUE` = {{azul}}, `FALSE` = "#f47230"), guide = "none") +
-    scale_x_continuous(limits = c(0, 2100), breaks = NULL) +
-    labs(title = t) + {{estilo}}(9) +
-    theme(panel.grid.major.y = element_blank(), axis.line.x = element_blank(), plot.title = element_text(size = 9.5),
-          plot.title.position = "panel", axis.text.y = element_text(colour = "#191919"))
-}
-{{barras}}({{peligro}}({{empresas}}), "{{t_sec1}}") / {{barras}}({{peligro}}({{grupos}}), "{{t_sec2}}") +
-  plot_layout(heights = c(6, 5)) +
-  plot_annotation(title = "{{t_sec}}", subtitle = "{{s_sec}}",
-                  theme = theme(plot.title = element_text(face = "bold", size = 12, colour = "#191919"),
-                                plot.subtitle = element_text(size = 9, colour = "#666666")))
+ggplot({{hoy}}, aes({{plazo}}, {{tasa}})) +
+  geom_line(aes(colour = {{modelo}}), linewidth = 0.9) +
+  geom_point(data = {{puntos}}, size = 1.8) +
+  facet_wrap(~{{panel}}) +
+  scale_colour_manual(values = c("{{m1}}" = "#f47230", "{{m2}}" = "#257de0"), name = NULL) +
+  scale_x_continuous(breaks = c(1, 24, 60, 120)) +
+  labs(title = "{{t_fwd}}", subtitle = "{{s_fwd}}", caption = "{{n_sim}}", x = "{{eje_plazo}}", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), legend.position = "top", legend.justification = "left",
+        plot.title.position = "plot", plot.caption.position = "plot", strip.text = element_text(hjust = 0),
+        plot.title = element_text(face = "bold"), plot.subtitle = element_text(colour = "#666666", size = 9),
+        plot.caption = element_text(colour = "#666666", hjust = 0))
 
 ## ---- r-guardar3 ----
-ggsave("{{out}}/{{f}}-secreto-r.png", width = 7, height = 4.6, dpi = 200, bg = "white")
+ggsave("{{out}}/{{f}}-forward-r.png", width = 7, height = 4, dpi = 200, bg = "white")
+
+## ---- r-titulo ----
+{{diferencia}} <- {{Y}}[, 9] - {{Y}}[, 1]  # {{c_dif}}
+{{tramos}} <- rle({{diferencia}} < 0)
+{{fin}} <- cumsum({{tramos}}$lengths)
+data.frame({{inicio}} = {{fin}} - {{tramos}}$lengths + 1, {{fin}} = {{fin}}, {{meses}} = {{tramos}}$lengths)[{{tramos}}$values, ]
+c(which.min({{diferencia}}), round(min({{diferencia}}), 2), {{diferencia}}[240])
+
+## ---- r-final ----
+{{oscuro}} <- theme_minimal(base_size = 9.5) +
+  theme(plot.background = element_rect(fill = "#0b0d11", colour = NA), panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(colour = "#22262e", linewidth = 0.3), axis.text = element_text(colour = "#b8b8b8"),
+        axis.title = element_text(colour = "#b8b8b8", size = 8), plot.title = element_text(colour = "#f2f2f2", size = 9.5),
+        plot.title.position = "plot")
+{{tres}} <- c(170, 209, 240)
+{{colores}} <- c("#4fa8ff", "#f2f2f2", "#ffb000")
+{{curvas}} <- do.call(rbind, lapply(1:3, function(i) data.frame(
+  {{plazo}} = m, {{tasa}} = {{cargas}}(m) %*% {{betas}}[{{tres}}[i], ], fwd = {{adelante}}({{betas}}[{{tres}}[i], ], m), {{color}} = {{colores}}[i])))
+{{puntos}} <- data.frame({{plazo}} = rep({{plazos}}, each = 3), {{tasa}} = c({{Y}}[{{tres}}, ]), {{color}} = {{colores}})
+{{notas}} <- data.frame({{plazo}} = c(47, 14, 121), {{tasa}} = c(1.9, 8.6, 6.1), h = c(0, 0, 1),
+                    {{texto}} = c("{{c170}}", "{{c209}}", "{{c240}}"), {{color}} = {{colores}})
+{{eje_x}} <- scale_x_continuous(breaks = c(1, 24, 60, 120))
+
+{{arriba1}} <- ggplot({{curvas}}, aes({{plazo}}, {{tasa}}, colour = {{color}})) +
+  geom_line(linewidth = 0.9) + geom_point(data = {{puntos}}, size = 1.5) +
+  geom_text(aes(label = {{texto}}, hjust = h), {{notas}}, size = 2.9) +
+  scale_colour_identity() + {{eje_x}} + ylim(0, 9.6) +
+  labs(title = "{{h1}}", x = "{{eje_plazo}}", y = NULL) + {{oscuro}}
+{{arriba2}} <- ggplot({{curvas}}, aes({{plazo}}, fwd, colour = {{color}})) +
+  geom_line(linewidth = 0.9) + scale_colour_identity() + {{eje_x}} + ylim(0, 9.6) +
+  labs(title = "{{h2}}", x = "{{eje_plazo_f}}", y = NULL) + {{oscuro}}
+
+{{mapa}} <- data.frame({{mes}} = rep(1:240, 120), {{plazo}} = rep(m, each = 240), {{tasa}} = c({{betas}} %*% t({{cargas}}(m))))
+{{reves}} <- data.frame({{mes}} = which({{diferencia}} < 0))
+{{abajo}} <- ggplot({{mapa}}, aes({{mes}}, {{plazo}})) +
+  geom_raster(aes(fill = {{tasa}})) +
+  geom_tile(aes(y = -7), {{reves}}, height = 8, width = 1.1, fill = "#f2f2f2") +
+  annotate("segment", x = {{tres}}, xend = {{tres}}, y = -11, yend = 120, colour = {{colores}}, linetype = "dotted", linewidth = 0.5) +
+  annotate("text", x = 23, y = -7, label = "{{al_reves}}", hjust = 1, size = 2.6, colour = "#f2f2f2") +
+  annotate("text", x = {{tres}}, y = 126, label = {{tres}}, size = 2.6, colour = {{colores}}) +
+  scale_fill_gradientn(colours = c("#15171c", "#5c3700", "#a86500", "#ffb000", "#fff3cf"), name = "%") +
+  scale_x_continuous(breaks = seq(0, 240, 60), expand = c(0.02, 0)) + scale_y_continuous(breaks = c(1, 24, 60, 120)) +
+  labs(title = "{{h3}}", x = "{{mes}}", y = NULL) + {{oscuro}} +
+  theme(panel.grid.major = element_blank(), legend.key.width = unit(2.5, "mm"), legend.key.height = unit(6, "mm"),
+        legend.text = element_text(colour = "#b8b8b8"), legend.title = element_text(colour = "#b8b8b8"))
+
+(({{arriba1}} + {{arriba2}}) / {{abajo}}) +
+  plot_annotation(
+    title = "{{t_final}}", subtitle = "{{s_final}}", caption = "{{n_final}}",
+    theme = theme(plot.background = element_rect(fill = "#0b0d11", colour = NA),
+                  plot.title = element_text(colour = "#ffb000", face = "bold", size = 12.5),
+                  plot.subtitle = element_text(colour = "#b8b8b8", size = 8.6),
+                  plot.caption = element_text(colour = "#b8b8b8", size = 7.6, hjust = 0)))
+
+## ---- r-guardar4 ----
+ggsave("{{out}}/{{f}}-final-r.png", width = 7, height = 6.4, dpi = 200, bg = "#0b0d11")

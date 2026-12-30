@@ -1,163 +1,189 @@
-# Publish it well {#publish-it-well}
+# The challenge of the curve that flips {#yield-curve}
 
-In 2010 two Harvard economists, Carmen Reinhart and Kenneth Rogoff, published a short paper with a result that was easy to remember. When a country's debt goes above 90% of its output, average growth turns negative, −0.1%. The figure was quoted in parliaments and ministries during the austerity years that followed the crisis.
+On 14 August 2019 the Dow Jones index fell 800 points, its largest drop of the year so far. Two weeks earlier the Federal Reserve had cut interest rates, a measure that usually cheers the stock market. What frightened the market was two lines crossing. For a moment, lending to the United States government for ten years paid less than lending to it for two, something that had not happened since 2007.
 
-Three years later Thomas Herndon, a doctoral student at the University of Massachusetts, tried to repeat the calculation and could not. He asked the authors for the spreadsheet and they sent it. Inside was an averaging formula that stopped too early and left five countries out. With his professors Michael Ash and Robert Pollin he also found differences in which years had been included and in how they were weighted. With their corrections, growth above the threshold was 2.2%. Reinhart and Rogoff acknowledged the spreadsheet error and rejected the other criticisms.
+The normal thing is the opposite. People who lend their money for longer usually ask for more. If you draw the interest rate against the length of the loan you get a line that slopes up, and it is called the **yield curve**. In the 1980s Campbell Harvey showed in his doctoral thesis that in the United States this curve turned upside down before recessions. Ever since, there have been people who look at it every morning.
 
-The underlying debate went on. What matters to us is something else. **Nobody looking at the result could see the flaw**, and it was found only because someone was able to redo the work. This chapter is about what happens between a good chart and a published chart. There are three problems: making many charts look like the work of one hand, being able to redo a report without copying anything, and keeping in what should not go out.
+[[final|Three curves, what each one expects of the future, and twenty years in a single map.]]
 
-## A style that lives in code
+Figure {f:final} comes from one of the author's projects, a [terminal that estimates yield curves in the browser](https://sebabecerra.github.io/yield_curve/). It reads from top to bottom. First three moments, then what each one says about the future, and finally the whole history. The challenge is to get there starting from a table with nine columns.
 
-At first, the BBC data team adjusted every chart made in R by hand to take it from the look of the program to the look of the broadcaster. They solved it with a function. Today anyone on the team makes a chart, adds one line and gets the house style. Many institutions still have the opposite, a forty-page PDF saying which blue to use that nobody opens.
+::: {.aviso}
+**These data are simulated.** They are 240 months of an invented country, with rates whose size and noise resemble real ones. We built them by adding three slow movements and a random error at each maturity. That is why the model in this chapter fits so well. With real data it fits a little worse.
+:::
 
-Ours fits on one screen.
+## What makes it hard
+
+1. **There are few points and we want a curve.** The market shows nine maturities, and someone will ask about the seven-year rate.
+2. **The axis deceives.** Between 1 and 3 months there are two months. Between 5 and 10 years there are sixty. In the table they are neighbouring columns.
+3. **Joining the dots is not enough.** Two curves that look the same can expect very different futures.
+4. **The curve moves.** There is a new one every month, and two hundred and forty lines on top of each other cannot be read.
+
+## Try it first
+
+Look at figure {f:final} again. How would you run a line through those points without deciding every stretch by hand? And how would you show twenty years without making a film?
+
+<details>
+<summary>Hint 1: how many different shapes do you see?</summary>
+
+A curve can be higher or lower, more or less steep, and it can have a hump in the middle. Those three things describe almost everything it does.
+
+</details>
+
+<details>
+<summary>Hint 2: how does that become a calculation?</summary>
+
+If each shape is a fixed function of maturity, the curve is a sum of three columns with different weights. Finding the weights is a regression with nine data points.
+
+</details>
+
+<details>
+<summary>Hint 3: and the twenty years?</summary>
+
+A curve seen from above, with colour in place of height, takes up a very thin strip. Two hundred and forty of them fit side by side.
+
+</details>
+
+## Nine lines that tell the same story
+
+Each row is a month and each column a maturity, in months. Let us look at the three moments in the final chart.
 
 <<datos>>
 
-<<estilo>>
+Today, in month 240, lending for 1 month pays 4.34% and for 10 years 5.60%. In month 209 it was the other way round, 9.05 against 5.41%.
 
-Look at what it takes. There is one type size, `base`, and all the others are computed from it. We will see why in a moment.
+The first impulse is to draw the nine columns over time.
 
-<<comparar>>
+<<crudo>>
 
-[[estilo|Above, the charts as the program draws them. Below, the same ones with the style function.]]
+[[crudo|The nine rates month by month.]]
 
-None of the lower charts in figure {f:estilo} is a masterpiece. But they look like parts of the same report, and a reader who learned to read the first already knows how to read the second. That is what a style buys, **fewer things to learn on each page**.
+Figure {f:crudo} shows that the rates rise and fall together, and one suspects that the order of the colours sometimes changes. That change of order is the news, and readers have to discover it among nine lines. The trouble is that the question is about maturity, and maturity ended up hidden in the legend. It has to go on the axis.
 
-A good style function decides what repeats, such as type, colours, lines and the position of the title. It does not decide what changes, which is the form, the title and what to highlight. If you find yourself adding options for every odd case, leave it as it was and fix the odd case separately.
+## Maturity is a number
 
-### One chart, two sizes {-}
+We take a single month, the 170th, and put maturity on the horizontal axis. There are two ways.
 
-The same chart goes into the report and into the presentation. The usual thing is to copy it from one and stretch it in the other.
+<<eje>>
 
-[[lamina|The same chart on a projector, with two type sizes.]]
+[[eje|The same nine figures with two axes.]]
 
-The slide on the left uses the report's type. On paper it was easy to read, because paper is forty centimetres away. The one on the right can be read from the back row. Since everything in the function depends on `base`, it is enough to say where the chart will be used.
+On the left of figure {f:eje}, the program received the maturities as labels and placed them at equal distances. The curve looks almost like a straight line. On the right they are where they belong, and we see that the rate rises quickly at first and then flattens. That is the true shape. Spreadsheets do the first without warning when you ask for a line chart.
 
-<<medidas>>
+A large gap remains between 60 and 120 months. The straight line that crosses it is an assumption, and we did not make it. The program did.
 
-The numbers are a starting point. The real test is to project the slide and stand at the back of the room.
+## Three pieces
 
-## A report that writes itself
+In 1987 Charles Nelson and Andrew Siegel proposed a way of filling the gaps with very little. Every curve is the sum of three pieces, each with its weight:
 
-It is the night before publication and a figure changes. The chart has to be redone, and so does the sentence in the second paragraph that mentions it, and the summary, and slide seven. Most errors in reports are born there, in a number that was copied by hand and went stale.
+$$y(\tau) = \beta_1 + \beta_2 \, \frac{1 - e^{-\lambda \tau}}{\lambda \tau} + \beta_3 \left( \frac{1 - e^{-\lambda \tau}}{\lambda \tau} - e^{-\lambda \tau} \right)$$
 
-The solution is never to copy. If the chart comes from the data, the sentence can too.
+Here $\tau$ is the maturity in months, $y(\tau)$ the rate at that maturity and $\lambda$ a number that decides where the hump goes. The formula is more frightening than the drawing.
 
-<<parrafo>>
+<<cargas>>
 
-The function has more to do with writing than with programming. Someone had to think about which words fit when inflation is above the target, below it or exactly on it, and when it is worth saying "the highest since". Let us try it with a different figure and with the report from four months earlier.
+<<piezas>>
 
-<<cambio>>
+[[piezas|The three pieces of the model.]]
 
-The number changed and "above" became "below". With a sentence written by hand, the number gets corrected and the word stays.
+In figure {f:piezas}, the first piece is worth the same at every maturity. If it grows, the whole curve goes up, and so it is called the **level**. The second weighs a lot at short maturities and almost nothing at long ones, so it tilts the curve. It is the **slope**. The third weighs most in the middle and makes the hump. It is the **curvature**.
 
-Do not write the whole report like this. It works for what repeats every month. The interpretation, the *why* and the *what it means*, is written by a person, and afresh each time.
+The value $\lambda = 0.0609$ comes from Diebold and Li, who chose it so that the hump falls at 30 months. We could estimate it every month. Keeping it fixed means that the pieces are always the same and the three weights can be compared between dates.
 
-### The document {-}
+With the pieces fixed, finding the weights is an ordinary regression.
 
-[Quarto](https://quarto.org) is a free program that combines text and code and produces a PDF, a Word file or a web page. The file is plain text. The paragraph above would look like this:
+<<ajuste>>
 
-<pre class="sourceCode"><code>---
-title: "Monthly price report"
-format: pdf
----
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-from report import cpi, paragraph, line_chart, check
-assert check(cpi, "2026-11-01") == "Data are up to date"
-&#96;&#96;&#96;
-&#8203;
-&#96;{python} paragraph(cpi)&#96;
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-line_chart()
-&#96;&#96;&#96;</code></pre>
+Each month of nine figures has been summed up in three numbers. The slope has a confusing sign: it is **negative when the curve goes up**, because it subtracts at the short maturities. In month 209 it is 3.72, positive, and the curve is inverted. The typical error is 0.05 points, and the worst of the 2,160 figures is off by 0.23.
 
-Here `report.py` would be a file of yours with the functions from this chapter. In R you write the same, changing `{python}` to `{r}`. When the new figure arrives you build the document again and everything changes together. This book is made with the same idea: no result you see below a block of code was copied by hand.
+## Why not go through every point?
 
-### Make it stop when something is wrong {-}
+An error of zero sounds better than one of 0.05. There is a tool for that, the **cubic spline**, which joins the points with smooth curves and misses none. The original terminal offers both. To choose, we have to ask each curve what it expects of the future.
 
-Automation has a danger. A report that builds itself also builds itself from bad data. That is why a check comes before the first chart.
+If a one-year loan pays 4% and a two-year loan pays 5%, the second year has to pay about 6% for the sums to work. Nobody signed that 6%, but it is inside the other two rates. It is called a **forward rate**, and it can be calculated for any moment ahead.
 
-<<revisar>>
+<<forward>>
 
-The first line is the real series. The second is a copy damaged on purpose, with a month missing, 48% inflation and the wrong cut-off date. A spreadsheet would have drawn it without complaint. This function stops it and says why. The cut-off date looks like a detail, and it is the one that catches the most common error, publishing the December report with November data.
+[[forward|The same information fitted in two ways.]]
 
-## What you cannot show
+In the left-hand panel of figure {f:forward} the two curves almost cover each other. In the right-hand one they seem to belong to different countries. According to the spline, the rate rises to 6.1% in less than four years, drops to 5.1% at five and ends at 7.1%. There is no story behind that swing. It is the noise in each point, which the forward multiplies because it depends on the steepness of the curve and not on its height.
 
-People who work at a central bank, a regulator or a statistics office see data on firms and people by name. They may publish totals and never individual cases. It sounds easy: add up sales by sector and that is it.
+Nelson and Siegel miss each point by a little and in exchange tell a believable future. **To go through every point is to obey the error as well.** The lesson holds for any smooth line you draw over noisy data.
 
-::: {.aviso}
-**The thirty firms in this section are invented.** It is the only way to show a confidentiality error without committing one.
-:::
+## Checking the title
 
-[[secreto|Sales by sector, before and after grouping.]]
+Before drawing the final chart we need to know what it says. We subtract the 1-month rate from the 10-year rate and count the months in a row in which the result is negative.
 
-The upper chart names nobody and gives several firms away. There are two ports. The manager of one knows its own sales, 172, subtracts them from the total of 412 and gets the competitor's, 240, with no error at all. In energy there are three firms, which looks better. But one is huge. The second subtracts its own 61 and reaches 948, when the true figure is 910. It is off by 4%.
+<<titulo>>
 
-So counting firms is not enough. You have to put yourself in the place of the second largest and ask how close it could get.
+There were two episodes, one of 25 months and another of 37, which ended in month 225. The worst moment was month 209, with a gap of 3.64 points. Today the gap is 1.26 in favour of the long maturity. The title comes from there, and it uses the observed rate, not the model's.
 
-<<secreto>>
+## All together
 
-The error column says by what percentage that competitor would miss. Here we ask for two things before publishing, at least four firms and an error of 20% or more. These thresholds are examples. Each office sets its own, and many do not disclose them. Statistics offices call these tests the *frequency rule* and the *p% rule*.
+<<final>>
 
-What if we delete the two orange bars? Do the subtraction. If the total for the economy, 4,264, was published anywhere, someone can take away the four visible sectors and get the sum of the two hidden ones. With a single sector deleted they would have the exact figure. **A hidden number that can be calculated is not hidden.**
+The colours do a single job throughout the figure. Amber is today, white is the inverted curve and blue the steep one. The same three marks appear on the map, and readers can place each curve in its month without reading a legend.
 
-The cleanest way out is to group.
+The map is the curve seen from above. Each column is a month, height is maturity and lightness is the rate. A single hue from dark to light is enough, because the rate is a magnitude, as we saw in [chapter 2](#how-the-eye-reads). A normal column gets lighter towards the top. In the two episodes the opposite happens, and the glow gathers at the bottom. The white strip confirms it for anyone who does not notice.
 
-<<agrupar>>
+Do not expect to read an exact rate on the map. The panels above are there for that. The map answers how many times it happened, how long it lasted and whether today looks like anything before.
 
-<<barras>>
+## The film
 
-Some detail was lost, and now it can be published. The new group has five firms, and the second largest would be off by almost 30%. The note should say that two sectors go together and why. Readers understand, and nobody thinks something was hidden for convenience.
+The original project also has an animation with every date. On paper it cannot be done, and on a screen it is useful for one very specific thing, which is to see *how* the curve flips. Move the control or play the film from month 176.
 
-The same care applies to maps with one dot per firm, averages of small groups and charts where an extreme case can be seen. It also applies to files: a chart pasted into a presentation sometimes carries the whole spreadsheet inside.
+<div class="curva-viva"></div>
 
-## Having permission
+Notice which end moves more. The long maturity moves much less. The short one goes up and down as if the curve were a ruler held at its tip. The curve does not flip because long rates fall, but because short ones rise until they pass them. The faint lines are the previous twelve months.
 
-Being able to download a dataset does not mean you can publish it again. While preparing this book we met three different situations.
+## Does this announce a recession?
 
-- Chile's National Statistics Institute allows its data to be reused if it is cited and if anything derived from them is shared under the same licence. They are included.
-- The Central Bank of Chile requires permission to distribute its material. We did not need it to teach a method, and so the rate in [chapter 4](#setting-up-the-workshop) and the projections in [chapter 10](#inflation-fan) are invented.
-- Data from the EIA, part of the US government, are in the public domain. We cite them anyway, because the citation is for the reader and not for the lawyer.
+In our invented country, no. We gave it no recessions, and an inverted curve announces nothing.
 
-When there is no permission, one path remains, the one we used in chapters 4, 10, 12, 13 and 14: simulate data with the same shape and say so in the figure itself. It works for teaching a method. It does not work for claiming anything about the world.
+In the real world the relationship exists and has been studied at length for the United States. Even so, the chart does not show it. After that August of 2019 there was a recession, which began in February 2020 and was brought by a pandemic. Does it count as a hit? It depends on whom you ask, and the chart cannot decide.
 
-## Before you publish
+What you can write underneath is what the curve contains. In month 209 forward rates went down from almost 9% to about 5% in two years. That says that those who lent at long maturities accepted rates much lower than that day's. One part is what they expect, and another is what they charge for the risk of waiting. Separating them takes another model.
 
-- [ ] Can someone else redo everything with what I hand over?
-- [ ] Does every number in the text come from code?
-- [ ] Does the report stop if the data arrive incomplete or late?
-- [ ] Is the cut-off date in plain view?
-- [ ] Can it be read from the back of the room, if it is a slide?
-- [ ] Could anyone work out a firm's or a person's figure by subtracting?
-- [ ] Do I have permission to publish every dataset, and did I cite them all?
-- [ ] Has someone who did not make it read it?
+## Your version
 
-The last one is the cheapest, and it finds the most errors. What remains is to use all of this together and without a guide. In the next chapter, the report is yours.
+The United States Treasury publishes its curve every day, and its data are public. Download a year, fit the three pieces and choose three dates. Before drawing, write down what you expect to find in each. If you prefer another subject, look for a measure that depends on a number and changes over time: wages by age, electricity use by hour, the price of a car by its years of use. They are all curves that move.
+
+## Before you hand it in
+
+- [ ] Is maturity on the axis as a number, with its true distances?
+- [ ] Can the observed data be seen as well as the model's line?
+- [ ] Did I say which model it is and how wrong it is?
+- [ ] Did I look at the forward rate before trusting a smooth curve?
+- [ ] Does the map use a single hue, and can each highlighted date be found in it?
+- [ ] Does the title come from observed data, and can it be counted?
+- [ ] Did I avoid announcing a recession that the chart does not show?
+- [ ] Does it say that the data are simulated?
+
+With this the six challenges come to an end. Seen from a distance, all six were solved in the same way. None came out of a button. We asked a question, chose what to leave in the background, wrote a rule for what the program did not know how to do and checked the title with a calculation. The last thing remains, which is getting the chart out of your computer. A chart made once is an image. One that can be made again tomorrow, without errors and with permission, is published work.
 
 ## Exercises
 
-1. Apply `house_style` to three old charts of yours. Note what had to be fixed by hand in each. Does anything repeat, so that it should be in the function?
-2. Add to `paragraph` the case where inflation has risen for three months in a row. Which sentence fits?
-3. Write one more test for `check`, the one that would have caught an error you have already made.
-4. With the data in `firms.csv`:
-    a. Add transport to the group as well. How much does the error change? What is lost?
-    b. Raise the threshold from 20% to 35%. Which groupings still comply?
-5. Harder: suppose the total by sector is published and so is the total by region. How could someone combine the two tables to uncover a firm?
+1. Repeat the fit with $\lambda = 0.03$ and with $\lambda = 0.12$.
+    a. At what maturity does the hump fall in each case?
+    b. Does the typical error change? And today's forward rate?
+2. Remove the 120-month figure and fit month 240 again with both methods. What 10-year rate does each one predict?
+3. Draw the three weights over time instead of the nine rates.
+    a. Can the two episodes be seen?
+    b. To whom would you show this chart, and to whom the one in the chapter?
+4. Change the vertical axis of the map to a logarithmic scale. Which maturities gain space, and which part of the story can be seen better?
+5. Harder: add Svensson's fourth piece, another hump with its own $\lambda$. How much does the error fall, and what happens to the forward rate?
 
 ## Further reading
 
-The paper by Herndon, Ash and Pollin reads well without any macroeconomics and is the best defence there is of handing over your code. The guide by Australia's statistics office explains the confidentiality rules with short examples.
+The article by Diebold and Li explains why the three pieces can be read as level, slope and curvature, and uses them for forecasting. The one by Alfaro, Becerra and Sagner applies the same model to Chile.
 
-- Australian Bureau of Statistics. [Treating aggregate data](https://www.abs.gov.au/about/data-services/data-confidentiality-guide/treating-aggregate-data).
-- BBC Visual and Data Journalism. [How the BBC Visual and Data Journalism team works with graphics in R](https://medium.com/bbc-visual-and-data-journalism/how-the-bbc-visual-and-data-journalism-team-works-with-graphics-in-r-ed0b35693535).
-- Herndon, T., Ash, M. and Pollin, R. (2014). [Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff](https://doi.org/10.1093/cje/bet075). *Cambridge Journal of Economics*, 38(2).
-- Wickham, H. (2010). [A Layered Grammar of Graphics](https://doi.org/10.1198/jcgs.2009.07098). *Journal of Computational and Graphical Statistics*, 19(1).
+- Alfaro, R., Becerra, S. and Sagner, A. (2011). [Estimación de la estructura de tasas nominales de Chile: aplicación del modelo dinámico Nelson-Siegel](https://ideas.repec.org/a/chb/bcchec/v14y2011i3p57-74.html). *Economía Chilena*, 14(3), 57–74.
+- Diebold, F. X. and Li, C. (2006). [Forecasting the term structure of government bond yields](https://www.nber.org/papers/w10048). *Journal of Econometrics*, 130(2), 337–364.
+- Estrella, A. and Mishkin, F. S. (1998). [Predicting U.S. Recessions: Financial Variables as Leading Indicators](https://doi.org/10.1162/003465398557320). *The Review of Economics and Statistics*, 80(1).
+- Nelson, C. R. and Siegel, A. F. (1987). [Parsimonious Modeling of Yield Curves](https://doi.org/10.1086/296409). *The Journal of Business*, 60(4).
 
-**Data.** Inflation: INE. Oil: EIA. Firms: simulated for this book with [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py).
+**Sources for the story.** The fall of 14 August 2019: [PBS NewsHour](https://www.pbs.org/newshour/economy/dow-slumps-800-points-as-bond-yield-spooks-investors). Harvey's thesis: [NPR](https://www.npr.org/sections/money/2018/08/09/637226188/the-og-yield-curve-whisperer).
 
-Full code: [ch16.R](code/ch16.R) and [ch16.py](code/ch16.py). Data: [cpi_chile.csv](data/cpi_chile.csv), [daily_prices.csv](data/daily_prices.csv) and [firms.csv](data/firms.csv).
+**Data.** Simulated for this book with a fixed seed, with the script `simular.py`. They do not describe Chile or any other country.
+
+Full code: [ch16.R](code/ch16.R) and [ch16.py](code/ch16.py). Data: [yields.csv](data/yields.csv).

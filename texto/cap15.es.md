@@ -128,7 +128,7 @@ Este gráfico sirve para cualquier cosa que se repita cada año: la inflación a
 - [ ] ¿Avisé si un porcentaje alto viene de una base muy baja?
 - [ ] ¿Está dicho qué datos quedaron fuera del marco?
 
-Con esto terminan los cinco desafíos. Vistos de lejos, los cinco se resolvieron igual. Ninguno salió de un botón. Se hizo una pregunta, se eligió qué dejar al fondo, se escribió una regla para lo que el programa no sabía hacer y se comprobó el título con una cuenta. Falta lo último, que es sacar el gráfico de tu computador. Un gráfico que se hace una vez es una imagen. Uno que se puede volver a hacer mañana, sin errores y con permiso, es un trabajo publicado.
+Hasta aquí, cada gráfico partió de una serie o de una red. Queda un último desafío, en que cada fecha trae una curva entera. El dato de un mes ya no es un punto, son nueve, y hay que decidir qué pasa entre ellos. Es la curva que mira el mercado cuando se pregunta si viene una recesión, y la vamos a ver darse vuelta.
 
 ## Ejercicios
 

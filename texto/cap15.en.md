@@ -128,7 +128,7 @@ This chart works for anything that repeats every year: inflation accumulated mon
 - [ ] Did I warn the reader if a high percentage comes from a very low base?
 - [ ] Does it say which data fall outside the frame?
 
-This ends the five challenges. Seen from a distance, all five were solved the same way. None came out of a button. We asked a question, chose what to leave in the background, wrote a rule for what the program did not know how to do, and checked the title with a calculation. One thing is left, which is getting the chart out of your computer. A chart made once is an image. One that can be made again tomorrow, without errors and with permission, is published work.
+So far, each chart began with a series or a network. One last challenge remains, in which every date brings a whole curve. The figure for a month is no longer one point but nine, and we have to decide what happens between them. It is the curve the market looks at when it wonders whether a recession is coming, and we are going to watch it flip.
 
 ## Exercises
 

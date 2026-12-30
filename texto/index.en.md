@@ -26,9 +26,9 @@ The first four chapters are the foundations. We begin with the question almost e
 
 The second part deals with the data economists use every day. We learn to fetch them from their source and to distrust them a little ([chapter 5](#from-api-to-chart)), to read a series that rises and falls with the seasons ([chapter 6](#time-series)), to compare things measured in different units ([chapter 7](#comparing-assets-and-countries)), and to look at relationships without mistaking them for causes ([chapter 8](#relationships)). [Chapter 9](#interactivity) asks when it is worth making a chart that readers can touch, and [chapter 10](#inflation-fan) draws what has not happened yet.
 
-The third part is a challenge. It has five charts that look hard, and are: a funnel of the oil that crosses Hormuz ([chapter 11](#oil-funnel)), a histogram made of years ([chapter 12](#histogram-of-years)), a series with its episodes annotated ([chapter 13](#series-with-episodes)), a network of hundreds of funds ([chapter 14](#fund-network)) and one year against all the others ([chapter 15](#year-against-years)). They come from projects by the author. In each one you see the finished chart first, try to solve it with hints, and then we build it part by part.
+The third part is a challenge. It has six charts that look hard, and are: a funnel of the oil that crosses Hormuz ([chapter 11](#oil-funnel)), a histogram made of years ([chapter 12](#histogram-of-years)), a series with its episodes annotated ([chapter 13](#series-with-episodes)), a network of hundreds of funds ([chapter 14](#fund-network)), one year against all the others ([chapter 15](#year-against-years)) and a yield curve that flips ([chapter 16](#yield-curve)). They come from projects by the author. In each one you see the finished chart first, try to solve it with hints, and then we build it part by part.
 
-The last part is about what happens after a good chart is made: making many in the same style, redoing them when the data change and not revealing what must stay private ([chapter 16](#publish-it-well)). The book ends with a project in which you make your own one-page report ([chapter 17](#final-project)).
+The last part is about what happens after a good chart is made: making many in the same style, redoing them when the data change and not revealing what must stay private ([chapter 17](#publish-it-well)). The book ends with a project in which you make your own one-page report ([chapter 18](#final-project)).
 
 The chapters are meant to be read in order, because ideas and several datasets come back. The oil we compare with currencies in chapter 7, for instance, is the same oil that crosses the straits on the map in chapter 9. Still, if you are looking for something specific you can go straight there.
 
@@ -40,13 +40,13 @@ Figures carry the number of their chapter, so figure 3.2 is the second one in ch
 
 ## About the data {-}
 
-Most figures come from public sources, and every chart cites its own. Chapters 2, 4, 10, 12, 13 and 14 and one section of chapter 16 use simulated data, similar to real ones, and they say so. The banks, funds and firms in those data are invented. We also say when a figure is our own calculation. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
+Most figures come from public sources, and every chart cites its own. Chapters 2, 4, 10, 12, 13, 14 and 16 and one section of chapter 17 use simulated data, similar to real ones, and they say so. The banks, funds and firms in those data are invented. We also say when a figure is our own calculation. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
 
 You can read the whole book here and use its code to learn. Everything is in the [GitHub repository](https://github.com/sebabecerra/graficos-para-economistas). The text and figures are © Sebastián Becerra, and republishing them requires permission. Each dataset keeps the terms of use of its source.
 
 ## What is ready {-}
 
-All seventeen chapters are complete. The book keeps being corrected with what its readers find.
+All eighteen chapters are complete. The book keeps being corrected with what its readers find.
 
 ## Comments and errors {-}
 

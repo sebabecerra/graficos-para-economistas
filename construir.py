@@ -54,14 +54,14 @@ for i,g in enumerate(('es','en')):
       ROT[g,num]=re.findall(r'\(\\#fig:(\w+)\)',t)
       return re.sub(r'^<<(\w+)>>$',tabs,t,flags=re.M)
     from concurrent.futures import ThreadPoolExecutor
-    listos=range(1,18)
+    listos=range(1,19)
     with ThreadPoolExecutor(4) as ex:RO=dict(zip(listos,ex.map(lambda q:salidas_r(trozos(f"{g}/{v['cod']}/{v['n']}{q:02d}.R"),b),listos)))
     hechos={q:capitulo(q) for q in listos}
     # los bloques ```r son texto: nada se ejecuta de nuevo en knitr
     idx=open(f'texto/index.{g}.md',encoding='utf8').read()
     open(f'{b}/index.Rmd','w',encoding='utf8').write(f'---\ntitle: "{v["t"]}"\nsubtitle: "{v["s"]}"\nauthor: "Sebastián Becerra"\ndate: "{v["fecha"]}"\nsite: bookdown::bookdown_site\ndocumentclass: book\nlang: {g}\n---\n\n'+idx)
     fs=['index.Rmd']
-    for n in range(1,18):
+    for n in range(1,19):
         part=f'# (PART) {PARTES[n][i]} {{-}}\n\n' if n in PARTES else ''
         s=hechos[n]
         f=f'{n:02d}.Rmd';fs.append(f);open(f'{b}/{f}','w',encoding='utf8').write(part+s)

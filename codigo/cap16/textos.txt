@@ -1,88 +1,91 @@
-csv|datos/ipc_chile.csv|data/cpi_chile.csv
-csv2|datos/empresas.csv|data/firms.csv
-csv3|datos/precios_diarios.csv|data/daily_prices.csv
+csv|datos/tasas.csv|data/yields.csv
 f|cap16|ch16
-ipc|ipc|cpi
-precios|precios|prices
-fecha|fecha|date
-doce|var_12m|annual
-estilo|estilo|house_style
-guardar|guardar|save_chart
-uso|uso|use
-medidas|medidas|sizes
-informe|informe|report
-lamina|lamina|slide
-grafico|grafico|chart
-titulo|titulo|title
-bajada|bajada|subtitle
-nota|nota|note
-base|base|base
-ancho|ancho|width
-alto|alto|height
-azul|azul|blue
-linea|linea|line_chart
-col|columna|column
-c_sin|Sin estilo|No style
-c_con|Con estilo|With style
-t_inf|La inflación volvió a pasar de 4%|Inflation is back above 4%
-s_inf|Variación en doce meses, %|Twelve-month change, %
-t_pet|El petróleo cierra el año sobre 90 dólares|Oil ends the year above 90 dollars
-s_pet|Brent, dólares por barril, 2026|Brent, dollars per barrel, 2026
-n_inf|Fuente: INE.|Source: INE.
-n_pet|Fuente: EIA.|Source: EIA.
-lam_mal|Con letra de informe|With report-sized type
-lam_bien|Con letra de lámina|With slide-sized type
-meses|meses|months
-meses_t|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre|January,February,March,April,May,June,July,August,September,October,November,December
-num|numero|number
-sep|,|.
-parrafo|parrafo|paragraph
-frase|En {mes} los precios subieron {v}% en doce meses, {compara}. {lugar}|In {month} prices were {v}% higher than a year earlier, {compare}. {place}
-sobre|{d} puntos por encima de la meta de 3%|{d} points above the 3% target
-bajo|{d} puntos por debajo de la meta de 3%|{d} points below the 3% target
-igual|justo en la meta de 3%|exactly on the 3% target
-desde|Es la cifra más alta desde {m}.|That is the highest figure since {m}.
-sube|Son {d} puntos más que el mes anterior.|That is {d} points more than the month before.
-baja|Son {d} puntos menos que el mes anterior.|That is {d} points less than the month before.
-queda|Es la misma cifra que el mes anterior.|That is the same figure as the month before.
-de|de |
-mes_f|mes_anio|month_year
-revisar|revisar|check
-cierre|cierre|cutoff
-problemas|problemas|problems
-p1|faltan meses|months are missing
-p2|hay valores vacíos|there are empty values
-p3|valores fuera de rango|values out of range
-p4|el último dato no es el de la fecha de cierre|the last figure is not from the cut-off date
-ok|Datos al día|Data are up to date
-empresas|empresas|firms
-sector|sector|sector
-ventas|ventas|sales
-peligro|peligro|risk
-total|total|total
-mayor|mayor|largest
-segunda|segunda|second
-error|error_pct|error_pct
-n|n|n
-publicar|publicar|release
-sale|sale|goes_out
-grupos|grupos|groups
-energia|Energía|Energy
-puertos|Puertos|Ports
-fusion|Energía y puertos|Energy and ports
-t_sec1|Lo que se iba a publicar|What was about to be released
-t_sec2|Lo que se puede publicar|What can be released
-t_sec|Dos barras entregaban las ventas de una empresa|Two bars gave away one firm's sales
-s_sec|Ventas por sector, millones. Datos simulados|Sales by sector, millions. Simulated data
-claro|claro|light
-compara|compara|compare
-antes|antes|before
-altos|altos|higher
-lugar|lugar|place
-ensayo|ensayo|trial
-todos|todos|all_months
-miles|.|,
-poner|poner|fill_in
-barras|barras|bars
+tasas|tasas|yields
+plazos|plazos|maturities
+plazo|plazo|maturity
+tasa|tasa|rate
+Y|Y|Y
+X|X|X
+largo|largo|long
 mes|mes|month
-inflacion|inflacion|inflation
+meses|meses|months
+un_mes|un_mes|one_month
+limpio|limpio|clean
+panel|panel|panel
+x_eje|x|x
+ejes|ejes|axes
+titulo|titulo|title
+cargas|cargas|loadings
+nivel|nivel|level
+pendiente|pendiente|slope
+curvatura|curvatura|curvature
+piezas|piezas|pieces
+pieza|pieza|piece
+peso|peso|weight
+betas|betas|betas
+error|error|error
+medio|medio|mean
+maximo|maximo|max
+adelante|adelante|forward
+spline|spline|spline
+hoy|hoy|today
+puntos|puntos|points
+modelo|modelo|model
+diferencia|diferencia|spread
+tramos|tramos|runs
+inicio|inicio|start
+fin|fin|end
+oscuro|oscuro|dark
+tres|tres|three
+colores|colores|colours
+color|color|colour_id
+curvas|curvas|curves
+notas|notas|notes
+texto|texto|label
+eje_x|eje_x|x_axis
+arriba1|arriba1|top1
+arriba2|arriba2|top2
+abajo|abajo|bottom
+mapa|mapa|heat
+reves|reves|inverted
+ambar|ambar|amber
+imagen|imagen|image
+barra|barra|colour_bar
+n_sim|Datos simulados.|Simulated data.
+leyenda|Plazo\\n(meses)|Maturity\\n(months)
+eje_plazo|plazo en meses|maturity in months
+eje_plazo_f|meses hacia adelante|months ahead
+t_crudo|Nueve líneas para algo que no son nueve cosas|Nine lines for something that is not nine things
+s_crudo|Tasas de interés de un país inventado según el plazo, %|Interest rates of an invented country by maturity, %
+t_eje|El eje de la izquierda junta plazos que están muy lejos|The axis on the left squeezes together distant maturities
+s_eje|Tasas del mes 170, %|Rates in month 170, %
+t_cat|El plazo como etiqueta|Maturity as a label
+t_num|El plazo como número|Maturity as a number
+t_piezas|Tres formas simples que, sumadas, hacen casi cualquier curva|Three simple shapes that add up to almost any curve
+s_piezas|Peso de cada pieza según el plazo, modelo de Nelson y Siegel|Weight of each piece by maturity, Nelson and Siegel model
+p1|nivel|level
+p2|pendiente|slope
+p3|curvatura|curvature
+c_mco|una regresión por mes, todas de una vez|one regression per month, all at once
+c_fwd|tasa forward instantánea|instantaneous forward rate
+f1|Curva de tasas|Yield curve
+f2|Tasas forward que implica|Implied forward rates
+m1|Spline: pasa por todos los puntos|Spline: goes through every point
+m2|Nelson-Siegel: tres números|Nelson-Siegel: three numbers
+t_fwd|Dos curvas casi iguales que esperan futuros distintos|Two almost identical curves that expect different futures
+s_fwd|Tasas del mes 240, %|Rates in month 240, %
+c_dif|tasa a 10 años menos tasa a 1 mes|10-year rate minus 1-month rate
+c170|mes 170: empinada|month 170: steep
+c209|mes 209: al revés|month 209: inverted
+c240|mes 240: hoy|month 240: today
+h1|Tasa según el plazo, %|Rate by maturity, %
+h2|Tasa forward que implica cada curva, %|Forward rate implied by each curve, %
+h3|Los 240 meses: tasa por plazo (vertical, en meses)|All 240 months: rate by maturity (vertical, in months)
+al_reves|al revés|inverted
+t_final|La curva pasó 37 meses al revés, y ya volvió a subir con el plazo|The curve spent 37 months inverted, and now slopes up again
+s_final|Tasas de interés de un país inventado. Los puntos son lo observado y las líneas, el modelo de Nelson y Siegel|Interest rates of an invented country. Dots are observed; lines are the Nelson and Siegel model
+n_final|Datos simulados. Al revés: la tasa a 10 años es menor que la tasa a 1 mes.|Simulated data. Inverted: the 10-year rate is below the 1-month rate.
+L|{{|{{
+R|}}|}}
+archivo|archivo|file
+c_js|datos del gráfico interactivo|data for the interactive chart

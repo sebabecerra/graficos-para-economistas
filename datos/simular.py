@@ -132,3 +132,23 @@ for s, t, m in sectores:
         k += 1
         es.append([f"E{k:02d}", s, int(x)]); en.append([f"F{k:02d}", t, int(x)])
 guardar("empresas.csv", "firms.csv", ["empresa", "sector", "ventas"], ["firm", "sector", "sales"], es, en)
+
+# --- Curva de rendimiento: 240 meses de un país inventado, nueve plazos en meses
+g = np.random.default_rng(163)
+n = 240
+plazos = np.array([1, 3, 6, 12, 24, 36, 48, 60, 120])
+def ruido(rho, s):  # componente aleatorio que se mueve despacio
+    e = np.zeros(n)
+    for i in range(1, n):
+        e[i] = rho * e[i - 1] + g.normal(0, s)
+    return e
+t = np.arange(1, n + 1)
+corta = np.interp(t, [1, 38, 46, 62, 74, 100, 135, 158, 164, 176, 200, 209, 226, 240], [4.2, 7.4, 7.2, 1.5, 1.7, 4.8, 2.7, 2.9, 0.9, 1.0, 9.6, 9.3, 5.0, 4.5]) + ruido(0.9, 0.09)
+nivel_largo = np.interp(t, [1, 45, 65, 110, 160, 172, 205, 240], [6.6, 6.9, 6.0, 5.3, 3.9, 4.6, 6.1, 5.9]) + ruido(0.93, 0.10)
+joroba = np.interp(t, [1, 40, 62, 100, 160, 176, 190, 205, 240], [-1, -1.5, -3.5, -1, -1.5, -1.5, 1.5, -3.0, -1.4]) + ruido(0.85, 0.35)
+x = 0.0609 * plazos
+c1 = (1 - np.exp(-x)) / x
+c2 = c1 - np.exp(-x)
+tasas = nivel_largo[:, None] + np.outer(corta - nivel_largo, c1) + np.outer(joroba, c2) + g.normal(0, 0.07, (n, 9))
+f = [[i + 1] + [f"{v:.2f}" for v in fila] for i, fila in enumerate(np.maximum(tasas, 0.05))]
+guardar("tasas.csv", "yields.csv", ["mes"] + [f"m{p}" for p in plazos], ["month"] + [f"m{p}" for p in plazos], f, f)
