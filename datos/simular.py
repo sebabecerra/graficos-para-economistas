@@ -1,7 +1,7 @@
-"""Datos simulados de los capítulos 12, 13, 14 y 16. Se generan desde cero, con semilla fija.
-Simulated data for chapters 12, 13, 14 and 16, generated from scratch with a fixed seed.
+"""Datos simulados de los capítulos 4, 10, 12, 13, 14 y 16. Se generan desde cero, con semilla fija.
+Simulated data for chapters 4, 10, 12, 13, 14 and 16, generated from scratch with a fixed seed.
 Uso / Usage: python3 datos/simular.py   (escribe junto a este archivo / writes next to this file)"""
-import csv, os
+import csv, datetime, os
 import numpy as np
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -10,6 +10,46 @@ def guardar(es, en, cab_es, cab_en, filas_es, filas_en):
     for f, c, d in ((es, cab_es, filas_es), (en, cab_en, filas_en)):
         with open(f, "w", encoding="utf8", newline="") as o:
             csv.writer(o, lineterminator="\n").writerows([c] + d)
+
+# --- 4: tasa de política monetaria de un país inventado. Fechas y tamaños al azar, con el desorden de un archivo real:
+#     meses en español, coma decimal y punto y coma. En los dos idiomas es el mismo archivo
+g = np.random.default_rng(36)
+MES = "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split()
+def habil(d):
+    while d.weekday() > 4:
+        d += datetime.timedelta(days=1)
+    return d
+d, t = datetime.date(2023, 7, 26), 9.75
+f = [(d, t)]
+for i in range(12):  # seis bajas de tamaño variable y seis de un cuarto de punto, cada vez más espaciadas
+    c = g.choice([0.25, 0.5, 0.75, 1.0], p=[0.1, 0.35, 0.35, 0.2]) if i < 6 else 0.25
+    d = habil(d + datetime.timedelta(days=int(g.integers(35, 60) if i < 7 else g.integers(70, 150))))
+    t -= c
+    f.append((d, t))
+d = habil(d + datetime.timedelta(days=364 + int(g.integers(-3, 8))))  # cerca de un año sin cambios y un alza
+f.append((d, t + 0.25))
+for a in ("tasa_simulada.csv", "policy_rate_simulated.csv"):
+    with open(a, "w", encoding="utf8") as o:
+        o.write("fecha;tpm\n" + "".join(f"{d.day} {MES[d.month - 1]} {d.year};{t:.2f}\n".replace(".", ",") for d, t in f))
+
+# --- 10: índice de precios de un país inventado, junio de 2021 a noviembre de 2026
+g = np.random.default_rng(30)
+n = 78  # parte en junio de 2020, para tener doce meses de comparación
+tendencia = np.interp(np.arange(n), [0, 8, 12, 20, 26, 32, 40, 48, 56, 62, 67, 72, 77],
+                      [2.8, 4.0, 7.0, 12.0, 11.0, 6.0, 4.0, 4.6, 4.2, 3.4, 2.6, 4.6, 5.6]) / 12
+temporada = np.array([0.25, 0.05, 0.35, 0.05, -0.05, -0.2, 0.1, 0, 0.25, 0.1, -0.15, -0.4])  # enero a diciembre
+mensual = tendencia + (temporada - temporada.mean())[(np.arange(n) + 5) % 12] + g.normal(0, 0.15, n)
+nivel = np.cumprod(1 + mensual / 100)
+fechas = [datetime.date(2020 + (5 + i) // 12, (5 + i) % 12 + 1, 1) for i in range(n)]
+b2023 = nivel[[d.year == 2023 for d in fechas]].mean()
+f = []
+for i in range(12, n):
+    d, nueva = fechas[i], fechas[i].year >= 2024  # en enero de 2024 cambia la base y el índice vuelve a cerca de 100
+    v = 100 * nivel[i] / b2023 if nueva else 131.5 * nivel[i] / b2023
+    f.append([d, "" if i < 22 else f"{v:.2f}", 2023 if nueva else 2018,
+              round(100 * (nivel[i] / nivel[i - 1] - 1), 1), round(100 * (nivel[i] / nivel[i - 12] - 1), 1)])
+guardar("ipc_simulado.csv", "cpi_simulated.csv", ["fecha", "indice", "base", "var_mensual", "var_12m"],
+        ["date", "index", "base", "monthly", "annual"], f, f)
 
 # --- 12: 150 retornos anuales de un índice inventado: años corrientes y, uno de cada seis, años malos
 g = np.random.default_rng(12)

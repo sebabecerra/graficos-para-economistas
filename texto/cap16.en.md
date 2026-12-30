@@ -121,10 +121,10 @@ The same care applies to maps with one dot per firm, averages of small groups an
 Being able to download a dataset does not mean you can publish it again. While preparing this book we met three different situations.
 
 - Chile's National Statistics Institute allows its data to be reused if it is cited and if anything derived from them is shared under the same licence. They are included.
-- The Central Bank of Chile does not authorise redistribution of its material. In [chapter 4](#setting-up-the-workshop) each reader copies the table from the official page, and we do not include it.
+- The Central Bank of Chile requires permission to distribute its material. We did not need it to teach a method, and so the rate in [chapter 4](#setting-up-the-workshop) and the projections in [chapter 10](#inflation-fan) are invented.
 - Data from the EIA, part of the US government, are in the public domain. We cite them anyway, because the citation is for the reader and not for the lawyer.
 
-When there is no permission, one path remains, the one we used in chapters 12, 13 and 14: simulate data with the same shape and say so in the figure itself. It works for teaching a method. It does not work for claiming anything about the world.
+When there is no permission, one path remains, the one we used in chapters 4, 10, 12, 13 and 14: simulate data with the same shape and say so in the figure itself. It works for teaching a method. It does not work for claiming anything about the world.
 
 ## Before you publish
 

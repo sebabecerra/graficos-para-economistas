@@ -16,11 +16,11 @@ def marco(L,c1,c2,ac):
     o+=''.join(tx(72,y+i*56,t,46,c2) for i,t in enumerate(L['s']))
     return o+tx(72,1330,'Sebastián Becerra',50,c1,600)+tx(72,y+len(L['s'])*56+26,L['e'],40,ac,600)
 def A(L):
-    v=[float(r['var_12m']) for r in csv.DictReader(open(D+'ipc_chile.csv'))][8:]
-    c=[4.8,5.0]+[5-1.4*k/11 for k in range(12)]+[3.6-.6*k/8 for k in range(1,9)]+[3]*4
+    v=[float(r['var_12m']) for r in csv.DictReader(open(D+'ipc_simulado.csv'))][8:]
+    c=[4.5,4.7]+[4.7-1.2*k/11 for k in range(12)]+[3.5-.5*k/8 for k in range(1,9)]+[3]*4
     n=len(v)-1;X=lambda m:m*W/(n+len(c)-1);Y=lambda z:1215-z*38;o=''
     for z,col in((1.645,'#5c3700'),(.954,'#a86500'),(.426,'#ffb000')):
-        d=[z*1*.94*min(1,(h/12)**.5) for h in range(len(c))]
+        d=[z*1*.88*min(1,(h/12)**.5) for h in range(len(c))]
         o+=f'<polygon fill="{col}" points="'+' '.join([f'{X(n+h):.1f},{Y(q+d[h]):.1f}' for h,q in enumerate(c)]+[f'{X(n+h):.1f},{Y(c[h]-d[h]):.1f}' for h in reversed(range(len(c)))])+'"/>'
     o+=f'<path d="M0 {Y(3)}H{W}" stroke="#9aa3af" stroke-width="2" stroke-dasharray="8 10"/>'
     o+='<polyline fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" points="'+' '.join(f'{X(m):.1f},{Y(q):.1f}' for m,q in enumerate(v))+'"/>'

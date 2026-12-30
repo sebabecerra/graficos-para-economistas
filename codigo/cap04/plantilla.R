@@ -46,10 +46,10 @@ ggsave("img/{{f}}-primero-r.png", p1, width = 6, height = 3.2, dpi = 200, bg = "
 {{hoy}} <- as.Date("2026-12-29")
 {{linea}} <- rbind(tpm, data.frame({{fecha}} = {{hoy}}, {{tasa}} = tail(tpm${{tasa}}, 1)))
 {{rotulos}} <- data.frame(
-  {{fecha}} = as.Date(c("2023-07-31", "2026-06-15", "2026-12-29")),
-  {{tasa}} = c(10.25, 4.5, 4.75),
+  {{fecha}} = as.Date(c("2023-07-26", "2026-06-15", "2026-12-29")),
+  {{tasa}} = c(9.75, 4.25, 4.5),
   {{texto}} = c("{{r1}}", "{{r2}}", "{{r3}}"),
-  h = c(-0.15, 0.5, 1), v = c(-0.1, 2.6, -0.8))
+  h = c(-0.4, 0.5, 1), v = c(-0.1, 2.6, -0.8))
 
 p2 <- ggplot({{linea}}, aes({{fecha}}, {{tasa}})) +
   geom_step(colour = "#257de0", linewidth = 1.2) +

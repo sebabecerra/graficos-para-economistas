@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, to_hex, to_rgb
 
-{{bancos}} = pd.DataFrame({"{{banco}}": list("ABCDE"), "{{cuota}}": [20, 23, 17, 21, 19]})
+{{bancos}} = pd.DataFrame({"{{banco}}": [f"{{Banco}} {i}" for i in range(1, 6)], "{{cuota}}": [20, 23, 17, 21, 19]})
 print({{bancos}})
 
 ## ---- py-primero ----
@@ -22,7 +22,7 @@ def {{barras}}(ax, {{titulo}}):
     ax.bar({{bancos}}["{{banco}}"], {{bancos}}["{{cuota}}"], color="#257de0", width=0.7)
     ax.set_title({{titulo}}, fontsize=11)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(length=0)
+    ax.tick_params(length=0, labelsize=7.5)
 
 fig, ({{izq}}, {{der}}) = plt.subplots(1, 2, figsize=(7, 3.4))
 {{barras}}({{izq}}, "{{t_corte}}")
@@ -97,7 +97,7 @@ fig.savefig("img/{{f}}-daltonismo-py.png", dpi=200, bbox_inches="tight")
 ## ---- py-final ----
 fig, (({{angulo}}, {{area}}), (color, {{largo}})) = plt.subplots(2, 2, figsize=(7, 5.4))
 {{bancos}} = {{bancos}}.sort_values("{{banco}}")  # {{c_alfa}}
-{{nombres}}, {{valores}} = {{bancos}}["{{banco}}"].tolist(), {{bancos}}["{{cuota}}"].to_numpy()
+{{nombres}}, {{valores}} = list("12345"), {{bancos}}["{{cuota}}"].to_numpy()
 
 {{angulo}}.pie({{valores}}, labels={{nombres}}, labeldistance=0.6, startangle=90,
            counterclock=False, colors=["#257de0"],

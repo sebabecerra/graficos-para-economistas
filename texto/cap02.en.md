@@ -8,7 +8,7 @@ In the previous chapter we left a question open. We assumed that readers see in 
 
 ## Five banks and a pie
 
-To judge a chart it helps to know the answer beforehand. That is why this chapter uses made-up data: five banks, from A to E, with similar market shares.
+To judge a chart it helps to know the answer beforehand. That is why this chapter uses made-up data: five banks, from Bank 1 to Bank 5, with similar market shares.
 
 <<datos>>
 
@@ -20,7 +20,7 @@ The shares add up to 100, they are parts of a total, and custom says that this i
 
 [[primero|Market share of five banks, as a pie.]]
 
-Try to answer from figure {f:primero} which one is larger, A or D. The difference is one point and the pie does not let you see it. To look for it you had to find a colour, go to the legend, come back to the pie, repeat the whole thing for the second bank and only then compare two angles that point in different directions. That is four jobs for one question, and at the end you are still in doubt.
+Try to answer from figure {f:primero} which one is larger, Bank 1 or Bank 4. The difference is one point and the pie does not let you see it. To look for it you had to find a colour, go to the legend, come back to the pie, repeat the whole thing for the second bank and only then compare two angles that point in different directions. That is four jobs for one question, and at the end you are still in doubt.
 
 The five colours did not help either. Colour is the most eye-catching tool we have, and here we spent it on repeating what the letter already said.
 
@@ -60,7 +60,7 @@ It is easy to see with the banks, because the cut looks harmless. Someone wants 
 
 [[cortado|The same five shares, with the axis cut and from zero.]]
 
-In the left-hand panel of figure {f:cortado}, bank B's bar is seven times as long as C's. In the data B is just 1.35 times as large, as the right-hand panel shows. The first tells of one dominant bank and one that has almost vanished. The second, of five banks of similar size. A regulator who received one or the other would make different decisions.
+In the left-hand panel of figure {f:cortado}, Bank 2's bar is seven times as long as Bank 3's. In the data Bank 2 is just 1.35 times as large, as the right-hand panel shows. The first tells of one dominant bank and one that has almost vanished. The second, of five banks of similar size. A regulator who received one or the other would make different decisions.
 
 This gives us one of the few rules without exceptions in this book: bars start at zero. The rule does not extend to every chart. A line and a dot communicate through position rather than length, so they can use another range if the scale is clear. In fact, sometimes they should. Inflation that moves between 3 and 5%, drawn from zero, can look flat just when something is going on.
 
@@ -104,13 +104,13 @@ Even so, changing the pair of colours is only half the solution. The other half,
 
 ## Back to the banks
 
-We can now judge the pie with something more than an opinion. We draw the five shares in four ways, in a single colour and always in alphabetical order, so that the order gives no hints.
+We can now judge the pie with something more than an opinion. We draw the five shares in four ways, in a single colour and always from Bank 1 to Bank 5, so that the order gives no hints.
 
 <<final>>
 
 [[final|The same five numbers, read through angle, area, colour and length.]]
 
-Look for the second-largest bank in each panel of figure {f:final}. In the bars it takes you an instant: it is D. In the pie, the circles and the colours you have to go comparing in pairs, and perhaps you are still not sure. The figures are identical in all four. The only thing that changed is the return journey.
+Look for the second-largest bank in each panel of figure {f:final}. In the bars it takes you an instant: it is Bank 4. In the pie, the circles and the colours you have to go comparing in pairs, and perhaps you are still not sure. The figures are identical in all four. The only thing that changed is the return journey.
 
 Should pies be banned? No. They work with two or three very different parts, such as 75 and 25%, when what matters is the idea of a total being shared out. Bubbles also have their moment, when size goes along with two other variables, and we will use them that way in [chapter 8](#relationships). What we should not do is ask them to show differences of one point.
 

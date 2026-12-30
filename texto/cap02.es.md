@@ -8,7 +8,7 @@ En el capítulo anterior dejamos una pregunta pendiente. Supusimos que el lector
 
 ## Cinco bancos y una torta
 
-Para juzgar un gráfico conviene conocer la respuesta de antemano. Por eso en este capítulo usamos datos inventados: cinco bancos, de la A a la E, con cuotas de mercado parecidas.
+Para juzgar un gráfico conviene conocer la respuesta de antemano. Por eso en este capítulo usamos datos inventados: cinco bancos, del Banco 1 al Banco 5, con cuotas de mercado parecidas.
 
 <<datos>>
 
@@ -20,7 +20,7 @@ Las cuotas suman 100, son partes de un total, y la costumbre dice que eso se dib
 
 [[primero|Cuota de mercado de cinco bancos, como torta.]]
 
-Intenta responder con la figura {f:primero} quién es más grande, A o D. La diferencia es de un punto y la torta no la deja ver. Para buscarla tuviste que mirar un color, ir a la leyenda, volver a la torta, repetir todo con el segundo banco y recién entonces comparar dos ángulos que apuntan en direcciones distintas. Son cuatro trabajos para una pregunta, y al final queda la duda.
+Intenta responder con la figura {f:primero} quién es más grande, el Banco 1 o el Banco 4. La diferencia es de un punto y la torta no la deja ver. Para buscarla tuviste que mirar un color, ir a la leyenda, volver a la torta, repetir todo con el segundo banco y recién entonces comparar dos ángulos que apuntan en direcciones distintas. Son cuatro trabajos para una pregunta, y al final queda la duda.
 
 Los cinco colores tampoco ayudaron. El color es el recurso más llamativo que tenemos, y aquí lo gastamos en repetir lo que ya decía la letra.
 
@@ -60,7 +60,7 @@ Con los bancos se ve bien, porque el corte parece inofensivo. Alguien quiere que
 
 [[cortado|Las mismas cinco cuotas, con el eje cortado y desde cero.]]
 
-En el panel izquierdo de la figura {f:cortado}, la barra de B mide siete veces la de C. En los datos es apenas 1,35 veces mayor, como muestra el panel derecho. El primero cuenta que hay un banco dominante y uno que casi desaparece. El segundo, que son cinco bancos de tamaño parecido. Un regulador que recibiera uno u otro tomaría decisiones distintas.
+En el panel izquierdo de la figura {f:cortado}, la barra del Banco 2 mide siete veces la del Banco 3. En los datos es apenas 1,35 veces mayor, como muestra el panel derecho. El primero cuenta que hay un banco dominante y uno que casi desaparece. El segundo, que son cinco bancos de tamaño parecido. Un regulador que recibiera uno u otro tomaría decisiones distintas.
 
 De aquí sale una de las pocas reglas sin excepciones de este libro: las barras parten de cero. La regla no se extiende a todos los gráficos. Una línea y un punto comunican por posición y no por largo, de modo que pueden usar otro rango si la escala está clara. Es más, a veces conviene. Una inflación que se mueve entre 3 y 5%, dibujada desde cero, puede verse plana justo cuando está pasando algo.
 
@@ -104,13 +104,13 @@ Aun así, cambiar de par de colores es la mitad de la solución. La otra mitad, 
 
 ## De vuelta a los bancos
 
-Ya podemos juzgar la torta con algo más que una opinión. Dibujamos las cinco cuotas de cuatro maneras, con un solo color y siempre en orden alfabético, para no dar pistas con el orden.
+Ya podemos juzgar la torta con algo más que una opinión. Dibujamos las cinco cuotas de cuatro maneras, con un solo color y siempre del Banco 1 al Banco 5, para no dar pistas con el orden.
 
 <<final>>
 
 [[final|Los mismos cinco números, leídos por ángulo, área, color y largo.]]
 
-Busca el segundo banco más grande en cada panel de la figura {f:final}. En las barras tardas un instante: es D. En la torta, en los círculos y en los colores tienes que ir comparando de a pares, y quizás no quedas seguro. Las cifras son idénticas en los cuatro. Lo único que cambió es el camino de vuelta.
+Busca el segundo banco más grande en cada panel de la figura {f:final}. En las barras tardas un instante: es el Banco 4. En la torta, en los círculos y en los colores tienes que ir comparando de a pares, y quizás no quedas seguro. Las cifras son idénticas en los cuatro. Lo único que cambió es el camino de vuelta.
 
 ¿Hay que desterrar la torta? No. Funciona con dos o tres partes muy distintas, como 75 y 25%, cuando lo que importa es la idea de un total repartido. Las burbujas también tienen su momento, cuando el tamaño acompaña a otras dos variables, y las usaremos así en el [capítulo 8](#relationships). Lo que no conviene es pedirles que muestren diferencias de un punto.
 

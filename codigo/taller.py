@@ -1,8 +1,8 @@
 """Arma el proyecto de ejemplo del capítulo 4 (zip) en cada idioma, desde el código ya generado."""
 import re, os, zipfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + "/..")
-V = {"es": dict(cod="codigo/cap04", dir="taller-tpm", c="codigo", d="datos", cr="crudos", li="limpios", g="graficos", csv="datos/tpm_banco_central.csv", raw="tpm_banco_central.csv", run="correr", s1="1_limpiar", s2="2_graficar", dl="0_bajar", limpio="tpm.csv", fig="tpm", falta="Faltan los datos: lee la parte Datos de LEEME.md", lee="LEEME.md", env=".env.ejemplo", bajar="bajar", api="tpm_api.csv", listo="Listo: ", fecha="fecha", soc="tasa"),
-     "en": dict(cod="code/ch04", dir="rate-workshop", c="code", d="data", cr="raw", li="clean", g="charts", csv="data/policy_rate_raw.csv", raw="policy_rate_raw.csv", run="run", s1="1_clean", s2="2_chart", dl="0_download", limpio="rate.csv", fig="rate", falta="The data are missing: read the Data section of README.md", lee="README.md", env=".env.example", bajar="download", api="rate_api.csv", listo="Done: ", fecha="date", soc="rate")}
+V = {"es": dict(cod="codigo/cap04", dir="taller-tpm", c="codigo", d="datos", cr="crudos", li="limpios", g="graficos", csv="datos/tasa_simulada.csv", raw="tasa_simulada.csv", run="correr", s1="1_limpiar", s2="2_graficar", dl="0_bajar", limpio="tpm.csv", fig="tpm", falta="Faltan los datos: lee la parte Datos de LEEME.md", lee="LEEME.md", env=".env.ejemplo", bajar="bajar", api="tpm_api.csv", listo="Listo: ", fecha="fecha", soc="tasa"),
+     "en": dict(cod="code/ch04", dir="rate-workshop", c="code", d="data", cr="raw", li="clean", g="charts", csv="data/policy_rate_simulated.csv", raw="policy_rate_simulated.csv", run="run", s1="1_clean", s2="2_chart", dl="0_download", limpio="rate.csv", fig="rate", falta="The data are missing: read the Data section of README.md", lee="README.md", env=".env.example", bajar="download", api="rate_api.csv", listo="Done: ", fecha="date", soc="rate")}
 LEE = {"es": """# Taller: la tasa de política monetaria
 
 Rehace el gráfico entero con un solo comando, desde esta carpeta:
@@ -15,7 +15,7 @@ Basta con uno de los dos. El resultado queda en `graficos/`.
 ## Qué necesitas
 
 - R 4.1 o superior con ggplot2, o Python 3.10 o superior con `pip install -r requirements.txt`.
-- El archivo `datos/crudos/tpm_banco_central.csv`, que escribes tú (ver Datos). No necesitas clave ni internet.
+- Nada más. Los datos vienen incluidos y no hace falta clave ni internet.
 
 ## Qué hay en cada carpeta
 
@@ -26,13 +26,13 @@ Basta con uno de los dos. El resultado queda en `graficos/`.
 
 ## Datos
 
-Banco Central de Chile, tasa de política monetaria. Cada fecha es el día en que empieza a regir la tasa.
-El archivo no viene incluido, porque el banco pide autorización para distribuir su material. Copia la tabla
-del capítulo 4 en `datos/crudos/tpm_banco_central.csv`: `fecha;tpm` en la primera línea y luego 14 filas
-como `31 Jul 2023;10,25`. La última viene del comunicado del 15 de diciembre de 2026.
+`datos/crudos/tasa_simulada.csv`: tasa de política monetaria de un país inventado. Son datos simulados para
+el libro y no corresponden a ningún país. Cada fecha es el día en que empieza a regir la tasa. El archivo
+trae los meses en español, la coma decimal y punto y coma, como muchos archivos reales.
 
-## Opcional: bajar la serie con la API
+## Opcional: bajar una serie real con la API
 
+Baja la tasa del Banco Central de Chile, que es otra serie. No la usa ningún otro paso.
 `codigo/0_bajar.R` y `codigo/0_bajar.py` (en R necesita jsonlite). Lee `.env.ejemplo` antes.
 """, "en": """# Workshop: the monetary policy rate
 
@@ -46,7 +46,7 @@ Either one is enough. The result is saved in `charts/`.
 ## What you need
 
 - R 4.1 or later with ggplot2, or Python 3.10 or later with `pip install -r requirements.txt`.
-- The file `data/raw/policy_rate_raw.csv`, which you type yourself (see Data). No key and no internet needed.
+- Nothing else. The data are included, and no key or internet is needed.
 
 ## What is in each folder
 
@@ -57,13 +57,13 @@ Either one is enough. The result is saved in `charts/`.
 
 ## Data
 
-Central Bank of Chile, monetary policy rate. Each date is the day the rate takes effect.
-The file is not included, because the bank requires permission to distribute its material. Copy the table
-from chapter 4 into `data/raw/policy_rate_raw.csv`: `fecha;tpm` on the first line and then 14 rows
-such as `31 Jul 2023;10,25`. The last one comes from the press release of 15 December 2026.
+`data/raw/policy_rate_simulated.csv`: monetary policy rate of an invented country. The data were simulated
+for the book and belong to no real country. Each date is the day the rate takes effect. The file has month
+names in Spanish, a decimal comma and semicolons, like many real files.
 
-## Optional: download the series through the API
+## Optional: download a real series through the API
 
+It downloads the rate of the Central Bank of Chile, which is a different series. No other step uses it.
 `code/0_download.R` and `code/0_download.py` (the R version needs jsonlite). Read `.env.example` first.
 """}
 ENV = {"es": """# Copia estas líneas a un archivo que Git no suba y pon ahí tu clave.
@@ -89,7 +89,7 @@ for g, v in V.items():
     png = lambda x: f"{v['g']}/{v['fig']}-{x}.png"
     serie = '"F022.TPM.TIN.D001.NO.Z.D", "2023-07-31", "2026-12-29"'
     A = {
-        v["lee"]: LEE[g], v["env"]: ENV[g], f"{v['d']}/{v['cr']}/.gitkeep": "",
+        v["lee"]: LEE[g], v["env"]: ENV[g], raw: open(f"{g}/{v['csv']}", encoding="utf8").read(),
         ".gitignore": f".env\n.Renviron\n.Rhistory\n.venv/\n__pycache__/\n{v['d']}/{v['li']}/*\n!{v['d']}/{v['li']}/.gitkeep\n{v['g']}/*\n!{v['g']}/.gitkeep\n",
         f"{v['d']}/{v['li']}/.gitkeep": "", f"{v['g']}/.gitkeep": "",
         "requirements.txt": "pandas>=2.2\nmatplotlib>=3.8\n",

@@ -8,11 +8,11 @@
 
 Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe, una noticia o una presentación no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
 
-Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, los fondos que invierten en otros fondos. En cada caso partimos de los datos tal como se publican, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.
+Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales o parecidos a los reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, los fondos que invierten en otros fondos. En cada caso partimos de los datos tal como suelen llegar, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.
 
-![Inflación de Chile y su proyección. Construimos este gráfico en el [capítulo 10](#inflation-fan).](img/cap10-final-r.png){width=100%}
+![Inflación de un país inventado y su proyección, con datos simulados. Construimos este gráfico en el [capítulo 10](#inflation-fan).](img/cap10-final-r.png){width=100%}
 
-Esta figura muestra hacia dónde vamos. A primera vista es una línea y una mancha azul, pero cada elemento responde a una decisión. El título dice una conclusión y no el nombre de la serie. La línea negra se detiene donde terminan los datos observados. La mancha se ensancha porque la incertidumbre crece con el tiempo, y sus tres tonos indican cuánta confianza merece cada tramo. La nota al pie separa lo que proyecta el Banco Central de lo que calculamos nosotros. A medida que avances podrás tomar esas decisiones por tu cuenta, y también discutir las que tomaron otros.
+Esta figura muestra hacia dónde vamos. A primera vista es una línea y una mancha azul, pero cada elemento responde a una decisión. El título dice una conclusión y no el nombre de la serie. La línea negra se detiene donde terminan los datos observados. La mancha se ensancha porque la incertidumbre crece con el tiempo, y sus tres tonos indican cuánta confianza merece cada tramo. La nota al pie avisa que los datos son simulados y separa lo que proyecta el banco central de lo que calculamos nosotros. A medida que avances podrás tomar esas decisiones por tu cuenta, y también discutir las que tomaron otros.
 
 ## Para quién es {-}
 
@@ -40,7 +40,7 @@ Las figuras llevan el número de su capítulo, de modo que la figura 3.2 es la s
 
 ## Sobre los datos {-}
 
-Las cifras vienen de fuentes públicas y cada figura cita la suya. Los capítulos 12, 13 y 14 y una sección del 16 usan datos simulados, y cada figura lo dice. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
+La mayoría de las cifras viene de fuentes públicas y cada figura cita la suya. Los capítulos 2, 4, 10, 12, 13 y 14 y una sección del 16 usan datos simulados, parecidos a los reales, y lo dicen. Los bancos, fondos y empresas de esos datos son inventados. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
 
 Puedes leer el libro completo aquí y usar su código para aprender. Todo está en el [repositorio de GitHub](https://github.com/sebabecerra/graficos-para-economistas). El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
 

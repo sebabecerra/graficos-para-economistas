@@ -3,8 +3,6 @@ import subprocess,re,os,shutil,sys,io,contextlib
 os.environ['LC_ALL']='C.UTF-8'
 R=os.path.dirname(os.path.abspath(__file__));os.chdir(R);sys.path.insert(0,'texto')
 from partes import PARTES
-for f in ('tpm_banco_central.csv','policy_rate_raw.csv'):
-    if not os.path.exists('datos/'+f):sys.exit(f'Falta datos/{f}: lee "El dato que falta" en README.md')
 import matplotlib;matplotlib.use('agg');matplotlib.rcParams['figure.max_open_warning']=0
 if '--sin-codigo' not in sys.argv: subprocess.run([sys.executable,'codigo/generar.py'],check=True,stdout=subprocess.DEVNULL);subprocess.run([sys.executable,'codigo/taller.py'],check=True)
 def trozos(p):
@@ -96,9 +94,6 @@ for g,v,b,pr in armando:
     if pr.returncode:sys.exit(1)
     for d in ('img',v['cod'],v['dat']):shutil.copytree(f'{b}/{d}',f'sitio/{g}/{d}',dirs_exist_ok=True)
     shutil.copy(f'{b}/libro.js',f'sitio/{g}/')
-    # el Banco Central pide autorización para distribuir su material: el lector lo copia de la tabla
-    for f in ('tpm_banco_central.csv','policy_rate_raw.csv'):
-        if os.path.exists(f'sitio/{g}/{v["dat"]}/{f}'):os.remove(f'sitio/{g}/{v["dat"]}/{f}')
 # portada con la tapa; las tapas se dibujan con comun/tapas.py
 shutil.copy('comun/portada.html','sitio/index.html');shutil.copy('comun/tapa-es.jpg','sitio/')
 # la leyenda de cada figura lleva su número

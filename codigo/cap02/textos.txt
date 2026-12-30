@@ -59,6 +59,7 @@ t_area|Área|Area
 t_color|Color|Colour
 t_largo|Largo|Length
 t_final|Las mismas cinco cifras: en las barras el orden se ve, en las otras se busca|The same five figures: bars show the order, the others make you hunt for it
-s_final|Cuota de mercado de cinco bancos (%), dibujada de cuatro maneras|Market share of five banks (%), drawn in four ways
-n_final|Datos simulados. De mayor a menor: B 23, D 21, A 20, E 19, C 17.|Simulated data. From largest to smallest: B 23, D 21, A 20, E 19, C 17.
-c_alfa|orden alfabético, para no dar pistas|alphabetical order, to give no hints
+s_final|Cuota de mercado de los bancos 1 a 5 (%), dibujada de cuatro maneras|Market share of banks 1 to 5 (%), drawn in four ways
+n_final|Datos simulados. De mayor a menor: Banco 2 23, Banco 4 21, Banco 1 20, Banco 5 19, Banco 3 17.|Simulated data. From largest to smallest: Bank 2 23, Bank 4 21, Bank 1 20, Bank 5 19, Bank 3 17.
+c_alfa|en el orden de su número, para no dar pistas|in the order of their numbers, to give no hints
+Banco|Banco|Bank

@@ -76,7 +76,7 @@ Los índices traen una confusión más. Nuestra serie dice "2018 = 100", y mucha
 
 El índice de octubre es 105,3 con una base y 146,3 con la otra, y la variación anual es idéntica en ambas. De modo que un país con un índice de 146 no vende más que otro con 105. Puede que solo haya elegido un año de partida más antiguo.
 
-Las oficinas de estadísticas cambian la base cada cierto tiempo, y entonces cambia más que la vara, porque también renuevan la muestra y los productos. Para no perder la historia, las dos series se **empalman**: la antigua se multiplica por un número que la hace calzar con la nueva en el período en que ambas existen. Usa la serie empalmada oficial cuando exista y dilo en la nota. En el [capítulo 10](#inflation-fan) veremos qué ocurre cuando alguien olvida este paso con la inflación. El resultado es un derrumbe de 24% que nunca existió.
+Las oficinas de estadísticas cambian la base cada cierto tiempo, y entonces cambia más que la vara, porque también renuevan la muestra y los productos. Para no perder la historia, las dos series se **empalman**: la antigua se multiplica por un número que la hace calzar con la nueva en el período en que ambas existen. Usa la serie empalmada oficial cuando exista y dilo en la nota. En el [capítulo 10](#inflation-fan) veremos qué ocurre cuando alguien olvida este paso con la inflación. El resultado es un derrumbe de 23% que nunca existió.
 
 ## Mezclar meses con trimestres
 

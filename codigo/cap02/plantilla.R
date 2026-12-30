@@ -2,7 +2,7 @@
 library(ggplot2)
 library(patchwork)  # {{c_patch}}
 
-{{bancos}} <- data.frame({{banco}} = c("A", "B", "C", "D", "E"),
+{{bancos}} <- data.frame({{banco}} = paste("{{Banco}}", 1:5),
                      {{cuota}} = c(20, 23, 17, 21, 19))
 {{bancos}}
 
@@ -101,7 +101,7 @@ ggsave("img/{{f}}-daltonismo-r.png", p4, width = 7, height = 4.3, dpi = 200, bg 
 
 ## ---- r-final ----
 # {{c_alfa}}
-{{bancos}}${{banco}} <- factor({{bancos}}${{banco}}, levels = c("A", "B", "C", "D", "E"))
+{{bancos}}${{banco}} <- factor({{bancos}}${{banco}}, levels = paste("{{Banco}}", 1:5), labels = 1:5)
 
 {{base}} <- ggplot({{bancos}}, aes({{banco}}, 1)) + theme_void(base_size = 11) +
   theme(plot.title = element_text(hjust = 0.5, margin = margin(b = 6)))

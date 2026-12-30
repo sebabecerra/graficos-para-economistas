@@ -53,7 +53,7 @@ ax.scatter({{ultimo}}["{{fecha}}"], {{ultimo}}["{{doce}}"], color={{azul}}, s=28
 ax.annotate({{etiqueta_py}}, ({{ultimo}}["{{fecha}}"], {{ultimo}}["{{doce}}"]),
             xytext=(7, -3), textcoords="offset points", color={{tinta}}, fontweight="bold")
 ax.text(pd.Timestamp("2021-06-15"), 2.3, "{{t_meta}}", color={{gris}}, fontsize=8.5)
-ax.set_ylim(0, 15)
+ax.set_ylim(0, 13)
 ax.set_xlim({{ipc}}["{{fecha}}"].min(), pd.Timestamp("2027-04-01"))
 {{tema_libro}}(
     ax,
@@ -68,8 +68,8 @@ fig.savefig("{{out}}/{{f}}-meta-py.png", dpi=200, bbox_inches="tight")
 ## ---- py-errores ----
 {{errores}} = pd.DataFrame({
     "{{anio}}": [2023, 2024, 2025],
-    "{{proyectado}}": [3.6, 2.9, 3.6],  # {{c_proy}}
-    "{{efectivo}}": [3.9, 4.5, 3.5],    # {{c_efec}}
+    "{{proyectado}}": [4.2, 3.7, 3.2],  # {{c_proy}}
+    "{{efectivo}}": [4.9, 5.0, 2.8],    # {{c_efec}}
 })
 {{errores}}["error"] = {{errores}}["{{efectivo}}"] - {{errores}}["{{proyectado}}"]
 {{rmse}} = np.sqrt(({{errores}}["error"] ** 2).mean())
@@ -79,7 +79,7 @@ print(round({{rmse}}, 2))
 ## ---- py-central ----
 # {{c_anclas}}
 {{anclas}} = pd.Series(
-    [4.8, 5.0, 5.0, 3.6, 3.0, 3.0],
+    [4.5, 4.7, 4.7, 3.5, 3.0, 3.0],
     index=pd.to_datetime(["2026-11-01", "2026-12-01", "2027-01-01",
                           "2027-12-01", "2028-08-01", "2028-12-01"]),
 )

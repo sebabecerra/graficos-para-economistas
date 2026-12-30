@@ -21,15 +21,15 @@ plot(datos$fecha, datos$tasa, type = "l")
 
 El código corre y el gráfico sale. Pero corre en ese computador, y solo mientras quien lo escribió recuerde cada paso. La primera línea apunta a una carpeta que no existe en ninguna otra parte. La segunda lee un archivo cuyo nombre no dice de dónde vino ni cuándo. La tercera confiesa un cambio hecho a mano, que es imposible de repetir porque no sabemos cuáles eran las dos filas. Y en ningún lugar dice qué hay que tener instalado.
 
-Vamos a rehacer ese trabajo con los mismos datos y resolver cada problema a medida que aparece. Al final tendrás un proyecto completo, que también puedes [descargar aquí](codigo/taller-tpm.zip) para mirarlo mientras lees. Trae todo menos los datos, y ponerlos será tu primer trabajo.
+Vamos a rehacer ese trabajo con los mismos datos y resolver cada problema a medida que aparece. Al final tendrás un proyecto completo, que también puedes [descargar aquí](codigo/taller-tpm.zip) para mirarlo mientras lees.
 
 ## Los datos como llegaron
 
-La **tasa de política monetaria** (TPM) es la tasa de interés que fija el Banco Central de Chile para mantener la inflación cerca de su meta. Tomamos sus cambios desde que empezó a bajar, en 2023. Son 14 filas y las copiamos tal como las muestra el Banco Central, con los meses en español y la coma decimal. La última viene del comunicado del 15 de diciembre de 2026, y como en las anteriores usamos el día hábil siguiente a la reunión, que es cuando empieza a regir.
+La **tasa de política monetaria** (TPM) es la tasa de interés que fija un banco central para mantener la inflación cerca de su meta. Usaremos la de un país inventado, desde que empieza a bajar en 2023. Son 14 filas simuladas: sorteamos las fechas y el tamaño de los cambios, con magnitudes parecidas a las de un país real. El desorden sí está copiado de la realidad. El archivo separa con punto y coma, trae los meses en español y usa la coma decimal, y cada fecha es el día en que empieza a regir la tasa.
 
 <<datos>>
 
-Ahora te toca a ti. Las condiciones de uso del Banco Central piden autorización para distribuir su material, así que el proyecto trae la carpeta `datos/crudos/` vacía. Abre un editor de texto, escribe `fecha;tpm` en la primera línea y después las 14 filas de la tabla, con un punto y coma entre la fecha y la tasa. La segunda línea queda así: `31 Jul 2023;10,25`. Guárdalo en esa carpeta como `tpm_banco_central.csv`. Son cinco minutos, y desde aquí en adelante no volverás a escribir un dato a mano en este capítulo.
+El archivo ya viene en la carpeta `datos/crudos/` del proyecto, con el nombre `tasa_simulada.csv`. Ábrelo una vez con un editor de texto, solo para mirarlo. En este capítulo no vas a escribir ningún dato a mano.
 
 Una persona lee esa tabla sin problemas. Para R o Python son letras, no fechas ni números, y con letras no se puede dibujar. Lo que sigue es una decisión pequeña de la que depende todo: ¿arreglamos el archivo o arreglamos los datos *después* de leerlos?
 
@@ -45,9 +45,9 @@ Con los datos limpios podemos dibujar. Es una serie de tiempo, así que pedimos 
 
 <<primero>>
 
-[[primero|La tasa de política monetaria, con los puntos unidos por una línea.]]
+[[primero|Una tasa de política monetaria simulada, con los puntos unidos por una línea.]]
 
-La figura {f:primero} une cada decisión con la siguiente en diagonal, y por eso sugiere que la tasa subió de a poco durante 2026. No ocurrió. Estuvo un año entero en 4,5% y cambió en un día. La línea supone que entre dos datos hay valores intermedios, y eso es cierto para la inflación o el empleo, no para una tasa que se decide en una reunión.
+La figura {f:primero} une cada decisión con la siguiente en diagonal, y por eso sugiere que la tasa subió de a poco durante 2026. No ocurrió. Estuvo un año entero en 4,25% y cambió en un día. La línea supone que entre dos datos hay valores intermedios, y eso es cierto para la inflación o el empleo, no para una tasa que se decide en una reunión.
 
 La forma correcta es una escalera. Cada peldaño empieza el día en que rige la nueva tasa y dura hasta la decisión siguiente.
 
@@ -130,7 +130,7 @@ git commit -m "Agrega la TPM de diciembre" # guarda, y di por qué
 git log --oneline                          # mira la historia
 ```
 
-La parte valiosa es el mensaje. "Corrige la fecha de octubre, regía desde el 18" le ahorra una tarde a quien lo lea dentro de un año, que probablemente serás tú. "Cambios" no le sirve a nadie.
+La parte valiosa es el mensaje. "Corrige la fecha de octubre, regía desde el 25" le ahorra una tarde a quien lo lea dentro de un año, que probablemente serás tú. "Cambios" no le sirve a nadie.
 
 En equipo se agrega una costumbre: nadie modifica directamente la versión buena. Cada persona trabaja en una copia, que se llama **rama**, y otra la revisa antes de unirla. Es lo que faltó en la historia con que abrimos el capítulo, un segundo par de ojos sobre el cálculo y no solo sobre el resultado.
 
@@ -143,7 +143,7 @@ No todo debe quedar en Git. Los datos muy grandes, los resultados que se rehacen
 
 ## Las claves van en otra parte
 
-Copiar 14 filas a mano está bien una vez. Para una serie diaria conviene que el programa le pida los datos directamente al Banco Central, a través de una dirección web para programas que se llama API y que veremos en el [próximo capítulo](#from-api-to-chart). El servicio pide una clave personal, y ahí aparece un riesgo nuevo. Esa clave es como la de tu correo. Si la escribes en el código, la recibe todo el que reciba el código.
+Nuestro archivo es inventado y no cambia. Una serie real recibe datos nuevos, a veces todos los días, y conviene que el programa se los pida directamente a quien la publica, a través de una dirección web para programas que se llama API y que veremos en el [próximo capítulo](#from-api-to-chart). El Banco Central de Chile tiene una y nos sirve de ejemplo. El servicio pide una clave personal, y ahí aparece un riesgo nuevo. Esa clave es como la de tu correo. Si la escribes en el código, la recibe todo el que reciba el código.
 
 La salida es guardarla en el computador y no en el proyecto. El programa la busca en una **variable de entorno**, que es un dato que el sistema recuerda y que cualquier programa puede consultar por su nombre.
 
@@ -208,7 +208,7 @@ Con esto terminan los cimientos. Sabemos qué queremos decir, qué formas se lee
 
 ## Ejercicios
 
-1. Pásale el proyecto de ejemplo ya completo, o uno tuyo, a otra persona.
+1. Pásale el proyecto de ejemplo, o uno tuyo, a otra persona.
     a. Anota cada pregunta que te haga. Cada una es un arreglo pendiente.
     b. Corrige el `LEEME.md` hasta que una tercera persona no necesite preguntar.
 2. Rompe el proyecto a propósito.
@@ -228,6 +228,6 @@ El artículo de Herndon, Ash y Pollin (2014) es una lección completa sobre cóm
 - Posit. [Introducción a renv](https://rstudio.github.io/renv/articles/renv.html).
 - Reinhart, C. M. y Rogoff, K. S. (2010). [Growth in a Time of Debt](https://doi.org/10.1257/aer.100.2.573). *American Economic Review*, 100(2), 573-578.
 
-**Datos.** Banco Central de Chile: [tasa de política monetaria, cuadro con fechas de vigencia](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/listado/BB032_2_g_Coment.pdf), [comunicado de la reunión de diciembre de 2026](https://www.bcentral.cl/web/banco-central/content/-/detalle/prensa/comunicados-rpm/comunicado-rpm-diciembre-2026), [documentación de la API](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/documentacion.html) y [acceso](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api.html).
+**Datos.** La tasa es simulada para este libro con [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py) y no corresponde a ningún país. API del ejemplo, del Banco Central de Chile: [documentación](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/documentacion.html) y [acceso](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api.html).
 
-Proyecto de ejemplo: [taller-tpm.zip](codigo/taller-tpm.zip). Código del capítulo: [cap04.R](codigo/cap04.R) y [cap04.py](codigo/cap04.py).
+Proyecto de ejemplo: [taller-tpm.zip](codigo/taller-tpm.zip). Código del capítulo: [cap04.R](codigo/cap04.R) y [cap04.py](codigo/cap04.py). Datos: [tasa_simulada.csv](datos/tasa_simulada.csv).

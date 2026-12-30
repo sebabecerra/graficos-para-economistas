@@ -76,7 +76,7 @@ Indices bring one more confusion. Our series says "2018 = 100", and many people 
 
 The October index is 105.3 on one base and 146.3 on the other, and the annual change is identical in both. So a country with an index of 146 does not sell more than one with 105. It may simply have chosen an earlier starting year.
 
-Statistics offices change the base every so often, and then more than the yardstick changes, because they also renew the sample and the products. To avoid losing the history, the two series are **spliced**: the old one is multiplied by a number that makes it match the new one in the period where both exist. Use the official spliced series when there is one and say so in the note. In [chapter 10](#inflation-fan) we will see what happens when someone forgets this step with inflation. The result is a 24% collapse that never took place.
+Statistics offices change the base every so often, and then more than the yardstick changes, because they also renew the sample and the products. To avoid losing the history, the two series are **spliced**: the old one is multiplied by a number that makes it match the new one in the period where both exist. Use the official spliced series when there is one and say so in the note. In [chapter 10](#inflation-fan) we will see what happens when someone forgets this step with inflation. The result is a 23% collapse that never took place.
 
 ## Mixing months and quarters
 

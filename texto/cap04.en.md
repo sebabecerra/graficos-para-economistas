@@ -21,15 +21,15 @@ plot(data$date, data$rate, type = "l")
 
 The code runs and the chart comes out. But it runs on that computer, and only while its owner remembers every step. The first line points to a folder that does not exist anywhere else. The second reads a file whose name does not say where it came from or when. The third confesses a change made by hand, which is impossible to repeat because we do not know which two rows they were. And nowhere does it say what has to be installed.
 
-We are going to redo that job with the same data and solve each problem as it comes up. At the end you will have a complete project, which you can also [download here](code/rate-workshop.zip) to look at while you read. It has everything except the data, and putting them in will be your first job.
+We are going to redo that job with the same data and solve each problem as it comes up. At the end you will have a complete project, which you can also [download here](code/rate-workshop.zip) to look at while you read.
 
 ## The data as they arrived
 
-The **monetary policy rate** is the interest rate that the Central Bank of Chile sets to keep inflation close to its target. We take its changes since it began to fall, in 2023. There are 14 rows, and we copied them just as the Central Bank shows them, with month names in Spanish and a decimal comma. The last one comes from the press release of 15 December 2026, and as in the others we use the business day after the meeting, which is when it takes effect.
+The **monetary policy rate** is the interest rate that a central bank sets to keep inflation close to its target. We will use that of an invented country, from the moment it begins to fall in 2023. There are 14 simulated rows: we drew the dates and the size of the changes at random, with magnitudes similar to those of a real country. The mess, on the other hand, is copied from reality. The file uses semicolons as separators, month names in Spanish and a decimal comma, as you would receive it from a Spanish-speaking country, and each date is the day the rate takes effect.
 
 <<datos>>
 
-Now it is your turn. The Central Bank's terms of use require permission to distribute its material, so the project comes with an empty `data/raw/` folder. Open a text editor, type `fecha;tpm` on the first line and then the 14 rows of the table, with a semicolon between the date and the rate. The second line looks like this: `31 Jul 2023;10,25`. Save it in that folder as `policy_rate_raw.csv`. It takes five minutes, and from here on you will not type another figure by hand in this chapter.
+The file is already in the project's `data/raw/` folder, under the name `policy_rate_simulated.csv`. Open it once in a text editor, just to look at it. You will not type a single figure by hand in this chapter.
 
 A person reads that table without trouble. For R or Python they are letters, not dates or numbers, and you cannot draw with letters. What follows is a small decision on which everything else depends: do we fix the file, or do we fix the data *after* reading them?
 
@@ -45,9 +45,9 @@ With the data clean we can draw. It is a time series, so we ask for a line, as w
 
 <<primero>>
 
-[[primero|The monetary policy rate, with the points joined by a line.]]
+[[primero|A simulated monetary policy rate, with the points joined by a line.]]
 
-Figure {f:primero} joins each decision to the next with a diagonal, and so it suggests that the rate rose little by little during 2026. That did not happen. It spent a whole year at 4.5% and changed in one day. A line assumes that between two data points there are values in the middle, and that is true of inflation or employment, not of a rate that is decided in a meeting.
+Figure {f:primero} joins each decision to the next with a diagonal, and so it suggests that the rate rose little by little during 2026. That did not happen. It spent a whole year at 4.25% and changed in one day. A line assumes that between two data points there are values in the middle, and that is true of inflation or employment, not of a rate that is decided in a meeting.
 
 The right form is a staircase. Each step begins on the day the new rate takes effect and lasts until the next decision.
 
@@ -143,7 +143,7 @@ Not everything should be kept in Git. Very large data, results that can be redon
 
 ## Keys go somewhere else
 
-Copying 14 rows by hand is fine once. For a daily series it is better for the program to ask the Central Bank for the data directly, through a web address for programs that is called an API and that we will see in the [next chapter](#from-api-to-chart). The service asks for a personal key, and with it comes a new risk. That key is like the one to your email. If you write it in the code, everyone who receives the code receives the key.
+Our file is invented and does not change. A real series receives new data, sometimes every day, and it is better for the program to ask whoever publishes it directly, through a web address for programs that is called an API and that we will see in the [next chapter](#from-api-to-chart). The Central Bank of Chile has one, and it will be our example. The service asks for a personal key, and with it comes a new risk. That key is like the one to your email. If you write it in the code, everyone who receives the code receives the key.
 
 The way out is to keep it on the computer and not in the project. The program looks for it in an **environment variable**, a value that the system remembers and that any program can look up by name.
 
@@ -228,6 +228,6 @@ The article by Herndon, Ash and Pollin (2014) is a complete lesson in how to che
 - Posit. [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html).
 - Reinhart, C. M. and Rogoff, K. S. (2010). [Growth in a Time of Debt](https://doi.org/10.1257/aer.100.2.573). *American Economic Review*, 100(2), 573-578.
 
-**Data.** Central Bank of Chile: [monetary policy rate, table with effective dates](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/listado/BB032_2_g_Coment.pdf) (in Spanish), [press release of the December 2026 meeting](https://www.bcentral.cl/web/banco-central/content/-/detalle/prensa/comunicados-rpm/comunicado-rpm-diciembre-2026) (in Spanish), [API documentation](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/documentacion_en.html) and [access](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api_en.html).
+**Data.** The rate is simulated for this book with [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py) and belongs to no real country. API used as an example, from the Central Bank of Chile: [documentation](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/documentacion_en.html) and [access](https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api_en.html).
 
-Example project: [rate-workshop.zip](code/rate-workshop.zip). Chapter code: [ch04.R](code/ch04.R) and [ch04.py](code/ch04.py).
+Example project: [rate-workshop.zip](code/rate-workshop.zip). Chapter code: [ch04.R](code/ch04.R) and [ch04.py](code/ch04.py). Data: [policy_rate_simulated.csv](data/policy_rate_simulated.csv).

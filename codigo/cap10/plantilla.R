@@ -58,7 +58,7 @@ p2 <- ggplot({{ipc}}, aes({{fecha}}, {{doce}})) +
            colour = {{gris}}, label = "{{t_meta}}") +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y",
                expand = expansion(mult = c(0.01, 0.08))) +
-  scale_y_continuous(breaks = seq(0, 14, 2), limits = c(0, 15)) +
+  scale_y_continuous(breaks = seq(0, 12, 2), limits = c(0, 13)) +
   labs(title = "{{t2}}", subtitle = "{{s2}}", caption = "{{n2}}") +
   {{tema_libro}}()
 p2
@@ -69,8 +69,8 @@ ggsave("{{out}}/{{f}}-meta-r.png", p2, width = 7, height = 4.2, dpi = 200, bg = 
 ## ---- r-errores ----
 {{errores}} <- data.frame(
   {{anio}} = c(2023, 2024, 2025),
-  {{proyectado}} = c(3.6, 2.9, 3.6),  # {{c_proy}}
-  {{efectivo}} = c(3.9, 4.5, 3.5)     # {{c_efec}}
+  {{proyectado}} = c(4.2, 3.7, 3.2),  # {{c_proy}}
+  {{efectivo}} = c(4.9, 5.0, 2.8)     # {{c_efec}}
 )
 {{errores}}$error <- {{errores}}${{efectivo}} - {{errores}}${{proyectado}}
 {{rmse}} <- sqrt(mean({{errores}}$error^2))
@@ -82,7 +82,7 @@ round({{rmse}}, 2)
 {{anclas}} <- data.frame(
   {{fecha}} = as.Date(c("2026-11-01", "2026-12-01", "2027-01-01",
                     "2027-12-01", "2028-08-01", "2028-12-01")),
-  {{doce}} = c(4.8, 5.0, 5.0, 3.6, 3.0, 3.0)
+  {{doce}} = c(4.5, 4.7, 4.7, 3.5, 3.0, 3.0)
 )
 {{meses}} <- seq(as.Date("2026-11-01"), as.Date("2028-12-01"), by = "month")
 {{central}} <- approx(
@@ -109,7 +109,7 @@ subset({{bandas}}, {{fecha}} == as.Date("2027-12-01"))
 {{proy}} <- data.frame({{fecha}} = {{meses}}, {{doce}} = {{central}})
 {{reciente}} <- subset({{ipc}}, {{fecha}} >= as.Date("2024-01-01"))
 {{cierres}} <- data.frame(
-  {{fecha}} = as.Date(c("2026-12-01", "2027-12-01", "2028-12-01")), {{doce}} = c(5.0, 3.6, 3.0)
+  {{fecha}} = as.Date(c("2026-12-01", "2027-12-01", "2028-12-01")), {{doce}} = c(4.7, 3.5, 3.0)
 )
 {{cierres}}${{texto}} <- {{etiqueta_cierre_r}}
 

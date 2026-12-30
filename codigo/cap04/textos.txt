@@ -1,4 +1,4 @@
-csv|datos/tpm_banco_central.csv|data/policy_rate_raw.csv
+csv|datos/tasa_simulada.csv|data/policy_rate_simulated.csv
 f|cap04|ch04
 cruda|cruda|raw
 meses|meses|months
@@ -27,9 +27,9 @@ hoy|hoy|today
 linea|linea|path
 rotulos|rotulos|labels
 texto|texto|label
-r1|10,25%, tras la primera baja|10.25%, after the first cut
-r2|4,5% todo un año|4.5% for a full year
-r3|4,75%|4.75%
+r1|9,75% al comienzo|9.75% at the start
+r2|4,25% todo un año|4.25% for a full year
+r3|4,50%|4.50%
 t_final|Tras un año sin cambios, la tasa volvió a subir|After a year on hold, the rate went up again
-s_final|Tasa de política monetaria de Chile, %, julio de 2023 a diciembre de 2026|Chile's monetary policy rate, %, July 2023 to December 2026
-n_final|Cada escalón empieza el día en que rige la nueva tasa. Fuente: Banco Central de Chile.|Each step starts on the day the new rate takes effect. Source: Central Bank of Chile.
+s_final|Tasa de política monetaria de un país inventado, %, julio de 2023 a diciembre de 2026|Monetary policy rate of an invented country, %, July 2023 to December 2026
+n_final|Cada escalón empieza el día en que rige la nueva tasa. Datos simulados.|Each step starts on the day the new rate takes effect. Simulated data.

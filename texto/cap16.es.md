@@ -121,10 +121,10 @@ El mismo cuidado vale para los mapas con un punto por empresa, los promedios de 
 Que un dato se pueda descargar no significa que se pueda volver a publicar. Al preparar este libro encontramos tres situaciones distintas.
 
 - El Instituto Nacional de Estadísticas de Chile permite reutilizar sus datos si se lo cita y si lo derivado se comparte con la misma licencia. Van incluidos.
-- El Banco Central de Chile no autoriza a redistribuir su material. En el [capítulo 4](#setting-up-the-workshop) cada lector copia la tabla desde la página oficial, y nosotros no la incluimos.
+- El Banco Central de Chile pide autorización para distribuir su material. No la necesitábamos para enseñar un método, y por eso la tasa del [capítulo 4](#setting-up-the-workshop) y las proyecciones del [capítulo 10](#inflation-fan) son inventadas.
 - Los datos de la EIA, del gobierno de Estados Unidos, son de dominio público. Se citan igual, porque la cita es para el lector y no para el abogado.
 
-Cuando no hay permiso queda un camino que usamos en los capítulos 12, 13 y 14, simular datos con la misma forma y decirlo en la propia figura. Sirve para enseñar un método. No sirve para afirmar nada sobre el mundo.
+Cuando no hay permiso queda un camino que usamos en los capítulos 4, 10, 12, 13 y 14, simular datos con la misma forma y decirlo en la propia figura. Sirve para enseñar un método. No sirve para afirmar nada sobre el mundo.
 
 ## Antes de publicar
 

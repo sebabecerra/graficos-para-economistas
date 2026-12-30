@@ -8,11 +8,11 @@
 
 Economists spend years learning to estimate and almost no time learning to show. At university we argue carefully about whether a coefficient is well identified, and then paste the result into a slide in whatever colours the software gives us. The problem surfaces in the first job. People who read a report, a news story or a presentation do not check the regression. They look at the charts, read the titles and decide. If the chart cannot be understood, the analysis behind it might as well not exist.
 
-This book is about that last stretch, the one that runs from a correct result to a person who understands it. We travel it with economic problems and real data: inflation and its target, the gender pay gap, the price of oil, CO₂ emissions, the soundness of banks. In each case we start from the data as they are published, make the chart anyone would make first, look at why it falls short, and improve it until it says something.
+This book is about that last stretch, the one that runs from a correct result to a person who understands it. We travel it with economic problems and with data that are real or similar to real ones: inflation and its target, the gender pay gap, the price of oil, CO₂ emissions, the funds that invest in other funds. In each case we start from the data as they usually arrive, make the chart anyone would make first, look at why it falls short, and improve it until it says something.
 
-![Inflation in Chile and its projection. We build this chart in [chapter 10](#inflation-fan).](img/ch10-final-r.png){width=100%}
+![Inflation in an invented country and its projection, with simulated data. We build this chart in [chapter 10](#inflation-fan).](img/ch10-final-r.png){width=100%}
 
-This figure shows where we are heading. At first sight it is a line and a blue smudge, but every element is a decision. The title states a conclusion rather than the name of the series. The black line stops where the observed data end. The smudge widens because uncertainty grows with time, and its three shades say how much confidence each part deserves. The note at the bottom separates what the Central Bank projects from what we calculated ourselves. As you move through the book you will be able to make those decisions on your own, and to argue with the ones other people made.
+This figure shows where we are heading. At first sight it is a line and a blue smudge, but every element is a decision. The title states a conclusion rather than the name of the series. The black line stops where the observed data end. The smudge widens because uncertainty grows with time, and its three shades say how much confidence each part deserves. The note at the bottom warns that the data are simulated and separates what the central bank projects from what we calculated ourselves. As you move through the book you will be able to make those decisions on your own, and to argue with the ones other people made.
 
 ## Who it is for {-}
 
@@ -40,7 +40,7 @@ Figures carry the number of their chapter, so figure 3.2 is the second one in ch
 
 ## About the data {-}
 
-The figures come from public sources, and every chart cites its own. Chapters 12, 13 and 14 and one section of chapter 16 use simulated data, and every chart says so. We also say when a figure is our own calculation. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
+Most figures come from public sources, and every chart cites its own. Chapters 2, 4, 10, 12, 13 and 14 and one section of chapter 16 use simulated data, similar to real ones, and they say so. The banks, funds and firms in those data are invented. We also say when a figure is our own calculation. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
 
 You can read the whole book here and use its code to learn. Everything is in the [GitHub repository](https://github.com/sebabecerra/graficos-para-economistas). The text and figures are © Sebastián Becerra, and republishing them requires permission. Each dataset keeps the terms of use of its source.
 

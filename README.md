@@ -12,7 +12,7 @@ Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte c
 
 **Leer / Read:** https://sebabecerra.github.io/libro/
 
-Son diecisiete capítulos en cuatro partes. Los datos son públicos y reales, salvo los de los capítulos 12, 13, 14 y una sección del 16, que son simulados. / *Seventeen chapters in four parts. The data are public and real, except in chapters 12, 13, 14 and one section of chapter 16, where they are simulated.*
+Son diecisiete capítulos en cuatro partes. Los datos son públicos y reales, salvo los de los capítulos 2, 4, 10, 12, 13, 14 y una sección del 16, que son simulados. / *Seventeen chapters in four parts. The data are public and real, except in chapters 2, 4, 10, 12, 13, 14 and one section of chapter 16, where they are simulated.*
 
 ## Usar el código / Using the code
 
@@ -22,12 +22,6 @@ Son diecisiete capítulos en cuatro partes. Los datos son públicos y reales, sa
     cd en && Rscript code/ch01.R         # or python code/ch01.py
 
 Necesitas R 4.1 o superior (ggplot2, dplyr, tidyr, patchwork, scales, plotly, jsonlite) o Python 3.10 o superior (pandas, numpy, scipy, matplotlib, plotly), en un sistema configurado en UTF-8.
-
-## El dato que falta / The missing file
-
-El Banco Central de Chile pide autorización para distribuir su material, así que la tabla de la tasa de política monetaria del capítulo 4 no está en el repositorio. Cópiala desde el capítulo: `fecha;tpm` en la primera línea y luego 14 filas como `31 Jul 2023;10,25`. Guárdala como `tpm_banco_central.csv` en `datos/` y en `es/datos/`, y con el nombre `policy_rate_raw.csv` en `datos/` y en `en/data/`.
-
-*The Central Bank of Chile requires permission to distribute its material, so the policy rate table from chapter 4 is not included. Copy it from the chapter and save it under those names.*
 
 ## Armar el libro / Building the book
 
