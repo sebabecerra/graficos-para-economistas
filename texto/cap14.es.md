@@ -126,7 +126,7 @@ Hay redes en todas partes: qué países comercian entre sí, qué directores se 
 - [ ] ¿Distinguí entre estar conectado y tener algo en juego?
 - [ ] Si los datos son reales, ¿puedo publicar los nombres?
 
-Con seiscientos puntos aprendimos a apagar casi todo para que se vean ocho. El último desafío lleva esa idea al límite. Son treinta y nueve líneas y solo una importa.
+Con seiscientos puntos aprendimos a apagar casi todo para que se vean ocho. El próximo desafío lleva esa idea al límite. Son treinta y nueve líneas y solo una importa.
 
 ## Ejercicios
 

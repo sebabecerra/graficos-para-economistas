@@ -126,7 +126,7 @@ Networks are everywhere: which countries trade with each other, which directors 
 - [ ] Did I separate being connected from having something at stake?
 - [ ] If the data are real, am I allowed to publish the names?
 
-With six hundred points we learned to turn almost everything off so that eight could be seen. The last challenge takes that idea to the limit. There are thirty-nine lines and only one matters.
+With six hundred points we learned to turn almost everything off so that eight could be seen. The next challenge takes that idea to the limit. There are thirty-nine lines and only one matters.
 
 ## Exercises
 
