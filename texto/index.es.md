@@ -1,18 +1,18 @@
 # Prefacio {- #index}
 
-<img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Tapa del libro Gráficos para economistas, de Sebastián Becerra">
+<img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Tapa del libro Visualizar la economía, de Sebastián Becerra">
 
 [Un libro para aprender a hacer gráficos de economía que se entienden. Es para estudiantes, analistas en su primer trabajo y cualquiera que use datos y nunca tuvo un curso de esto. Se lee gratis en línea.]{.entrada}
 
 [Empezar a leer](#a-chart-is-an-argument){.boton} [Código y datos](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
 
-Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe de un banco central, de un ministerio o de una empresa no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
+Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe, una noticia o una presentación no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
 
 Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, la solvencia de los bancos. En cada caso partimos de los datos tal como se publican, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.
 
 ![Inflación de Chile y su proyección. Construimos este gráfico en el [capítulo 10](#inflation-fan).](img/cap10-final-r.png){width=100%}
 
-Esta figura muestra hacia dónde vamos. A primera vista es una línea y una mancha azul, pero cada elemento responde a una decisión. El título dice una conclusión y no el nombre de la serie. La línea negra se detiene donde terminan los datos observados. La mancha se ensancha porque la incertidumbre crece con el tiempo, y sus tres tonos indican cuánta confianza merece cada tramo. La nota al pie separa lo que proyecta el Banco Central de lo que calculamos nosotros. Hacia la mitad del libro podrás tomar esas decisiones por tu cuenta, y también discutir las que tomaron otros.
+Esta figura muestra hacia dónde vamos. A primera vista es una línea y una mancha azul, pero cada elemento responde a una decisión. El título dice una conclusión y no el nombre de la serie. La línea negra se detiene donde terminan los datos observados. La mancha se ensancha porque la incertidumbre crece con el tiempo, y sus tres tonos indican cuánta confianza merece cada tramo. La nota al pie separa lo que proyecta el Banco Central de lo que calculamos nosotros. A medida que avances podrás tomar esas decisiones por tu cuenta, y también discutir las que tomaron otros.
 
 ## Para quién es {-}
 
@@ -26,9 +26,9 @@ Los primeros cuatro capítulos son los cimientos. Empezamos por la pregunta que 
 
 La segunda parte se ocupa de los datos que un economista usa todos los días. Aprendemos a traerlos desde su fuente y a desconfiar de ellos ([capítulo 5](#from-api-to-chart)), a leer una serie que sube y baja con las estaciones ([capítulo 6](#time-series)), a comparar cosas medidas en unidades distintas ([capítulo 7](#comparing-assets-and-countries)) y a mirar relaciones sin confundirlas con causas ([capítulo 8](#relationships)). El [capítulo 9](#interactivity) pregunta cuándo vale la pena que un gráfico se pueda tocar.
 
-En la tercera parte llevamos esas herramientas a las instituciones: la inflación y su abanico, la curva de rendimiento, los bancos, los fondos, las redes financieras, el clima. Son los temas de un informe de política monetaria o de estabilidad financiera, y cada uno trae una dificultad propia que los capítulos anteriores no resuelven del todo.
+En la tercera parte probamos esas herramientas con gráficos más difíciles: una proyección que tiene que mostrar su incertidumbre, una curva de tasas, una red, un texto convertido en datos. Los temas van de la inflación al clima, y cada uno trae un problema de diseño que los capítulos anteriores no resuelven del todo.
 
-La última parte cambia de escala. Ya no se trata de hacer un buen gráfico, sino de que un equipo entero publique muchos, a tiempo, con el mismo estilo y sin revelar lo que no debe. El libro termina con un proyecto en que haces tu propio informe breve de estabilidad financiera.
+La última parte cambia de escala. Ya no se trata de hacer un buen gráfico, sino de hacer muchos, a tiempo, con el mismo estilo y sin revelar lo que no se debe. El libro termina con un proyecto en que haces tu propio informe breve.
 
 Los capítulos están pensados para leerse en orden, porque las ideas y varios datos vuelven. El petróleo que comparamos con las monedas en el capítulo 7, por ejemplo, es el mismo que recorre los estrechos del mapa del capítulo 9. Aun así, si buscas algo puntual puedes entrar directamente ahí.
 

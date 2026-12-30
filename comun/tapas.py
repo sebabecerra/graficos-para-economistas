@@ -2,21 +2,23 @@
 import csv,math,base64,os
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw,ImageFont
-# Para probar otro título basta cambiar 'l' (tres líneas) y 's' (bajada) en T
+# Para probar otro título basta cambiar 'l' (sus líneas) y 's' (bajada), 'e' (ejemplos) en T
 AQ=os.path.dirname(os.path.abspath(__file__));D=os.path.join(AQ,'..','datos','')
 F=base64.b64encode(open(AQ+'/space-grotesk.woff2','rb').read()).decode()
 W,H=1000,1414
-T={'es':dict(l=['Gráficos','para','economistas'],s='De los fundamentos al banco central',ch='Chile'),
-'en':dict(l=['Charts','for','Economists'],s='From the foundations to the central bank',ch='Chile')}
+T={'es':dict(l=['Visualizar','la economía'],s=['Cómo pensar y comunicar','con datos económicos'],e='Con ejemplos en R y Python',ch='Chile'),
+'en':dict(l=['Visualizing','the Economy'],s=['How to Think and Communicate','with Economic Data'],e='With Examples in R and Python',ch='Chile')}
 def tx(x,y,t,s,c,w=400,a='start',e=''):return f'<text x="{x}" y="{y}" font-size="{s}" fill="{c}" font-weight="{w}" text-anchor="{a}" {e}>{t}</text>'
 def marco(L,c1,c2,ac):
-    z=min(152,round(152*11/max(map(len,L['l']))))  # el título se cambia solo en T; el tamaño se ajusta
-    o=''.join(tx(66,205+i*138,t,z,c1,700,e='letter-spacing="-7"') for i,t in enumerate(L['l']))
-    return o+tx(72,560,L['s'],42,c2)+tx(72,1330,'Sebastián Becerra',50,c1,600)+tx(928,1330,'R + Python',42,ac,600,'end')
+    z=min(147,round(147*11/max(map(len,L['l']))))  # el título se cambia solo en T; el tamaño se ajusta
+    n=len(L['l']);o=''.join(tx(66,210+i*145,t,z,c1,700,e='letter-spacing="-7"') for i,t in enumerate(L['l']))
+    y=210+(n-1)*145+92
+    o+=''.join(tx(72,y+i*56,t,46,c2) for i,t in enumerate(L['s']))
+    return o+tx(72,1330,'Sebastián Becerra',50,c1,600)+tx(72,y+len(L['s'])*56+26,L['e'],40,ac,600)
 def A(L):
     v=[float(r['var_12m']) for r in csv.DictReader(open(D+'ipc_chile.csv'))][8:]
     c=[4.8,5.0]+[5-1.4*k/11 for k in range(12)]+[3.6-.6*k/8 for k in range(1,9)]+[3]*4
-    n=len(v)-1;X=lambda m:m*W/(n+len(c)-1);Y=lambda z:1230-z*41;o=''
+    n=len(v)-1;X=lambda m:m*W/(n+len(c)-1);Y=lambda z:1215-z*38;o=''
     for z,col in((1.645,'#5c3700'),(.954,'#a86500'),(.426,'#ffb000')):
         d=[z*1*.94*min(1,(h/12)**.5) for h in range(len(c))]
         o+=f'<polygon fill="{col}" points="'+' '.join([f'{X(n+h):.1f},{Y(q+d[h]):.1f}' for h,q in enumerate(c)]+[f'{X(n+h):.1f},{Y(c[h]-d[h]):.1f}' for h in reversed(range(len(c)))])+'"/>'
@@ -59,3 +61,4 @@ for i,(n,t) in enumerate((('A','A. Inflación y proyección'),('B','B. Lo que im
 s.save(f'{AQ}/tapas.png')
 # la tapa elegida, en el tamaño que usa el libro
 for l in T:Image.open(f'{AQ}/tapa_A_{l}.png').convert('RGB').resize((800,1131),Image.LANCZOS).save(f'{AQ}/tapa-{l}.jpg',quality=88)
+for l in T:Image.open(f'{AQ}/tarjeta_A_{l}.png').convert('RGB').save(f'{AQ}/tarjeta_{l}.jpg',quality=92)

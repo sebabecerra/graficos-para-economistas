@@ -1,6 +1,10 @@
-# Gráficos para economistas / Charts for Economists
+# Visualizar la economía / Visualizing the Economy
 
-**De los fundamentos al banco central, con R y Python.** Sebastián Becerra.
+**Cómo pensar y comunicar con datos económicos.** Con ejemplos en R y Python.
+
+***How to Think and Communicate with Economic Data.*** *With Examples in R and Python.*
+
+Sebastián Becerra
 
 Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte con un gráfico que no funciona, descubre por qué y lo mejora paso a paso, con datos reales, código en R y Python y ejercicios.
 
