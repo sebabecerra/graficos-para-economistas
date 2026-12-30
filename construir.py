@@ -29,8 +29,8 @@ def salidas_r(T,cwd):
         if l.startswith('@@'):k=l[2:];o[k]=''
         elif k:o[k]+=l+'\n'
     return {a:b.rstrip() for a,b in o.items()}
-L={'es':dict(fecha='Primera versión, diciembre de 2026',t='Visualizar la economía',s='Cómo pensar y comunicar con datos económicos. Ejemplos en R y Python',cod='codigo',n='cap',dat='datos',ficha='Ficha del capítulo, en preparación',preg='La pregunta',res='Lo que vas a construir',sec='Secciones',da='Los datos',ej='Para adelantar',menu='Visualizar la economía',fig='Figura ',tab='Tabla '),
-'en':dict(fecha='First version, December 2026',t='Visualizing the Economy',s='How to Think and Communicate with Economic Data. Examples in R and Python',cod='code',n='ch',dat='data',ficha='Chapter outline, in preparation',preg='The question',res='What you will build',sec='Sections',da='The data',ej='Get started',menu='Visualizing the Economy',fig='Figure ',tab='Table ')}
+L={'es':dict(fecha='Primera versión, diciembre de 2026',t='Visualizar la economía',s='Cómo pensar y comunicar con datos económicos. Aplicaciones reales en R y Python',cod='codigo',n='cap',dat='datos',ficha='Ficha del capítulo, en preparación',preg='La pregunta',res='Lo que vas a construir',sec='Secciones',da='Los datos',ej='Para adelantar',menu='Visualizar la economía',fig='Figura ',tab='Tabla '),
+'en':dict(fecha='First version, December 2026',t='Visualizing the Economy',s='How to Think and Communicate with Economic Data. Real-World Applications in R and Python',cod='code',n='ch',dat='data',ficha='Chapter outline, in preparation',preg='The question',res='What you will build',sec='Sections',da='The data',ej='Get started',menu='Visualizing the Economy',fig='Figure ',tab='Table ')}
 shutil.rmtree('sitio',ignore_errors=True);armando=[];ROT={}
 for i,g in enumerate(('es','en')):
     v=L[g];b=f'build/{g}';shutil.rmtree(b,ignore_errors=True);os.makedirs(b)
