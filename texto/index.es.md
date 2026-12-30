@@ -2,6 +2,10 @@
 
 <img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Tapa del libro Gráficos para economistas, de Sebastián Becerra">
 
+[Un libro para aprender a hacer gráficos de economía que se entienden. Es para estudiantes, analistas en su primer trabajo y cualquiera que use datos y nunca tuvo un curso de esto. Se lee gratis en línea.]{.entrada}
+
+[Empezar a leer](#a-chart-is-an-argument){.boton} [Código y datos](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
+
 Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe de un banco central, de un ministerio o de una empresa no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
 
 Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, la solvencia de los bancos. En cada caso partimos de los datos tal como se publican, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.
@@ -28,6 +32,12 @@ La última parte cambia de escala. Ya no se trata de hacer un buen gráfico, sin
 
 Los capítulos están pensados para leerse en orden, porque las ideas y varios datos vuelven. El petróleo que comparamos con las monedas en el capítulo 7, por ejemplo, es el mismo que recorre los estrechos del mapa del capítulo 9. Aun así, si buscas algo puntual puedes entrar directamente ahí.
 
+## Convenciones del libro {-}
+
+El código aparece en recuadros con dos pestañas, R y Python. Si eliges una, el resto del libro se abre en ese lenguaje. Debajo del código, con una línea gris a la izquierda, va el resultado que deberías ver en tu pantalla. Los nombres de archivos, funciones y columnas se escriben `así`.
+
+Las figuras llevan el número de su capítulo, de modo que la figura 3.2 es la segunda del capítulo 3. Casi todos los capítulos terminan con una lista para revisar tus propios gráficos y con ejercicios.
+
 ## Sobre los datos {-}
 
 Las cifras vienen de fuentes públicas y cada figura cita la suya. Cuando un dato es simulado o es un cálculo nuestro, lo decimos en la misma figura. Las opiniones no representan a ninguna institución.
@@ -37,3 +47,7 @@ Puedes leer el libro completo aquí y usar su código para aprender. Todo está 
 ## Qué está listo {-}
 
 Este libro se está escribiendo. Están completos los primeros diez capítulos: las partes I y II, y el primero de la parte III. Los otros diez aparecen en el índice como una ficha, con la pregunta del capítulo, el gráfico que vamos a construir, las secciones, los datos y un ejercicio para adelantar.
+
+## Comentarios y errores {-}
+
+Si encuentras un error, un código que no corre o una explicación que no se entiende, cuéntanos [abriendo un comentario en GitHub](https://github.com/sebabecerra/graficos-para-economistas/issues/new). Indica el capítulo y, si es sobre código, el mensaje que te apareció. Se necesita una cuenta gratuita de GitHub y el comentario queda a la vista de todos.

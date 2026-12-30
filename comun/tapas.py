@@ -58,4 +58,4 @@ for i,(n,t) in enumerate((('A','A. Inflación y proyección'),('B','B. Lo que im
     d.text((30+i*670,22),t,fill='#111',font=fo);s.paste(Image.open(f'{AQ}/tapa_{n}_es.png').resize((640,905),Image.LANCZOS),(30+i*670-0,80))
 s.save(f'{AQ}/tapas.png')
 # la tapa elegida, en el tamaño que usa el libro
-for l in T:Image.open(f'{AQ}/tapa_B_{l}.png').convert('RGB').resize((800,1131),Image.LANCZOS).save(f'{AQ}/tapa-{l}.jpg',quality=88)
+for l in T:Image.open(f'{AQ}/tapa_A_{l}.png').convert('RGB').resize((800,1131),Image.LANCZOS).save(f'{AQ}/tapa-{l}.jpg',quality=88)

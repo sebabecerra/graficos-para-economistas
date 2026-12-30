@@ -2,6 +2,10 @@
 
 <img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Cover of Charts for Economists, by Sebastián Becerra">
 
+[A book for learning to make economic charts that people understand. It is for students, analysts in their first job, and anyone who uses data and never had a course on this. Free to read online.]{.entrada}
+
+[Start reading](#a-chart-is-an-argument){.boton} [Code and data](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
+
 Economists spend years learning to estimate and almost no time learning to show. At university we argue carefully about whether a coefficient is well identified, and then paste the result into a slide in whatever colours the software gives us. The problem surfaces in the first job. People who read a report from a central bank, a ministry or a company do not check the regression. They look at the charts, read the titles and decide. If the chart cannot be understood, the analysis behind it might as well not exist.
 
 This book is about that last stretch, the one that runs from a correct result to a person who understands it. We travel it with economic problems and real data: inflation and its target, the gender pay gap, the price of oil, CO₂ emissions, the soundness of banks. In each case we start from the data as they are published, make the chart anyone would make first, look at why it falls short, and improve it until it says something.
@@ -28,6 +32,12 @@ The last part changes scale. The task is no longer to make one good chart, but f
 
 The chapters are meant to be read in order, because ideas and several datasets come back. The oil we compare with currencies in chapter 7, for instance, is the same oil that crosses the straits on the map in chapter 9. Still, if you are looking for something specific you can go straight there.
 
+## Conventions used in this book {-}
+
+Code appears in boxes with two tabs, R and Python. Once you choose one, the rest of the book opens in that language. Below the code, with a grey line on the left, is the result you should see on your screen. File, function and column names are written `like this`.
+
+Figures carry the number of their chapter, so figure 3.2 is the second one in chapter 3. Almost every chapter ends with a checklist for your own charts and with exercises.
+
 ## About the data {-}
 
 The figures come from public sources, and every chart cites its own. When data are simulated or are our own calculation, the chart says so. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
@@ -37,3 +47,7 @@ You can read the whole book here and use its code to learn. Everything is in the
 ## What is ready {-}
 
 This book is still being written. The first ten chapters are complete: parts I and II, and the first chapter of part III. The other ten appear in the table of contents as an outline, with the chapter's question, the chart we are going to build, the sections, the data and an exercise to get started.
+
+## Comments and errors {-}
+
+If you find a mistake, code that does not run or an explanation that is hard to follow, tell us by [opening an issue on GitHub](https://github.com/sebabecerra/graficos-para-economistas/issues/new). Mention the chapter and, if it is about code, the message you got. You need a free GitHub account, and your comment will be public.
