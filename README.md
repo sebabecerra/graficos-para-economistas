@@ -1,8 +1,8 @@
 # Visualizar la economía / Visualizing the Economy
 
-**Cómo pensar y comunicar con datos económicos.** Con ejemplos en R y Python.
+**Cómo pensar y comunicar con datos económicos.** Ejemplos en R y Python.
 
-***How to Think and Communicate with Economic Data.*** *With Examples in R and Python.*
+***How to Think and Communicate with Economic Data.*** *Examples in R and Python.*
 
 Sebastián Becerra
 

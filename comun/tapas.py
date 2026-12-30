@@ -6,8 +6,8 @@ from PIL import Image,ImageDraw,ImageFont
 AQ=os.path.dirname(os.path.abspath(__file__));D=os.path.join(AQ,'..','datos','')
 F=base64.b64encode(open(AQ+'/space-grotesk.woff2','rb').read()).decode()
 W,H=1000,1414
-T={'es':dict(l=['Visualizar','la economía'],s=['Cómo pensar y comunicar','con datos económicos'],e='Con ejemplos en R y Python',ch='Chile'),
-'en':dict(l=['Visualizing','the Economy'],s=['How to Think and Communicate','with Economic Data'],e='With Examples in R and Python',ch='Chile')}
+T={'es':dict(l=['Visualizar','la economía'],s=['Cómo pensar y comunicar','con datos económicos'],e='Ejemplos en R y Python',ch='Chile'),
+'en':dict(l=['Visualizing','the Economy'],s=['How to Think and Communicate','with Economic Data'],e='Examples in R and Python',ch='Chile')}
 def tx(x,y,t,s,c,w=400,a='start',e=''):return f'<text x="{x}" y="{y}" font-size="{s}" fill="{c}" font-weight="{w}" text-anchor="{a}" {e}>{t}</text>'
 def marco(L,c1,c2,ac):
     z=min(147,round(147*11/max(map(len,L['l']))))  # el título se cambia solo en T; el tamaño se ajusta
