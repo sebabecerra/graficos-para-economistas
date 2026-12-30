@@ -36,6 +36,7 @@ for i,g in enumerate(('es','en')):
     v=L[g];b=f'build/{g}';shutil.rmtree(b,ignore_errors=True);os.makedirs(b)
     for d in ('img',v['cod'],v['dat']):shutil.copytree(f'{g}/{d}',f'{b}/{d}')
     for f in ('estilo.css','libro.js'):shutil.copy(f'comun/{f}',b)
+    shutil.copy(f'comun/tapa-{g}.jpg',f'{b}/img/tapa.jpg')
     def capitulo(num):
       n=f"{v['n']}{num:02d}"
       r=trozos(f"{g}/{v['cod']}/{n}.R");p=trozos(f"{g}/{v['cod']}/{n}.py")
@@ -100,18 +101,8 @@ for g,v,b,pr in armando:
     # el Banco Central pide autorización para distribuir su material: el lector lo copia de la tabla
     for f in ('tpm_banco_central.csv','policy_rate_raw.csv'):
         if os.path.exists(f'sitio/{g}/{v["dat"]}/{f}'):os.remove(f'sitio/{g}/{v["dat"]}/{f}')
-# portada: la serie real del capítulo 10 y su abanico
-import csv
-a=[float(x['var_12m']) for x in csv.DictReader(open('datos/ipc_chile.csv'))]
-c=[4.8,5.0]+[5-1.4*k/11 for k in range(12)]+[3.6-.6*k/8 for k in range(1,9)]+[3]*4
-X=lambda m:round(m*1200/(len(a)+len(c)-2),1);Y=lambda v:round(320-v*21,1);n0=len(a)-1;o=''
-for z,col in((1.645,'#2f6db5'),(.954,'#5a92d3'),(.426,'#94bdeb')):
-    d=[z*.94*min(1,(h/12)**.5) for h in range(len(c))]
-    o+='<polygon fill="%s" points="%s"/>'%(col,' '.join([f'{X(n0+h)},{Y(v+d[h])}' for h,v in enumerate(c)]+[f'{X(n0+h)},{Y(c[h]-d[h])}' for h in reversed(range(len(c)))]))
-o+=f'<path d="M0 {Y(3)}H1200" stroke="#fff" stroke-dasharray="6 6" opacity=".7"/>'
-o+='<polyline fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" points="%s"/>'%' '.join(f'{X(m)},{Y(v)}' for m,v in enumerate(a))
-o+=f'<circle cx="{X(n0)}" cy="{Y(a[-1])}" r="8" fill="#f47230"/>'
-open('sitio/index.html','w',encoding='utf8').write(open('comun/portada.html',encoding='utf8').read().replace('__P__',o))
+# portada con la tapa; las tapas se dibujan con comun/tapas.py
+shutil.copy('comun/portada.html','sitio/index.html');shutil.copy('comun/tapa-es.jpg','sitio/')
 # la leyenda de cada figura lleva su número
 for (g,num),rot in ROT.items():
     slug=re.search(r'\{#([\w-]+)\}',open(f'texto/cap{num:02d}.{g}.md',encoding='utf8').readline())[1]

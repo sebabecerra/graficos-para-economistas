@@ -1,5 +1,7 @@
 # Preface {- #index}
 
+<img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Cover of Charts for Economists, by Sebastián Becerra">
+
 Economists spend years learning to estimate and almost no time learning to show. At university we argue carefully about whether a coefficient is well identified, and then paste the result into a slide in whatever colours the software gives us. The problem surfaces in the first job. People who read a report from a central bank, a ministry or a company do not check the regression. They look at the charts, read the titles and decide. If the chart cannot be understood, the analysis behind it might as well not exist.
 
 This book is about that last stretch, the one that runs from a correct result to a person who understands it. We travel it with economic problems and real data: inflation and its target, the gender pay gap, the price of oil, CO₂ emissions, the soundness of banks. In each case we start from the data as they are published, make the chart anyone would make first, look at why it falls short, and improve it until it says something.

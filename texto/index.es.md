@@ -1,5 +1,7 @@
 # Prefacio {- #index}
 
+<img class="tapa" src="img/tapa.jpg" width="800" height="1131" alt="Tapa del libro Gráficos para economistas, de Sebastián Becerra">
+
 Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe de un banco central, de un ministerio o de una empresa no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
 
 Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, la solvencia de los bancos. En cada caso partimos de los datos tal como se publican, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.

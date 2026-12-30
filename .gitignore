@@ -8,3 +8,6 @@ Rplots.pdf
 # el Banco Central de Chile pide autorización para distribuir su material
 tpm_banco_central.csv
 policy_rate_raw.csv
+comun/tapa_*.png
+comun/tarjeta_*.png
+comun/tapas.png
