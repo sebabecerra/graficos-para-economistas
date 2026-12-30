@@ -1,7 +1,8 @@
 """Arma los dos libros: python3 construir.py (requiere R con bookdown, pandoc, y Python)."""
 import subprocess,re,os,shutil,sys,io,contextlib
+os.environ['LC_ALL']='C.UTF-8'
 R=os.path.dirname(os.path.abspath(__file__));os.chdir(R);sys.path.insert(0,'texto')
-from fichas import F,PARTES
+from partes import PARTES
 for f in ('tpm_banco_central.csv','policy_rate_raw.csv'):
     if not os.path.exists('datos/'+f):sys.exit(f'Falta datos/{f}: lee "El dato que falta" en README.md')
 import matplotlib;matplotlib.use('agg');matplotlib.rcParams['figure.max_open_warning']=0
@@ -55,19 +56,16 @@ for i,g in enumerate(('es','en')):
       ROT[g,num]=re.findall(r'\(\\#fig:(\w+)\)',t)
       return re.sub(r'^<<(\w+)>>$',tabs,t,flags=re.M)
     from concurrent.futures import ThreadPoolExecutor
-    listos=[n for n in range(1,21) if os.path.exists(f'texto/cap{n:02d}.{g}.md')]
+    listos=range(1,18)
     with ThreadPoolExecutor(4) as ex:RO=dict(zip(listos,ex.map(lambda q:salidas_r(trozos(f"{g}/{v['cod']}/{v['n']}{q:02d}.R"),b),listos)))
     hechos={q:capitulo(q) for q in listos}
     # los bloques ```r son texto: nada se ejecuta de nuevo en knitr
     idx=open(f'texto/index.{g}.md',encoding='utf8').read()
     open(f'{b}/index.Rmd','w',encoding='utf8').write(f'---\ntitle: "{v["t"]}"\nsubtitle: "{v["s"]}"\nauthor: "Sebastián Becerra"\ndate: "{v["fecha"]}"\nsite: bookdown::bookdown_site\ndocumentclass: book\nlang: {g}\n---\n\n'+idx)
     fs=['index.Rmd']
-    for n in range(1,21):
+    for n in range(1,18):
         part=f'# (PART) {PARTES[n][i]} {{-}}\n\n' if n in PARTES else ''
-        if n in hechos:s=hechos[n]
-        else:
-            slug,*tx=F[n];t,q,a,se,d,e=tx[i]
-            s=f'# {t} {{#{slug}}}\n\n[{v["ficha"]}]{{.ficha}}\n\n**{v["preg"]}.** {q}\n\n**{v["res"]}.** {a}\n\n## {v["sec"]} {{-}}\n\n'+'\n'.join('- '+z for z in se)+f'\n\n## {v["da"]} {{-}}\n\n{d}\n\n## {v["ej"]} {{-}}\n\n{e}\n'
+        s=hechos[n]
         f=f'{n:02d}.Rmd';fs.append(f);open(f'{b}/{f}','w',encoding='utf8').write(part+s)
     open(f'{b}/_bookdown.yml','w').write(f'book_filename: libro\noutput_dir: ../../sitio/{g}\nrmd_files: {fs}\nlanguage:\n  label:\n    fig: "{v["fig"]}"\n    tab: "{v["tab"]}"\n  ui:\n    chapter_name: ""\n')
     open(f'{b}/_output.yml','w').write(f'''bookdown::gitbook:

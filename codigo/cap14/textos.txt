@@ -1,0 +1,68 @@
+csv|datos/red_fondos.csv|data/fund_nodes.csv
+csv2|datos/red_inversiones.csv|data/fund_edges.csv
+f|cap14|ch14
+fondos|fondos|funds
+inv|inversiones|holdings
+fondo|fondo|fund
+adm|administradora|manager
+tipo|tipo|type
+de|desde|from
+desde_py|desde|source
+hacia|hacia|to
+arcos|arcos|links
+grado|grado|degree
+recibe|recibe|received
+misma|misma|same
+fuerzas|fuerzas|forces
+pasos|pasos|steps
+posicion|posicion|position
+orden|orden|order
+angulo|angulo|angle
+inicio|inicio|start
+empuja|empuja|push
+tira|tira|pull
+largo|largo|length
+mover|mover|move
+mayores|mayores|largest
+colores|colores|colours
+color|color|colour
+mutuo|mutuo|mutual
+inversion|inversion|investment
+privado|privado|private
+l_mutuo|fondo mutuo|mutual fund
+l_inversion|fondo de inversión|investment fund
+l_privado|fondo privado|private fund
+otras|otras administradoras|other managers
+paneles|paneles|panels
+t_pasos|Las fuerzas ordenan la red sin que nadie les diga cómo|Forces arrange the network without being told how
+p0|al empezar|at the start
+p1|30 pasos|30 steps
+p2|300 pasos|300 steps
+n_sim|Red simulada: 659 fondos y 1.500 inversiones inventadas.|Simulated network: 659 funds and 1,500 invented holdings.
+t_final|Tres de cada cuatro inversiones entre fondos quedan en casa|Three in four investments between funds stay in the family
+s_final|Cada figura es un fondo y cada flecha va del que invierte al que recibe. Color: las ocho administradoras mayores|Each mark is a fund and each arrow runs from the investor to the fund that receives. Colour: the eight largest managers
+n_final|Un fondo más grande recibe inversión de más fondos. La posición no tiene unidades. Red simulada, con 659 fondos inventados.|A larger mark receives money from more funds. Position has no units. Simulated network of 659 invented funds.
+quien|quien|who
+dependen|dependen|exposed
+ola|ola|wave
+nivel|nivel|level
+actual|actual|current
+foco|foco|focus
+centros|centros|centres
+t_ola|De 314 fondos conectados con G01-17, pocos arriesgan algo|Of 314 funds linked to G01-17, few have anything at stake
+t_ola1|quiénes están conectados|who is linked
+t_ola2|cuánto tienen en juego|how much is at stake
+o_1|invierte directo|invests directly
+o_2|a través de otros|through others
+o_f|G01-17|G01-17
+cartera|cartera|portfolio
+exposicion|exposicion|exposure
+paso|paso|step
+n_o|numero|number
+nombre|nombre|name
+pct|porcentaje|percent
+c1|todos se empujan, y más fuerte los que tienen más conexiones|everyone pushes everyone, harder if they have more links
+c2|los conectados se atraen|linked funds pull each other
+c3|una gravedad suave impide que se vayan lejos|a gentle gravity keeps them from drifting away
+c4|cada uno avanza un poco, y cada vez menos|each one moves a little, and less every time
+n_ola|Izquierda: cualquier conexión, directa o a través de otros. Derecha: más de 0,1% de la cartera. Red simulada.|Left: any link, direct or through others. Right: more than 0.1% of the portfolio. Simulated network.

@@ -110,7 +110,7 @@ The difference between arguing and manipulating lies in what readers are able to
 
 One way of testing yourself is to imagine that the chart is going to the person who disagrees with you the most. That person may dispute the conclusion, and is entitled to. What they should not be able to say is that you hid something from them.
 
-In economics this matters more than in football. A badly drawn ranking of banks can worry the depositors of a healthy institution, and inflation on a cut axis can look like a crisis or look like calm, whichever is convenient. We will return to that limit in chapter 10, when the chart is about a future nobody knows, and in chapter 19, when the problem is what cannot be shown.
+In economics this matters more than in football. A badly drawn ranking of banks can worry the depositors of a healthy institution, and inflation on a cut axis can look like a crisis or look like calm, whichever is convenient. We will return to that limit in chapter 10, when the chart is about a future nobody knows, and in chapter 16, when the problem is what cannot be shown.
 
 ## When you do not need a chart
 

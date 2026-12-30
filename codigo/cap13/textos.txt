@@ -1,0 +1,63 @@
+csv|datos/incertidumbre.csv|data/uncertainty.csv
+f|cap13|ch13
+serie|serie|series
+dia|dia|day
+indice|indice|index
+media|media|smooth
+centrada|centrada|centred
+suavizar|suavizar|smoothing
+eventos|eventos|events
+texto|texto|label
+valor|valor|value
+piso|piso|level
+pisos|pisos|levels
+ancho|ancho|width
+inicio|inicio|start
+fin|fin|end
+libre|libre|free_at
+asignar|asignar_pisos|assign_levels
+bandas|bandas|bands
+desde|desde|from_day
+hasta|hasta|to_day
+altura|altura|height
+anios|anios|years
+antes|antes|before
+vuelta|vuelta|back
+ventana|ventana|window
+zoom|zoom|zoom
+orden|orden|order
+tipo|tipo|type
+e1|Crisis\\nexterna|Foreign\\ncrisis
+e2|Reforma\\ntributaria|Tax\\nreform
+e3|Elecciones|Elections
+e4|Nuevo\\ngabinete|New\\ncabinet
+e5|Reforma\\nlaboral|Labour\\nreform
+e6|Elecciones|Elections
+e7|Guerra\\ncomercial|Trade\\nwar
+e8|Dólar en\\nmáximo|Dollar at\\nrecord high
+e9|Protestas|Protests
+e10|Cuarentena|Lockdown
+e11|Actividad\\ncae 15%|Activity\\nfalls 15%
+e12|Fin de la\\ncuarentena|Lockdown\\nends
+e13|Plebiscito|Referendum
+e14|Guerra en\\nel exterior|War\\nabroad
+b1|protestas|protests
+b2|cuarentena|lockdown
+t_crudo|El dato diario es un ruido con algo adentro|The daily figure is noise with something inside
+s_crudo|Índice de incertidumbre de un país inventado, once años|Uncertainty index of an invented country, eleven years
+n_sim|Datos simulados.|Simulated data.
+anio_n|Año|Year
+t_ventana|La media centrada se adelanta a la noticia|The centred average runs ahead of the news
+s_ventana|Media de 30 días alrededor del día en que empiezan las protestas|30-day average around the day the protests begin
+v_c|centrada: usa 15 días\\nque aún no ocurren|centred: uses 15 days\\nthat have not happened yet
+v_t|hacia atrás: solo\\nlo que ya pasó|trailing: only what\\nhas already happened
+v_dia|empiezan las\\nprotestas|protests\\nbegin
+t_final|Desde las protestas, la incertidumbre tardó más de dos años en calmarse|After the protests, uncertainty took more than two years to calm down
+s_final|Índice diario de un país inventado, media de los últimos 30 días. En los años tranquilos ronda el cero|Daily index of an invented country, average of the last 30 days. In quiet years it stays near zero
+n_final|Datos y episodios simulados, con la forma del índice de Becerra y Sagner (2023) para Chile.|Simulated data and episodes, with the shape of the Becerra and Sagner (2023) index for Chile.
+letra|letra|letter
+margen|margen|margin
+color|color|colour
+eje_dias|días desde el comienzo de las protestas|days since the protests began
+choca|choca|clash
+izq|izq|left

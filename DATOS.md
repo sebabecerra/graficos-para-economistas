@@ -8,6 +8,9 @@
 | `monedas_petroleo.csv`, `currencies_oil.csv` | Reserva Federal, H.10, y EIA, Brent, desde [datasets/exchange-rates](https://github.com/datasets/exchange-rates) y [datasets/oil-prices](https://github.com/datasets/oil-prices) | PDDL (dominio público) | Solo los días con dato en las nueve series |
 | `brent.csv`, `brent_price.csv` | EIA, desde datasets/oil-prices | PDDL | Selección de fechas |
 | `estrechos.csv`, `chokepoints.csv` | EIA, World Oil Transit Chokepoints | Información pública de EE. UU. / US government information | Cifras transcritas y coordenadas aproximadas |
+| `flujos_estrechos.csv`, `strait_flows.csv` | EIA, World Oil Transit Chokepoints, planilla de datos | Información pública de EE. UU. / US government information | Crudo y condensado por estrecho, origen y destino, 1er semestre de 2025 |
+| `precios_diarios.csv`, `daily_prices.csv` | EIA (Brent y WTI) y Reserva Federal, H.10 (real y yen), desde datasets/oil-prices y datasets/exchange-rates | PDDL (dominio público) | Cuatro series diarias desde diciembre de 1987 |
+| `retornos.csv`, `returns.csv`, `incertidumbre.csv`, `uncertainty.csv`, `red_fondos.csv`, `red_inversiones.csv`, `fund_nodes.csv`, `fund_edges.csv`, `empresas.csv`, `firms.csv` | **Simulados / Simulated**, `simular.py` | Del libro / The book's | Nombres, fechas y valores inventados. No describen a ningún fondo, empresa ni país / Invented; they describe no real fund, firm or country |
 | `fsi_2026-12-29.csv` | Office of Financial Research, OFR Financial Stress Index | Publicación de una oficina del gobierno de EE. UU. / US government publication | Sin cambios / None |
 | `co2_pib.csv`, `co2_gdp.csv` | Our World in Data, con datos de Global Carbon Project y Maddison Project | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Selección de columnas y países |
 | `liga_2026.csv`, `league_2026.csv` | Resultados públicos de la Liga de Primera 2026 | Hechos públicos / Public facts | Tabla armada para el libro |

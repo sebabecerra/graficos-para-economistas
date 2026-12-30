@@ -1,0 +1,70 @@
+csv|datos/flujos_estrechos.csv|data/strait_flows.csv
+csv2|datos/estrechos.csv|data/chokepoints.csv
+f|cap11|ch11
+flujos|flujos|flows
+estrecho|estrecho|strait
+lado|lado|side
+lugar|lugar|place
+origen|origen|origin
+destino|destino|destination
+ormuz|Ormuz|Hormuz
+parte|parte|share
+suma|suma|total
+repartir|repartir|split_width
+valores|valores|values
+ancho|ancho|width
+separacion|separacion|gap
+inicio|inicio|start
+fin|fin|end
+bezier|bezier|bezier
+curva|curva|curve
+cinta|cinta|ribbon
+separar|separar|spread
+centros|centros|centres
+minimo|minimo|minimum
+media|media|half
+embudo|embudo|funnel
+arriba|arriba|top
+abajo|abajo|bottom
+nombre|nombre|name
+cuerpo|cuerpo|shapes
+letras|letras|labels
+usable|usable|usable
+trazo|trazo|path
+fondo|fondo|backdrop
+centro|centro|middle
+Origen|ORIGEN|ORIGIN
+Destino|DESTINO|DESTINATION
+c_curva1|La curva sale vertical del borde ancho y entra vertical a la garganta|The curve leaves the wide edge vertically and enters the throat vertically
+c_1|1  parte|1  start
+c_2|2  tira|2  pull
+c_3|3  tira|3  pull
+c_4|4  llega|4  end
+t_recto|Con rectas: se quiebra en los bordes|Straight lines: they break at the edges
+t_curvo|Con curvas: fluye|Curves: they flow
+t_final|Nueve de cada diez barriles de crudo que salen por Ormuz van a Asia|Nine in ten barrels of crude leaving through Hormuz go to Asia
+s_final|Crudo y condensado, primer semestre de 2025: 14,7 millones de barriles diarios|Crude oil and condensate, first half of 2025: 14.7 million barrels a day
+paso|Estrecho de Ormuz|Strait of Hormuz
+n_eia|El ancho de cada cinta es su parte del total. Fuente: EIA con datos de Vortexa, marzo de 2026.|Each ribbon's width is its share of the total. Source: EIA with data from Vortexa, March 2026.
+n_todos|Los porcentajes de cada panel suman 100, pero los paneles no se suman entre sí. Fuente: EIA con datos de Vortexa.|Percentages add up to 100 within each panel, but the panels cannot be added together. Source: EIA with data from Vortexa.
+t_todos|Seis pasos, seis mercados distintos|Six chokepoints, six different markets
+s_todos|Crudo y condensado, primer semestre de 2025. Se rotulan las cintas de 8% o más|Crude oil and condensate, first half of 2025. Ribbons of 8% or more are labelled
+unidad|mill. b/d|m b/d
+coma|","|"."
+pycoma|.replace(".", ",")|
+largo|11|10
+dibujar|dibujar|draw
+panel|panel|panel
+paneles|paneles|panels
+pasos|pasos|straits
+paso_v|paso|strait
+cinta_doc|a, b: (x izquierda, x derecha) arriba y abajo.|a, b: (left x, right x) at the top and at the bottom.
+izq|izq|left
+der|der|right
+desde|desde|label_from
+letra|letra|letter
+borde|borde|edge
+ejes|ejes|axes
+piezas|piezas|pieces
+ver|ver|shown
+salto|salto|offset

@@ -110,7 +110,7 @@ La diferencia entre argumentar y manipular está en lo que el lector puede compr
 
 Una forma de ponerse a prueba es imaginar que el gráfico lo recibe la persona que más en desacuerdo está con nosotros. Esa persona puede discutir la conclusión, y está en su derecho. Lo que no debería poder decir es que le ocultamos algo.
 
-En economía esto importa más que en el fútbol. Un ranking de bancos mal dibujado puede inquietar a los depositantes de una institución sana, y una inflación con el eje cortado puede parecer una crisis o parecer calma, según convenga. Volveremos sobre ese límite en el capítulo 10, cuando el gráfico trate de un futuro que nadie conoce, y en el 19, cuando el problema sea lo que no se puede mostrar.
+En economía esto importa más que en el fútbol. Un ranking de bancos mal dibujado puede inquietar a los depositantes de una institución sana, y una inflación con el eje cortado puede parecer una crisis o parecer calma, según convenga. Volveremos sobre ese límite en el capítulo 10, cuando el gráfico trate de un futuro que nadie conoce, y en el 16, cuando el problema sea lo que no se puede mostrar.
 
 ## Cuándo no hace falta un gráfico
 

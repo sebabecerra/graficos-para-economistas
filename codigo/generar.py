@@ -14,7 +14,7 @@ for carpeta in sorted(glob.glob("codigo/cap[0-9][0-9]")):
         cod = {"es": "codigo", "en": "code"}[lang]; dat = {"es": "datos", "en": "data"}[lang]
         for d in (cod, dat, "img"):
             os.makedirs(f"{lang}/{d}", exist_ok=True)
-        for k in ("csv", "csv2"):  # hasta dos archivos de datos por capítulo
+        for k in ("csv", "csv2", "csv3"):  # hasta tres archivos de datos por capítulo
             c = m.get(k, "-/-").split("/")[1]
             if c != "-":
                 shutil.copyfile(f"datos/{c}", f"{lang}/{dat}/{c}")
@@ -24,7 +24,7 @@ for carpeta in sorted(glob.glob("codigo/cap[0-9][0-9]")):
             open(f"{lang}/{cod}/{m['f']}.{ext}", "w", encoding="utf8").write(t)
             tareas.append((lang, [prog, f"{cod}/{m['f']}.{ext}"]))
 def correr(t):
-    r = subprocess.run(t[1], cwd=t[0], capture_output=True, text=True, env={**os.environ, "MPLBACKEND": "agg"})
+    r = subprocess.run(t[1], cwd=t[0], capture_output=True, text=True, env={**os.environ, "MPLBACKEND": "agg", "LC_ALL": "C.UTF-8"})
     return t, r
 with ThreadPoolExecutor(4) as ex:
     for t, r in ex.map(correr, tareas):

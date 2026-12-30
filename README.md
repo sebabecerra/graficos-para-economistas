@@ -6,13 +6,13 @@
 
 Sebastián Becerra
 
-Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte con un gráfico que no funciona, descubre por qué y lo mejora paso a paso, con datos reales, código en R y Python y ejercicios.
+Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte con un gráfico que no funciona, descubre por qué y lo mejora paso a paso, con código en R y Python y ejercicios. La tercera parte propone cinco desafíos con gráficos que parecen imposibles.
 
-*They taught you to estimate. This book teaches you to show. Each chapter starts from a chart that does not work, finds out why and improves it step by step, with real data, code in R and Python, and exercises.*
+*They taught you to estimate. This book teaches you to show. Each chapter starts from a chart that does not work, finds out why and improves it step by step, with code in R and Python, and exercises. The third part sets five challenges with charts that look impossible.*
 
 **Leer / Read:** https://sebabecerra.github.io/libro/
 
-Están completos los capítulos 1 a 10. Los otros diez aparecen como ficha. / *Chapters 1 to 10 are complete. The other ten appear as outlines.*
+Son diecisiete capítulos en cuatro partes. Los datos son públicos y reales, salvo los de los capítulos 12, 13, 14 y una sección del 16, que son simulados. / *Seventeen chapters in four parts. The data are public and real, except in chapters 12, 13, 14 and one section of chapter 16, where they are simulated.*
 
 ## Usar el código / Using the code
 
@@ -36,8 +36,9 @@ El Banco Central de Chile pide autorización para distribuir su material, así q
 
 Requiere además bookdown y pandoc.
 
-- `texto/`: prefacio y capítulos en español e inglés, y fichas de los demás (`fichas.py`).
+- `texto/`: prefacio y capítulos en español e inglés. `partes.py` dice dónde empieza cada parte.
 - `codigo/`: plantillas en R y Python con sus textos en los dos idiomas. `generar.py` escribe y ejecuta las versiones de `es/` y `en/`. `taller.py` arma el proyecto descargable del capítulo 4.
+- `datos/`: los datos. `simular.py` genera los simulados, siempre iguales.
 - `comun/`: estilo, pestañas, gráficos interactivos y portada.
 
 En el texto, `<<nombre>>` inserta el código y su salida, `[[nombre|leyenda]]` una figura numerada, y `{f:nombre}` o `{t:nombre}` citan una figura o una tabla. Los números del texto están escritos a mano: revísalos si cambian los datos.

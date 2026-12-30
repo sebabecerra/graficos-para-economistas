@@ -142,7 +142,7 @@ La línea del centro no se mueve en ningún momento, y aun así la conclusión p
 - [ ] ¿Están la fuente y la fecha del último dato?
 - [ ] ¿Se lee en blanco y negro?
 
-Un banco central mueve la tasa de interés pensando en esta figura. Pero la tasa que fija es la de un día, y las personas y las empresas se endeudan a dos, a diez o a treinta años. Entre una y otras hay todo un mercado haciendo sus propias proyecciones, y las deja escritas en una curva. De ella trata el capítulo siguiente.
+Aquí termina la segunda parte. Con lo que ya sabes se puede hacer bien casi todo lo que aparece en un informe económico. Quedan los otros, los gráficos que uno ve, admira y cree que no podría hacer: el petróleo que cruza un estrecho dibujado como un río, siglo y medio de bolsa en una sola figura, seiscientos fondos unidos por líneas. La tercera parte son cinco desafíos con ese tipo de gráficos. El primero vuelve a un lugar conocido, el estrecho de Ormuz.
 
 ## Ejercicios
 

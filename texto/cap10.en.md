@@ -142,7 +142,7 @@ The line in the centre never moves, and even so the conclusion for the person wh
 - [ ] Are the source and the date of the last figure there?
 - [ ] Can it be read in black and white?
 
-A central bank moves its interest rate with this figure in mind. But the rate it sets is for one day, and people and companies borrow for two, ten or thirty years. Between one and the others there is a whole market making its own projections, and it leaves them written in a curve. The next chapter is about that curve.
+The second part ends here. With what you already know you can do well almost everything that appears in an economic report. What remains are the others, the charts you see, admire and think you could never make: the oil that crosses a strait drawn as a river, a century and a half of the stock market in one figure, six hundred funds joined by lines. The third part is five challenges with charts of that kind. The first returns to a familiar place, the Strait of Hormuz.
 
 ## Exercises
 

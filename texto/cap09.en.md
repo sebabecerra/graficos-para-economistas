@@ -123,7 +123,7 @@ Always add an **alternative text**, one or two sentences that describe the image
 - [ ] Is there a static version and an alternative text?
 - [ ] Do I know whether the file needs the internet to work?
 
-The second part ends here. We know how to find data, check them, compare them, relate them and decide whether it is worth making them move. Everything we showed, however, had already happened. In an institution the most delicate charts are others, those that speak about what has not happened yet. The next chapter walks into a central bank through that door and draws the inflation of the next two years without promising what nobody knows.
+We now know how to find data, check them, compare them, relate them and decide whether it is worth making them move. Everything we showed, however, had already happened. The most delicate charts are others, those that speak about what has not happened yet. The next chapter closes this part with one of them and draws the inflation of the next two years without promising what nobody knows.
 
 ## Exercises
 

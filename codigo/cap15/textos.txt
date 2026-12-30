@@ -1,0 +1,42 @@
+csv|datos/precios_diarios.csv|data/daily_prices.csv
+f|cap15|ch15
+precios|precios|prices
+fecha|fecha|date
+anio|anio|year
+dia|dia|day
+var|variacion|change
+cierre|cierre|close
+preparar|preparar|prepare
+serie|serie|series
+actual|actual|current
+otros|otros|others
+brent|brent|brent
+lugar|lugar|rank
+meses|meses|months
+inicio_mes|inicio_mes|month_start
+nombres|nombres|names_m
+dibujar|dibujar|draw_year
+color|color|colour
+limites|limites|limits
+rotular|rotular|to_label
+ultimo|ultimo|last
+maximo|maximo|peak
+paneles|paneles|panels
+t_esp|Treinta y nueve años, treinta y nueve colores|Thirty-nine years, thirty-nine colours
+t_final|Nunca, a esa altura del año, el petróleo había subido tanto|Oil had never risen this much by that point in the year
+s_final|Precio del Brent, variación desde el cierre del año anterior. 2026 en ámbar, cada año desde 1988 en gris|Brent price, change since the previous year's close. 2026 in amber, every year since 1988 in grey
+n_final|Datos al 22 de diciembre de 2026. Alineados por día de operación. Fuente: EIA.|Data to 22 December 2026. Aligned by trading day. Source: EIA.
+pico|7 de abril: +125%|7 April: +125%
+hoy|2026: +52%|2026: +52%
+p_brent|Petróleo Brent|Brent crude oil
+p_wti|Petróleo WTI|WTI crude oil
+p_real|Dólar en reales|US dollar in reais
+p_yen|Dólar en yenes|US dollar in yen
+t_panel|El año raro del petróleo no fue un año raro para las monedas|Oil's strange year was not a strange year for currencies
+s_panel|Variación desde el cierre del año anterior. Cada fila tiene su propia escala|Change since the previous year's close. Each row has its own scale
+n_panel|El WTI cerró bajo cero el 20 de abril de 2020; esa línea sigue fuera del panel. Fuentes: EIA y Reserva Federal (H.10).|WTI closed below zero on 20 April 2020; that line continues outside the panel. Sources: EIA and Federal Reserve (H.10).
+nombres_t|ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+abre|{|{
+salto|salto|step
+por100|por_ciento|percent
+panel|panel|panel

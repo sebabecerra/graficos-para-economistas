@@ -1,0 +1,57 @@
+csv|datos/precios_diarios.csv|data/daily_prices.csv
+csv2|datos/ipc_chile.csv|data/cpi_chile.csv
+csv3|datos/estrechos.csv|data/chokepoints.csv
+f|cap17|ch17
+precios|precios|prices
+ipc|ipc|cpi
+pasos|pasos|passages
+fecha|fecha|date
+doce|var_12m|annual
+estrecho|estrecho|strait
+anio|anio|year
+dia|dia|day
+var|variacion|change
+cierre|cierre|close
+num|numero|number
+sep|,|.
+promedio|promedio|average
+cifras|cifras|figures
+actual|actual|current
+parte|parte|share
+lugar|lugar|rank
+ormuz|Ormuz|Hormuz
+azul|azul|blue
+naranjo|naranjo|orange
+gris|gris|grey
+tinta|tinta|ink
+limpio|limpio|clean
+tarjeta|tarjeta|tile
+titular|Un año de petróleo caro que terminó con inflación en alza|A year of expensive oil that ended with inflation rising
+sub|Informe de una página. Datos al 22 de diciembre de 2026|One-page report. Data to 22 December 2026
+m1|subió el Brent en el año. El 7 de abril llegó a {x}%, más que cualquier otro año a esa altura|rise in Brent over the year. On 7 April it reached {x}%, more than any other year by then
+m2|inflación anual de Chile en noviembre, la más alta desde marzo de 2025. En febrero era {x}%|annual inflation in Chile in November, the highest since March 2025. In February it was {x}%
+m3|del petróleo que viaja por mar pasaba por Ormuz antes de la crisis: {x} millones de barriles al día|of the oil shipped by sea passed through Hormuz before the crisis: {x} million barrels a day
+ta|1. Ningún año había partido así desde 1988|1. No year had started like this since 1988
+sa|Brent, % desde el cierre del año anterior. 2026 y los 38 años anteriores|Brent, % since the previous close. 2026 and the 38 years before it
+tb|2. La inflación salió del rango|2. Inflation left the range
+sb|Chile, variación en doce meses, %|Chile, twelve-month change, %
+rango|rango de 2 a 4%|range of 2 to 4%
+tc|3. El paso expuesto era de los más grandes|3. The exposed passage was one of the largest
+sc|Millones de barriles al día, 1er sem. 2025|Million barrels a day, 1st half 2025
+fuente|Fuentes: EIA, INE. Rango de la meta: Banco Central de Chile. El petróleo y la inflación se muestran juntos, no como causa y efecto.|Sources: EIA, INE. Target range: Central Bank of Chile. Oil and inflation are shown together, not as cause and effect.
+nombres_t|ene,mar,may,jul,sep,nov|Jan,Mar,May,Jul,Sep,Nov
+nombres|nombres|names_m
+inicio|inicio|starts
+poner|poner|fill_in
+pagina|pagina|page
+sem|q2025s1|q2025h1
+c_total|petróleo por mar en el mundo, EIA|world oil shipped by sea, EIA
+pico|pico|peak
+antes|antes|before
+alta|alta|high
+titulo|titulo|title
+bajada|bajada|subtitle
+cifra|cifra|figure
+texto|texto|text
+color|color|colour
+tarjetas|tarjetas|tiles

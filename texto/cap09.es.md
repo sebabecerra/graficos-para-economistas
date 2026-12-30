@@ -123,7 +123,7 @@ Agrega siempre un **texto alternativo**, una o dos frases que describen la image
 - [ ] ¿Hay una versión fija y un texto alternativo?
 - [ ] ¿Sé si el archivo necesita internet para funcionar?
 
-Aquí termina la segunda parte. Sabemos buscar los datos, revisarlos, compararlos, relacionarlos y decidir si vale la pena que se muevan. Todo lo que mostramos, eso sí, ya había ocurrido. En una institución los gráficos más delicados son otros, los que hablan de lo que todavía no pasa. El capítulo siguiente entra a un banco central por esa puerta y dibuja la inflación de los próximos dos años sin prometer lo que nadie sabe.
+Ya sabemos buscar los datos, revisarlos, compararlos, relacionarlos y decidir si vale la pena que se muevan. Todo lo que mostramos, eso sí, ya había ocurrido. Los gráficos más delicados son otros, los que hablan de lo que todavía no pasa. El capítulo siguiente cierra esta parte con uno de ellos y dibuja la inflación de los próximos dos años sin prometer lo que nadie sabe.
 
 ## Ejercicios
 

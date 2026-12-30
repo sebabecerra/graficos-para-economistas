@@ -24,11 +24,11 @@ Every chart is built in both languages, and you can stick to one for the whole b
 
 The first four chapters are the foundations. We begin with the question almost everyone skips, what a chart is trying to say ([chapter 1](#a-chart-is-an-argument)). We move on to how the eye reads lengths, angles and colours ([chapter 2](#how-the-eye-reads)), and with that we can choose the right form for each question ([chapter 3](#choosing-the-form)). Chapter 4 puts the workshop in order, so that somebody else can redo our work.
 
-The second part deals with the data economists use every day. We learn to fetch them from their source and to distrust them a little ([chapter 5](#from-api-to-chart)), to read a series that rises and falls with the seasons ([chapter 6](#time-series)), to compare things measured in different units ([chapter 7](#comparing-assets-and-countries)), and to look at relationships without mistaking them for causes ([chapter 8](#relationships)). [Chapter 9](#interactivity) asks when it is worth making a chart that readers can touch.
+The second part deals with the data economists use every day. We learn to fetch them from their source and to distrust them a little ([chapter 5](#from-api-to-chart)), to read a series that rises and falls with the seasons ([chapter 6](#time-series)), to compare things measured in different units ([chapter 7](#comparing-assets-and-countries)), and to look at relationships without mistaking them for causes ([chapter 8](#relationships)). [Chapter 9](#interactivity) asks when it is worth making a chart that readers can touch, and [chapter 10](#inflation-fan) draws what has not happened yet.
 
-In the third part we try those tools on harder charts: a projection that has to show its uncertainty, a curve of interest rates, a network, a text turned into data. The subjects run from inflation to climate, and each brings a design problem that the earlier chapters do not fully solve.
+The third part is a challenge. It has five charts that look hard, and are: a funnel of the oil that crosses Hormuz ([chapter 11](#oil-funnel)), a histogram made of years ([chapter 12](#histogram-of-years)), a series with its episodes annotated ([chapter 13](#series-with-episodes)), a network of hundreds of funds ([chapter 14](#fund-network)) and one year against all the others ([chapter 15](#year-against-years)). They come from projects by the author. In each one you see the finished chart first, try to solve it with hints, and then we build it part by part.
 
-The last part changes scale. The task is no longer to make one good chart, but to make many of them, on time, in the same style and without revealing what must stay private. The book ends with a project in which you produce your own short report.
+The last part is about what happens after a good chart is made: making many in the same style, redoing them when the data change and not revealing what must stay private ([chapter 16](#publish-it-well)). The book ends with a project in which you make your own one-page report ([chapter 17](#final-project)).
 
 The chapters are meant to be read in order, because ideas and several datasets come back. The oil we compare with currencies in chapter 7, for instance, is the same oil that crosses the straits on the map in chapter 9. Still, if you are looking for something specific you can go straight there.
 
@@ -40,13 +40,13 @@ Figures carry the number of their chapter, so figure 3.2 is the second one in ch
 
 ## About the data {-}
 
-The figures come from public sources, and every chart cites its own. When data are simulated or are our own calculation, the chart says so. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
+The figures come from public sources, and every chart cites its own. Chapters 12, 13 and 14 and one section of chapter 16 use simulated data, and every chart says so. We also say when a figure is our own calculation. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
 
 You can read the whole book here and use its code to learn. Everything is in the [GitHub repository](https://github.com/sebabecerra/graficos-para-economistas). The text and figures are © Sebastián Becerra, and republishing them requires permission. Each dataset keeps the terms of use of its source.
 
 ## What is ready {-}
 
-This book is still being written. The first ten chapters are complete: parts I and II, and the first chapter of part III. The other ten appear in the table of contents as an outline, with the chapter's question, the chart we are going to build, the sections, the data and an exercise to get started.
+All seventeen chapters are complete. The book keeps being corrected with what its readers find.
 
 ## Comments and errors {-}
 

@@ -1,0 +1,42 @@
+csv|datos/retornos.csv|data/returns.csv
+f|cap12|ch12
+datos|retornos|returns
+anio|anio|year
+ret|retorno|return_pct
+tramo|tramo|bin
+fila|fila|row
+fichas|apilar|stack_years
+ancho|ancho|width
+ficha|ficha|tile
+radio|radio|radius
+color|color|colour
+tinta|tinta|ink
+colores|colores|colours
+borde|borde|edge
+ultimo|ultimo|latest
+esquinas|esquinas|corners
+centro|centro|centre
+cuerpo|cuerpo|shapes
+bordes|bordes|edges
+marco|marco|frame
+grupo|grupo|group
+paneles|paneles|panels
+promedio|promedio|average
+cerca|cerca|near
+colorear|colorear|colour_for
+angulo|angulo|angle
+t_primero|Lo que entrega el programa|What the software gives you
+eje_y|años|years
+t_anchos|El mismo índice con tres anchos de tramo|The same index with three bin widths
+p5|5 puntos: muchos picos|5 points: many peaks
+p10|10 puntos: se ve la forma|10 points: the shape shows
+p20|20 puntos: se pierde la forma|20 points: the shape is lost
+n_sim|Datos simulados: índice inventado de 150 años.|Simulated data: an invented index over 150 years.
+t_final|El año promedio casi nunca ocurre|The average year almost never happens
+s_final|Retorno anual de un índice inventado, años 1 a 150. El promedio es 8,4%,\\ny solo 16 años quedaron a menos de 2 puntos de él|Annual return of an invented index, years 1 to 150. The average is 8.4%,\\nand only 16 years came within 2 points of it
+n_final|Cada ficha es un año. La oscura es el último, el 150. Datos simulados.|Each tile is one year. The dark one is the latest, year 150. Simulated data.
+eje|retorno del año|return for the year
+luz|luz|light
+letra|letra|letter
+doc|esquina inferior izquierda; r: radio de las esquinas|bottom left corner; r: radius of the corners
+doc2|negro o blanco, según la luminosidad del fondo|black or white, depending on how light the background is
