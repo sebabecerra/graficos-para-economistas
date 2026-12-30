@@ -56,8 +56,8 @@ def {{linea}}(ax, {{base}}):
     ax.set_ylim(0, 15)
     {{estilo}}(ax, "{{t_inf}}", "{{s_inf}}", "{{n_inf}}", {{base}})
 
-{{guardar}}({{linea}}, "{{informe}}", "{{out}}/{{f}}-inflacion")
-{{guardar}}({{linea}}, "{{lamina}}", "{{out}}/{{f}}-inflacion")
+{{guardar}}({{linea}}, "{{informe}}", "{{out}}/{{f}}-{{inflacion}}")
+{{guardar}}({{linea}}, "{{lamina}}", "{{out}}/{{f}}-{{inflacion}}")
 
 ## ---- py-guardar2 ----
 import os
@@ -69,7 +69,7 @@ axs[1].text(0, 1.32, "{{lam_bien}}", transform=axs[1].transAxes, fontsize=8, col
 fig.subplots_adjust(left=0.05, right=0.985, top=0.75, bottom=0.16, wspace=0.16)
 fig.savefig("{{out}}/{{f}}-lamina-py.png", dpi=200, facecolor="white")
 for u in ("{{informe}}", "{{lamina}}"):
-    os.remove(f"{{out}}/{{f}}-inflacion-{u}.png")
+    os.remove(f"{{out}}/{{f}}-{{inflacion}}-{u}.png")
 
 ## ---- py-parrafo ----
 import textwrap
@@ -95,7 +95,7 @@ def {{parrafo}}({{ipc}}):
         {{lugar}} = "{{queda}}"
     else:
         {{lugar}} = ("{{sube}}" if c > 0 else "{{baja}}").format(d={{num}}(abs(c)))
-    return "{{frase}}".format(mes={{mes_f}}(f), v={{num}}(v), compara={{compara}}, lugar={{lugar}})
+    return "{{frase}}".format({{mes}}={{mes_f}}(f), v={{num}}(v), {{compara}}={{compara}}, {{lugar}}={{lugar}})
 
 print(textwrap.fill({{parrafo}}({{ipc}}), 76))
 

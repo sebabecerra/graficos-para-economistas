@@ -37,7 +37,7 @@ meses_t|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,nov
 num|numero|number
 sep|,|.
 parrafo|parrafo|paragraph
-frase|En {mes} los precios subieron {v}% en doce meses, {compara}. {lugar}|In {mes} prices were {v}% higher than a year earlier, {compara}. {lugar}
+frase|En {mes} los precios subieron {v}% en doce meses, {compara}. {lugar}|In {month} prices were {v}% higher than a year earlier, {compare}. {place}
 sobre|{d} puntos por encima de la meta de 3%|{d} points above the 3% target
 bajo|{d} puntos por debajo de la meta de 3%|{d} points below the 3% target
 igual|justo en la meta de 3%|exactly on the 3% target
@@ -84,3 +84,5 @@ todos|todos|all_months
 miles|.|,
 poner|poner|fill_in
 barras|barras|bars
+mes|mes|month
+inflacion|inflacion|inflation

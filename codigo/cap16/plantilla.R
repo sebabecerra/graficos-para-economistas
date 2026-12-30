@@ -54,14 +54,14 @@ ggsave("{{out}}/{{f}}-estilo-r.png", width = 7, height = 5.6, dpi = 200, bg = "w
     scale_x_date(date_labels = "%Y") + coord_cartesian(ylim = c(0, 15)) +
     labs(title = "{{t_inf}}", subtitle = "{{s_inf}}", caption = "{{n_inf}}") + {{estilo}}({{base}})
 }
-{{guardar}}({{linea}}, "{{informe}}", "{{out}}/{{f}}-inflacion")
-{{guardar}}({{linea}}, "{{lamina}}", "{{out}}/{{f}}-inflacion")
+{{guardar}}({{linea}}, "{{informe}}", "{{out}}/{{f}}-{{inflacion}}")
+{{guardar}}({{linea}}, "{{lamina}}", "{{out}}/{{f}}-{{inflacion}}")
 
 ## ---- r-guardar2 ----
 r <- function(t) plot_annotation(title = t, theme = theme(plot.title = element_text(size = 8, face = "bold", colour = "#c2410c")))
 wrap_elements({{linea}}(3.2) + r("{{lam_mal}}")) + wrap_elements({{linea}}(7.6) + r("{{lam_bien}}"))
 ggsave("{{out}}/{{f}}-lamina-r.png", width = 7, height = 2.7, dpi = 200, bg = "white")
-unlink(paste0("{{out}}/{{f}}-inflacion-", c("{{informe}}", "{{lamina}}"), ".png"))
+unlink(paste0("{{out}}/{{f}}-{{inflacion}}-", c("{{informe}}", "{{lamina}}"), ".png"))
 
 ## ---- r-parrafo ----
 {{meses}} <- strsplit("{{meses_t}}", ",")[[1]]
@@ -85,7 +85,7 @@ unlink(paste0("{{out}}/{{f}}-inflacion-", c("{{informe}}", "{{lamina}}"), ".png"
   } else if (c == 0) {
     "{{queda}}"
   } else {{poner}}(if (c > 0) "{{sube}}" else "{{baja}}", d = {{num}}(abs(c)))
-  {{poner}}("{{frase}}", mes = {{mes_f}}({{ipc}}${{fecha}}[n]), v = {{num}}(v), compara = {{compara}}, lugar = {{lugar}})
+  {{poner}}("{{frase}}", {{mes}} = {{mes_f}}({{ipc}}${{fecha}}[n]), v = {{num}}(v), {{compara}} = {{compara}}, {{lugar}} = {{lugar}})
 }
 writeLines(strwrap({{parrafo}}({{ipc}}), 76))
 
