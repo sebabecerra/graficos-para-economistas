@@ -30,7 +30,7 @@ Los capítulos están pensados para leerse en orden, porque las ideas y varios d
 
 Las cifras vienen de fuentes públicas y cada figura cita la suya. Cuando un dato es simulado o es un cálculo nuestro, lo decimos en la misma figura. Las opiniones no representan a ninguna institución.
 
-Puedes leer el libro completo aquí y usar su código para aprender. El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
+Puedes leer el libro completo aquí y usar su código para aprender. Todo está en el [repositorio de GitHub](https://github.com/sebabecerra/graficos-para-economistas). El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
 
 ## Qué está listo {-}
 

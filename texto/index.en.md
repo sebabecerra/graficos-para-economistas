@@ -30,7 +30,7 @@ The chapters are meant to be read in order, because ideas and several datasets c
 
 The figures come from public sources, and every chart cites its own. When data are simulated or are our own calculation, the chart says so. Many examples come from Chile, and each is explained from the beginning for readers who have never seen them. Opinions do not represent any institution.
 
-You can read the whole book here and use its code to learn. The text and figures are © Sebastián Becerra, and republishing them requires permission. Each dataset keeps the terms of use of its source.
+You can read the whole book here and use its code to learn. Everything is in the [GitHub repository](https://github.com/sebabecerra/graficos-para-economistas). The text and figures are © Sebastián Becerra, and republishing them requires permission. Each dataset keeps the terms of use of its source.
 
 ## What is ready {-}
 
