@@ -1,0 +1,35 @@
+csv|datos/tpm_banco_central.csv|data/policy_rate_raw.csv
+f|cap04|ch04
+cruda|cruda|raw
+meses|meses|months
+trozos|trozos|pieces
+fecha|fecha|date
+tasa|tasa|rate
+c_parar|si algo no cuadra, se detiene aquí|if something is off, it stops here
+c_cuartos|la tasa se mueve de a cuartos de punto|the rate moves in quarter points
+pruebas|pruebas|checks
+q1|faltan datos|missing data
+q2|fechas desordenadas o repetidas|dates out of order or repeated
+q3|tasa fuera de rango|rate out of range
+q4|tasa que no es múltiplo de 0,25|rate is not a multiple of 0.25
+nombre|nombre|name
+bien|bien|ok
+e_prueba|Revisa los datos|Check the data
+bajar|bajar|download
+desde|desde|start
+hasta|hasta|end
+clave|clave|key
+base|base|base
+consulta|consulta|query
+e_clave|Falta BDE_TOKEN. Mira .env.ejemplo|BDE_TOKEN is missing. See .env.example
+c_nd|los días sin dato vienen como ND|days without data come as ND
+hoy|hoy|today
+linea|linea|path
+rotulos|rotulos|labels
+texto|texto|label
+r1|10,25%, tras la primera baja|10.25%, after the first cut
+r2|4,5% todo un año|4.5% for a full year
+r3|4,75%|4.75%
+t_final|Tras un año sin cambios, la tasa volvió a subir|After a year on hold, the rate went up again
+s_final|Tasa de política monetaria de Chile, %, julio de 2023 a diciembre de 2026|Chile's monetary policy rate, %, July 2023 to December 2026
+n_final|Cada escalón empieza el día en que rige la nueva tasa. Fuente: Banco Central de Chile.|Each step starts on the day the new rate takes effect. Source: Central Bank of Chile.

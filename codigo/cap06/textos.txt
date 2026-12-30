@@ -1,0 +1,43 @@
+csv|datos/ventas_supermercados.csv|data/supermarket_sales.csv
+f|cap06|ch06
+ventas|ventas|sales
+fecha|fecha|date
+desest|desestacionalizada|adjusted
+tend|tendencia|trend
+reciente|reciente|recent
+cambio|cambio|change
+mensual|mensual|monthly
+anual|anual|annual
+mensual_sa|mensual_desest|monthly_adjusted
+limpio|limpio|clean
+limpiar|limpiar|tidy_up
+titulo|titulo|title
+sub|sub|sub
+nota|nota|note
+perfil|perfil|profile
+anio|anio|year
+mes|mes|month
+indice|indice|index
+rebasar|rebasar|rebase
+bases|bases|bases
+trimestre|trimestre|quarter
+por_trimestre|por_trimestre|by_quarter
+media|media|mean
+meses|meses|months
+panel|panel|panel
+paneles|paneles|panels
+columna|columna|column
+barras|barras|bars
+valor|valor|value
+ejem|"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"|"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"
+a_dic|Diciembre, 22% sobre la tendencia|December, 22% above trend
+t_est|Diciembre siempre gana|December always wins
+s_est|Ventas de supermercados en Chile, tendencia = 100, cada línea es un año, 2015 a 2026|Supermarket sales in Chile, trend = 100, each line is a year, 2015 to 2026
+n_prop|Fuente: elaboración propia con datos del INE, Índice de Ventas de Supermercados.|Source: own calculations with INE data, Supermarket Sales Index.
+n_ine|Precios constantes. Fuente: INE, Índice de Ventas de Supermercados, serie empalmada.|Constant prices. Source: INE, Supermarket Sales Index, spliced series.
+p1|Nivel, 2018 = 100|Level, 2018 = 100
+p2|Nivel desestacionalizado, 2018 = 100|Seasonally adjusted level, 2018 = 100
+p3|Variación en doce meses, %|Twelve-month change, %
+p4|Variación mensual desestacionalizada, %|Seasonally adjusted monthly change, %
+t_final|Un mismo octubre: +0,1% en un año, -2,2% en un mes|One October: +0.1% on the year, -2.2% on the month
+s_final|Ventas de supermercados en Chile, enero de 2023 a octubre de 2026|Supermarket sales in Chile, January 2023 to October 2026

@@ -1,0 +1,29 @@
+liga|liga|league
+csv|datos/liga_2026.csv|data/league_2026.csv
+f|cap01|ch01
+equipo|equipo|team
+equipos|equipos|teams
+puntos|puntos|points
+alfabetico|alfabetico|alphabetical
+ranking|ranking|ranking
+colores|colores|colours
+titulo|titulo|title
+bajada|bajada|subtitle
+negrita|negrita|weight
+barras|barras|bars
+resaltar|resaltar|highlight
+destacados|destacados|chosen
+lideres|lideres|leaders
+c_orden|El orden de la tabla, con el primero arriba|Keep the order of the table, first place on top
+c_orden_py|el primero arriba|first place on top
+n|Fuente: Liga de Primera de Chile 2026, tabla final. Puntos en 30 partidos.|Source: Chile's Liga de Primera 2026, final table. Points in 30 matches.
+t2|Puntos por equipo, Liga de Primera 2026|Points by team, Liga de Primera 2026
+t3|Tres equipos jugaron otro campeonato|Three teams played a different championship
+s3|El tercero sacó 11 puntos al cuarto, lo mismo que separa al cuarto del 15.º|Third place finished 11 points above fourth, the same gap as between 4th and 15th
+t4|Unión La Calera descendió con los mismos puntos que Cobresal|Unión La Calera went down on the same points as Cobresal
+s4|Ambos terminaron con 33. Los separó la diferencia de goles|Both finished on 33. Goal difference separated them
+a_cob|se salva, diferencia de −11|safe, goal difference −11
+a_cal|desciende, diferencia de −16|relegated, goal difference −16
+extremos|extremos|extremes
+desde|desde|start
+t_eje|El eje parte en|The axis starts at

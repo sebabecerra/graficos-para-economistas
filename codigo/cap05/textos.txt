@@ -1,0 +1,66 @@
+csv|datos/fsi_2026-12-29.csv|data/fsi_2026-12-29.csv
+csv2|datos/ventas_dos_versiones.csv|data/sales_two_vintages.csv
+dir|datos|data
+f|cap05|ch05
+bajar|bajar|download
+carpeta|carpeta|folder
+hoy|hoy|today
+destino|destino|target
+archivo|archivo|file
+c_hoy|sin fecha, usa la de hoy|without a date, it uses today's
+revisar|revisar|check_data
+bajado|bajado|downloaded
+partes|partes|parts
+pruebas|pruebas|tests
+nombre|nombre|name
+bien|bien|ok
+q1|no faltan datos|no missing data
+q2|fechas en orden y sin repetir|dates in order, none repeated
+q3|el dato tiene menos de diez días|latest figure is under ten days old
+q4|las partes suman el total|the parts add up to the total
+e_rev|No cumple|Failed
+limpio|limpio|clean
+limpiar|limpiar|tidy_up
+titulo|titulo|title
+sub|sub|sub
+nota|nota|note
+ventas|ventas|sales
+fecha|fecha|date
+cambio|cambio|change
+rev|rev|rev
+antes|antes|before
+ahora|ahora|now
+a_antes|Versión de 2023: 0,7%|2023 version: 0.7%
+a_ahora|Versión de 2026: 2,7%|2026 version: 2.7%
+ejex|"sept. 2022", "enero 2023", "mayo 2023", "oct. 2023"|"Sept 2022", "Jan 2023", "May 2023", "Oct 2023"
+t_rev|El pasado también cambia|The past changes too
+s_rev|Ventas de supermercados en Chile, variación mensual desestacionalizada, %|Supermarket sales in Chile, seasonally adjusted monthly change, %
+n_rev|Fuente: INE, Índice de Ventas de Supermercados, series con base 2014 y base 2018.|Source: INE, Supermarket Sales Index, series with base years 2014 and 2018.
+banco_mundial|banco_mundial|world_bank
+indicador|indicador|indicator
+pais|pais|country
+base|base|base
+pagina|pagina|page
+todo|todo|rows
+c_pag|la primera parte de la respuesta dice cuántas hay|the first part of the reply says how many there are
+anio|anio|year
+valor|valor|value
+info|info|info
+datos|datos|data
+actualizar|actualizar|update_chart
+ultimo|ultimo|latest
+fecha_u|fecha|day
+hitos|hitos|peaks
+texto|texto|label
+t_bajo|Los mercados están más tranquilos que su promedio|Markets are calmer than their average
+t_alto|El estrés financiero está sobre su promedio|Financial stress is above its average
+s_final|Índice de estrés financiero de la OFR, diario. Cero es el nivel normal|OFR Financial Stress Index, daily. Zero is the normal level
+h1|10 de octubre de 2008: 29,3|10 October 2008: 29.3
+h2|19 de marzo de 2020: 10,3|19 March 2020: 10.3
+n1|Fuente: Office of Financial Research, EE. UU. Datos hasta el |Source: Office of Financial Research, US. Data to 
+n2|, bajados el |, downloaded on 
+num1|scales::label_number(accuracy = 0.1, decimal.mark = ",")|scales::label_number(accuracy = 0.1)
+pnum1|f"{v:.1f}".replace(".", ",")|f"{v:.1f}"
+fmt_r|function(x) format(x, "%d-%m-%Y")|function(x) format(x, "%Y-%m-%d")
+fmt_u|fecha:%d-%m-%Y|day:%Y-%m-%d
+fmt_b|bajado:%d-%m-%Y|downloaded:%Y-%m-%d

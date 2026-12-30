@@ -1,0 +1,59 @@
+csv|datos/monedas_petroleo.csv|data/currencies_oil.csv
+f|cap07|ch07
+crudo|crudo|raw
+fecha|fecha|date
+largo|largo|long
+valor|valor|value
+activo|activo|asset
+nombres|nombres|names_of
+monedas|monedas|currencies
+en_dolares|en_dolares|in_dollars
+base100|base100|base100
+base|base|base
+limpio|limpio|clean
+limpiar|limpiar|tidy_up
+titulo|titulo|title
+sub|sub|sub
+nota|nota|note
+ultimo|ultimo|latest
+desde|desde|since
+partidas|partidas|starts
+ranking|ranking|ranking
+gana|gana|gains
+indice|indice|index
+orden|orden|order
+cierre|cierre|close
+fondo|fondo|background
+doble|doble|dual
+piso|piso|low
+techo|techo|high
+colores|colores|colours
+eje|eje|axis
+k_eje|eje|axis_
+gris|gris|grey_
+et|etiqueta|label_
+n_nombres|BRENT = "Petróleo Brent", BRL = "Real brasileño", MXN = "Peso mexicano", EUR = "Euro", JPY = "Yen japonés", CNY = "Yuan chino", ZAR = "Rand sudafricano", CAD = "Dólar canadiense", NOK = "Corona noruega"|BRENT = "Brent oil", BRL = "Brazilian real", MXN = "Mexican peso", EUR = "Euro", JPY = "Japanese yen", CNY = "Chinese yuan", ZAR = "South African rand", CAD = "Canadian dollar", NOK = "Norwegian krone"
+p_n1|"BRENT": "Petróleo Brent", "BRL": "Real brasileño", "MXN": "Peso mexicano",|"BRENT": "Brent oil", "BRL": "Brazilian real", "MXN": "Mexican peso",
+p_n2|"EUR": "Euro", "JPY": "Yen japonés", "CNY": "Yuan chino",|"EUR": "Euro", "JPY": "Japanese yen", "CNY": "Chinese yuan",
+p_n3|"ZAR": "Rand sudafricano", "CAD": "Dólar canadiense", "NOK": "Corona noruega"|"ZAR": "South African rand", "CAD": "Canadian dollar", "NOK": "Norwegian krone"
+t_d1|"Van de la mano"|"They move together"
+t_d2|"No tienen nada que ver"|"They have nothing in common"
+t_doble|Los mismos datos, dos ejes derechos distintos|The same data, two different right-hand axes
+s_doble|Brent (azul, izquierda) y centavos de dólar por corona noruega (naranjo, derecha)|Brent (blue, left) and US cents per Norwegian krone (orange, right)
+t_fechas|El real sube 9% o baja 9%, según desde cuándo lo mires|The real gains 9% or loses 9%, depending on where you start
+s_fechas|Ganancia frente al dólar hasta el 22 de diciembre de 2026, según la fecha de partida, %|Gain against the dollar up to 22 December 2026, by starting date, %
+t_escala|El petróleo se movió en otra liga|Oil moved in a league of its own
+s_escala|31 de diciembre de 2025 = 100, misma escala en los tres paneles|31 December 2025 = 100, same scale in all three panels
+t_final|En 2026 casi todas estas monedas perdieron frente al dólar|In 2026 almost all these currencies lost ground to the dollar
+s_final|Valor de cada moneda en dólares, 31 de diciembre de 2025 = 100. En gris, las otras siete|Value of each currency in dollars, 31 December 2025 = 100. In grey, the other seven
+n_fed|Datos diarios al 22 de diciembre de 2026. Fuente: Reserva Federal, publicación H.10.|Daily data to 22 December 2026. Source: Federal Reserve, H.10 release.
+n_ambas|Datos diarios al 22 de diciembre de 2026. Fuentes: Reserva Federal (H.10) y EIA.|Daily data to 22 December 2026. Sources: Federal Reserve (H.10) and EIA.
+yuan|Yuan|Yuan
+corona|Corona noruega|Norwegian krone
+real|Real|Real
+euro|Euro|Euro
+mas|+|+
+coma|,|.
+pycoma|.replace(".", ",")|
+niveles|niveles|levels
+cambios|cambios|changes

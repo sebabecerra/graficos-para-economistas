@@ -1,0 +1,39 @@
+csv|datos/estrechos.csv|data/chokepoints.csv
+csv2|datos/brent.csv|data/brent_price.csv
+f|cap09|ch09
+estrechos|estrechos|straits
+estrecho|estrecho|strait
+u|q2025s1|q2025h1
+cambio|cambio|change
+parte|parte|share
+primero|primero|first
+mapa|mapa|map_fig
+precio|precio|price
+fecha|fecha|date
+brent|brent|brent
+rotulo|rotulo|label
+posicion|posicion|position
+numero|numero|number
+color|color|colour
+grafico|grafico|chart
+fija|fija|static
+h1|millones de barriles diarios|million barrels a day
+h2|% del petróleo que viaja por mar|% of the oil that travels by sea
+h3|% desde 2023|% since 2023
+h4|dólares por barril|dollars per barrel
+t_mapa|El petróleo dejó el mar Rojo<br>y dio la vuelta por África|Oil left the Red Sea<br>and went around Africa
+s_mapa|Naranjo: pasa menos que en 2023. Azul: pasa más.|Orange: less than in 2023. Blue: more.
+t_fija|El petróleo dejó el mar Rojo y dio la vuelta por África|Oil left the Red Sea and went around Africa
+s_fija|Millones de barriles diarios que pasan por cada estrecho, 2023 (gris) y primer semestre de 2025|Million barrels a day through each strait, 2023 (grey) and first half of 2025
+n_eia|Un mismo barril puede pasar por varios estrechos. Fuente: EIA, marzo de 2026.|The same barrel can cross several straits. Source: EIA, March 2026.
+t_precio|Petróleo Brent, dólares por barril|Brent oil, dollars per barrel
+b3|3 meses|3 months
+b12|1 año|1 year
+btodo|Todo|All
+sep|,.|.,
+coma|,|.
+pycoma|.replace(".", ",")|
+fmt_fecha|%d-%m-%Y|%d %b %Y
+arch_r|mapa.html|map.html
+fmt|formato|fmt
+fmt_eje|%d/%m/%y|%d %b %y

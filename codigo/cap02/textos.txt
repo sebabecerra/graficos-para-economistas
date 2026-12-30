@@ -1,0 +1,64 @@
+csv|datos/-|data/-
+f|cap02|ch02
+bancos|bancos|banks
+banco|banco|bank
+cuota|cuota|share
+limpio|limpio|clean
+barras|barras|bars
+izq|izq|left
+der|der|right
+lineal|a_lineal|to_linear
+pantalla|a_pantalla|to_screen
+aplicar|aplicar|apply_to
+colores|colores|colours
+matriz|matriz|matrix_3x3
+a_gris|a_gris|to_grey
+deutan|deutan|deutan
+mapa|mapa|surface
+pintar|pintar|paint
+paleta|paleta|palette
+arcoiris|arcoiris|rainbow_map
+un_tono|un_tono|single_hue
+panel|panel|panel
+paneles|paneles|panels
+imagen|imagen|image
+titulo|titulo|title
+meses|meses|months
+mes|mes|month
+series|series|series
+serie|serie|line_id
+valor|valor|value
+lineas|lineas|two_lines
+rojo_verde|rojo_verde|red_green
+azul_naranja|azul_naranja|blue_orange
+base|base|base
+angulo|angulo|angle
+area|area|area
+largo|largo|length_plot
+nombres|nombres|names
+valores|valores|values
+azules|azules|blues
+n_i|nombre|name
+c_patch|para juntar varios gráficos|to combine several charts
+c_orden|de mayor a menor|largest to smallest
+c_rv|rojo y verde, vistos con deuteranopía|red and green, seen with deuteranopia
+c_forma|última dimensión: rojo, verde, azul|last dimension: red, green, blue
+c_area|s es el área, no el radio|s is the area, not the radius
+t_corte|El eje parte en 16|The axis starts at 16
+t_cero|El eje parte en 0|The axis starts at 0
+t_arco|Arcoíris|Rainbow
+t_tono|Un solo tono|Single hue
+t_arco_g|Arcoíris, en gris|Rainbow, in grey
+t_tono_g|Un solo tono, en gris|Single hue, in grey
+t_rv|Rojo y verde|Red and green
+t_an|Azul y naranja|Blue and orange
+t_rv_d|Rojo y verde, con deuteranopía|Red and green, with deuteranopia
+t_an_d|Azul y naranja, con deuteranopía|Blue and orange, with deuteranopia
+t_ang|Ángulo|Angle
+t_area|Área|Area
+t_color|Color|Colour
+t_largo|Largo|Length
+t_final|Las mismas cinco cifras: en las barras el orden se ve, en las otras se busca|The same five figures: bars show the order, the others make you hunt for it
+s_final|Cuota de mercado de cinco bancos (%), dibujada de cuatro maneras|Market share of five banks (%), drawn in four ways
+n_final|Datos simulados. De mayor a menor: B 23, D 21, A 20, E 19, C 17.|Simulated data. From largest to smallest: B 23, D 21, A 20, E 19, C 17.
+c_alfa|orden alfabético, para no dar pistas|alphabetical order, to give no hints

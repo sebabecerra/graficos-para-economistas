@@ -1,0 +1,57 @@
+ipc|ipc|cpi
+csv|datos/ipc_chile.csv|data/cpi_chile.csv
+f|cap10|ch10
+fecha|fecha|date
+indice|indice|index
+con_indice|con_indice|with_index
+valor|valor|value_at
+mes|mes|month
+doce|var_12m|annual
+azul|azul|blue
+tinta|tinta|ink
+gris|gris|grey
+tema_libro|tema_libro|book_theme
+titulo|titulo|title
+bajada|bajada|subtitle
+nota|nota|note
+lado|lado|side
+ultimo|ultimo|latest
+errores|errores|errors
+anio|anio|year
+anio_v|anio|year
+proyectado|proyectado|projected
+efectivo|efectivo|actual
+rmse|rmse|rmse
+anclas|anclas|anchors
+meses|meses|months
+central|central|central
+banda|banda|band
+bandas|bandas|bands
+nivel|nivel|level
+bajo|bajo|low
+alto|alto|high
+proy|proy|proj
+reciente|reciente|recent
+cierres|cierres|year_ends
+texto|texto|label
+c_oct|Octubre: el mismo cálculo que publica el INE|October: the same calculation INE publishes
+c_mal|Enero de 2024: cambia la base, el resultado no sirve|January 2024: the base changes, the result is useless
+c_proy|IPoM de diciembre del año anterior|December report of the previous year
+c_efec|INE, inflación a diciembre|INE, December inflation
+c_anclas|Cierres de año del IPoM; los otros puntos son supuestos nuestros|Year-ends from the report; the other points are our assumptions
+c_control|Control: el IPoM publica promedios de 4,3 y 3,2|Check: the report publishes averages of 4.3 and 3.2
+c_h|meses desde el último dato|months since the last data point
+c_sigma|crece hasta los 12 meses|grows until month 12
+c_interp|lineal, mes a mes|linear, month by month
+etiqueta_r|sub(".", ",", paste0(var_12m, "%"), fixed = TRUE)|paste0(annual, "%")
+etiqueta_py|f"{ultimo['var_12m']}%".replace(".", ",")|f"{latest['annual']}%"
+etiqueta_cierre_r|sub(".", ",", sprintf("%.1f", cierres$var_12m), fixed = TRUE)|sprintf("%.1f", year_ends$annual)
+etiqueta_cierre_py|f"{central[fecha]:.1f}".replace(".", ",")|f"{central[date]:.1f}"
+t_meta|Meta de 3% y rango de 2 a 4%|3% target and 2–4% range
+t_meta_corta|Meta: 3%|Target: 3%
+t2|La inflación volvió a alejarse de la meta en 2026|Inflation moved away from the target again in 2026
+s2|IPC de Chile, variación en doce meses (%)|Chile CPI, twelve-month change (%)
+n2|Fuente: INE, boletines y notas de prensa del IPC. Último dato: noviembre de 2026.|Source: INE, CPI bulletins and press releases. Latest data: November 2026.
+t3|La inflación volvería a 3% recién en 2028|Inflation would return to 3% only in 2028
+s3|IPC de Chile, variación en doce meses (%). Intervalos de 33, 66 y 90%|Chile CPI, twelve-month change (%). 33, 66 and 90% intervals
+n3|Puntos: proyecciones a diciembre del IPoM de diciembre de 2026, Banco Central de Chile.\\nTrayectoria mensual e intervalos: cálculos de este libro, no del Banco Central. Datos: INE.|Dots: December projections from the Dec. 2026 Monetary Policy Report, Central Bank of Chile.\\nMonthly path and intervals: this book's calculations, not the Central Bank's. Data: INE.

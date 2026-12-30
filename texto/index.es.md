@@ -1,0 +1,37 @@
+# Prefacio {- #index}
+
+Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe de un banco central, de un ministerio o de una empresa no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
+
+Este libro trata de ese último tramo, el que va desde un resultado correcto hasta alguien que lo comprende. Lo recorremos con problemas de economía y con datos reales: la inflación y su meta, la brecha salarial, el precio del petróleo, las emisiones de CO₂, la solvencia de los bancos. En cada caso partimos de los datos tal como se publican, hacemos el gráfico que cualquiera haría primero, miramos por qué no alcanza y lo mejoramos hasta que diga algo.
+
+![Inflación de Chile y su proyección. Construimos este gráfico en el [capítulo 10](#inflation-fan).](img/cap10-final-r.png){width=100%}
+
+Esta figura muestra hacia dónde vamos. A primera vista es una línea y una mancha azul, pero cada elemento responde a una decisión. El título dice una conclusión y no el nombre de la serie. La línea negra se detiene donde terminan los datos observados. La mancha se ensancha porque la incertidumbre crece con el tiempo, y sus tres tonos indican cuánta confianza merece cada tramo. La nota al pie separa lo que proyecta el Banco Central de lo que calculamos nosotros. Hacia la mitad del libro podrás tomar esas decisiones por tu cuenta, y también discutir las que tomaron otros.
+
+## Para quién es {-}
+
+Escribimos pensando en quienes están empezando: estudiantes de economía, analistas en su primer trabajo y personas que ya trabajan con datos y nunca tuvieron un curso de esto. Suponemos que sabes qué es una variación porcentual y un promedio. No suponemos que sabes programar bien, aunque ayuda haber abierto R o Python alguna vez. El [capítulo 4](#setting-up-the-workshop) explica cómo preparar el computador desde cero.
+
+Todos los gráficos se construyen en los dos lenguajes y puedes elegir uno para todo el libro. El código acompaña al texto, no lo reemplaza. Si en una primera lectura prefieres saltarte los bloques, el argumento se sigue igual.
+
+## Cómo está organizado {-}
+
+Los primeros cuatro capítulos son los cimientos. Empezamos por la pregunta que casi siempre se omite, qué quiere decir un gráfico ([capítulo 1](#a-chart-is-an-argument)). Seguimos con la manera en que el ojo lee largos, ángulos y colores ([capítulo 2](#how-the-eye-reads)), y con eso ya podemos elegir la forma adecuada para cada pregunta ([capítulo 3](#choosing-the-form)). El capítulo 4 ordena el taller, para que otra persona pueda rehacer nuestro trabajo.
+
+La segunda parte se ocupa de los datos que un economista usa todos los días. Aprendemos a traerlos desde su fuente y a desconfiar de ellos ([capítulo 5](#from-api-to-chart)), a leer una serie que sube y baja con las estaciones ([capítulo 6](#time-series)), a comparar cosas medidas en unidades distintas ([capítulo 7](#comparing-assets-and-countries)) y a mirar relaciones sin confundirlas con causas ([capítulo 8](#relationships)). El [capítulo 9](#interactivity) pregunta cuándo vale la pena que un gráfico se pueda tocar.
+
+En la tercera parte llevamos esas herramientas a las instituciones: la inflación y su abanico, la curva de rendimiento, los bancos, los fondos, las redes financieras, el clima. Son los temas de un informe de política monetaria o de estabilidad financiera, y cada uno trae una dificultad propia que los capítulos anteriores no resuelven del todo.
+
+La última parte cambia de escala. Ya no se trata de hacer un buen gráfico, sino de que un equipo entero publique muchos, a tiempo, con el mismo estilo y sin revelar lo que no debe. El libro termina con un proyecto en que haces tu propio informe breve de estabilidad financiera.
+
+Los capítulos están pensados para leerse en orden, porque las ideas y varios datos vuelven. El petróleo que comparamos con las monedas en el capítulo 7, por ejemplo, es el mismo que recorre los estrechos del mapa del capítulo 9. Aun así, si buscas algo puntual puedes entrar directamente ahí.
+
+## Sobre los datos {-}
+
+Las cifras vienen de fuentes públicas y cada figura cita la suya. Cuando un dato es simulado o es un cálculo nuestro, lo decimos en la misma figura. Las opiniones no representan a ninguna institución.
+
+Puedes leer el libro completo aquí y usar su código para aprender. El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
+
+## Qué está listo {-}
+
+Este libro se está escribiendo. Están completos los primeros diez capítulos: las partes I y II, y el primero de la parte III. Los otros diez aparecen en el índice como una ficha, con la pregunta del capítulo, el gráfico que vamos a construir, las secciones, los datos y un ejercicio para adelantar.

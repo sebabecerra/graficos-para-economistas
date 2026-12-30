@@ -1,0 +1,61 @@
+csv|datos/co2_pib.csv|data/co2_gdp.csv
+f|cap08|ch08
+todos|todos|all_years
+paises|paises|countries
+pais|pais|country
+anio|anio|year
+pob|poblacion|population
+pib|pib_pc|gdp_pc
+modelo|modelo|model
+limpio|limpio|clean
+limpiar|limpiar|tidy_up
+titulo|titulo|title
+sub|sub|sub
+nota|nota|note
+circulos|circulos|circles
+regla|regla|rule
+radio|radio|radius
+area|area|area
+curva|curva|curve
+media|media|mean_
+abajo|abajo|lower
+arriba|arriba|upper
+nuevo_abajo|pais_abajo|country_lower
+nuevo_arriba|pais_arriba|country_upper
+x_nuevos|nuevos|new_x
+sendas|sendas|paths
+nombre|nombre|name
+color|color|colour
+rotulos|rotulos|labels_df
+influye|influye|influence
+error|error|error
+r_ing|PIB per cápita, dólares internacionales de 2011|GDP per capita, 2011 international dollars
+r_co2|CO₂ por persona, toneladas|CO₂ per person, tonnes
+t_circ|Radio o área: la misma población, dos impresiones|Radius or area: same population, two impressions
+s_circ|Población de Chile, Brasil e India en 2022|Population of Chile, Brazil and India in 2022
+c_radio|El radio según el dato (mal)|Radius follows the data (wrong)
+c_area|El área según el dato (bien)|Area follows the data (right)
+brasil|Brasil|Brazil
+t_band|Dos bandas para dos preguntas|Two bands for two questions
+s_band|CO₂ por persona y PIB per cápita, 164 países, 2022. Bandas de 95%|CO₂ per person and GDP per capita, 164 countries, 2022. 95% bands
+b_media|dónde está la línea|where the line is
+b_pais|dónde cae un país|where one country falls
+t_send|Crecer no siempre fue emitir más|Growth has not always meant more emissions
+s_send|De 1990 a 2022, cada punto es un año. El círculo marca 2022|From 1990 to 2022, each point is a year. The circle marks 2022
+t_final|Los países más ricos emiten más, con diferencias enormes|Richer countries emit more, with huge differences
+s_final|CO₂ por persona y PIB per cápita en 2022. El área del círculo es la población|CO₂ per person and GDP per capita in 2022. Circle area shows population
+n_owid|Escalas logarítmicas. Emisiones dentro del territorio, sin cambio de uso de suelo.\nFuentes: Global Carbon Project y Maddison Project, vía Our World in Data.|Log scales. Emissions within each territory, excluding land-use change.\nSources: Global Carbon Project and Maddison Project, via Our World in Data.
+n_corta|Fuentes: Global Carbon Project y Maddison Project, vía Our World in Data.|Sources: Global Carbon Project and Maddison Project, via Our World in Data.
+eeuu|Estados Unidos|United States
+ru|Reino Unido|United Kingdom
+suecia|Suecia|Sweden
+china|China|China
+india|India|India
+sudaf|Sudáfrica|South Africa
+suiza|Suiza|Switzerland
+norep|Corea del Norte|North Korea
+francia|Francia|France
+sep|"."|","
+dolar|$|$
+coma|,|.
+ylab|"0,1", "0,3", "1", "3", "10", "30"|"0.1", "0.3", "1", "3", "10", "30"

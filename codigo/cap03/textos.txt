@@ -1,0 +1,88 @@
+csv|datos/ingresos_2025.csv|data/income_2025.csv
+f|cap03|ch03
+esi|esi|survey
+promedios|promedios|averages
+promedio|promedio|average
+sexo|sexo|sex
+personas|personas|people
+factor|factor|weight
+ingreso|ingreso|income
+educacion|educacion|education
+asalariado|asalariado|employee
+horas_mes|horas_mes|hours_month
+horas_semana|horas_semana|hours_week
+limpio|limpio|clean
+limpiar|limpiar|tidy_up
+titulo|titulo|title
+sub|sub|sub
+nota|nota|note
+serie|serie|series
+anio|anio|year
+mujeres|mujeres|women
+hombres|hombres|men
+mujeres_t|Mujeres|Women
+hombres_t|Hombres|Men
+brecha|brecha|gap
+num1|scales::label_number(accuracy = 0.1, decimal.mark = ",")|scales::label_number(accuracy = 0.1)
+pnum1|f"{y:.1f}".replace(".", ",")|f"{y:.1f}"
+miles|scales::label_number(prefix = "$", big.mark = ".", decimal.mark = ",")|scales::label_number(prefix = "$", big.mark = ",")
+pmiles|f"${x:,.0f}".replace(",", ".")|f"${x:,.0f}"
+hora|hora|hourly
+noclas|No clasificada|Not classified
+valor|valor|value
+Mujer|Mujer|Woman
+Hombre|Hombre|Man
+media|media|mean_of
+grupos|grupos|groups
+pesos|pesos|pesos
+horas|horas|hours
+cuantil|cuantil|quantile_w
+peso|peso|w
+orden|orden|ord
+acum|acum|cum
+tramos|tramos|brackets
+tramo|tramo|bracket
+parte|parte|share
+marcas|marcas|marks
+mediana|mediana|median_w
+mediana_t|Mediana|Median
+promedio_t|Promedio|Mean
+quien|quien|who
+orden_sexo|["Hombre", "Mujer"]|["Man", "Woman"]
+colores_sexo|["#257de0", "#f47230"]|["#257de0", "#f47230"]
+ejex|"0,5", "1", "1,5", "2", "2,5", "3 o más"|"0.5", "1", "1.5", "2", "2.5", "3 or more"
+jornadas|jornadas|bands
+jornada|jornada|band
+partes|partes|parts
+j1|Hasta 30 horas|Up to 30 hours
+j2|31 a 40|31 to 40
+j3|41 a 45|41 to 45
+j4|Más de 45|Over 45
+izq|izq|left
+nombre|nombre|name
+brecha_en|brecha_en|gap_at
+base|base|base
+curva|curva|curve
+percentil|percentil|percentile
+todas|todas|everyone
+largas|mas_de_30|over_30
+ejep|"10\\n(ingresos bajos)", "25", "50\\n(mediana)", "75", "90\\n(ingresos altos)"|"10\\n(low incomes)", "25", "50\\n(median)", "75", "90\\n(high incomes)"
+c_factor|cada fila representa a varias personas|each row stands for several people
+c_serie|promedios oficiales del INE|official averages from INE
+c_cuantil|percentil con factor de expansión|percentile with survey weights
+t_serie|La brecha bajó desde 2018, aunque no todos los años|The gap has narrowed since 2018, though not every year
+s_serie|Ingreso promedio de las mujeres respecto del de los hombres, diferencia en %|Women's average income relative to men's, difference in %
+n_ine|Fuente: INE, Encuesta Suplementaria de Ingresos 2018 a 2025.|Source: INE, Supplementary Income Survey, 2018 to 2025.
+t_orden|A más educación, mayor brecha por hora|The more education, the wider the hourly gap
+s_orden|Ingreso por hora de personas asalariadas, en pesos, y brecha en %, 2025|Hourly income of employees, in Chilean pesos, and gap in %, 2025
+n_propia|Fuente: elaboración propia a partir de la base de datos de la Encuesta Suplementaria de Ingresos 2025 (INE).|Source: own calculations from the 2025 Supplementary Income Survey database (INE).
+t_dist|El promedio queda lejos de la persona del medio|The mean sits far from the person in the middle
+s_dist|% de personas ocupadas por tramo de ingreso mensual neto, en millones de pesos, 2025|% of employed people by bracket of net monthly income, in millions of pesos, 2025
+t_partes|Una de cada cuatro mujeres trabaja 30 horas o menos|One in four women works 30 hours or less
+s_partes|% de personas ocupadas según sus horas semanales habituales, 2025|% of employed people by usual weekly hours, 2025
+t_final|El promedio de -21,7% esconde dos brechas|The average of -21.7% hides two gaps
+s_final|Ingreso mensual de las mujeres respecto del de los hombres en el mismo percentil, %, 2025|Women's monthly income relative to men's at the same percentile, %, 2025
+n_final|Cada percentil se calcula por separado para mujeres y para hombres. No compara puestos iguales.\\nFuente: elaboración propia a partir de la base de datos de la Encuesta Suplementaria de Ingresos 2025 (INE).|Each percentile is computed separately for women and men. It does not compare equal jobs.\\nSource: own calculations from the 2025 Supplementary Income Survey database (INE).
+a_todas|Todas las personas ocupadas|All employed people
+a_largas|Quienes trabajan más de 30 horas|Those working more than 30 hours
+a_prom|Brecha del promedio: -21,7%|Gap in the average: -21.7%
