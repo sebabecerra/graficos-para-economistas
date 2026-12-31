@@ -6,7 +6,7 @@ La pregunta que responde ese gráfico es de las más comunes en economía: **¿e
 
 [[final|El año 2026 del petróleo contra los treinta y ocho anteriores.]]
 
-La forma viene de [Macro Plots](https://sebabecerra.github.io/macro-plots/), un proyecto del autor de este libro que la usa con materias primas y monedas. Los datos de este capítulo son reales y públicos.
+La forma viene de [Macro Plots](https://sebabecerra.github.io/macro-plots/), un proyecto del autor de este libro que pone cuatro de estos gráficos en un tablero. Al final del capítulo vamos a tener el tablero completo, con sus fichas de datos, y el código que lo hace. El petróleo y las monedas son datos reales y públicos. Las otras tres series del tablero son simuladas y lo dicen.
 
 ## Qué lo hace difícil
 
@@ -114,6 +114,36 @@ Cada fila tiene su propia escala. Si todo compartiera la del petróleo, las mone
 
 Hay un caso que se sale del marco. El 20 de abril de 2020 el WTI cerró a −36,98 dólares: había que pagar para que alguien se llevara el barril. En porcentaje es una caída de 160%, algo que en principio no puede existir. Estirar el eje para mostrarlo aplastaría todo lo demás. Lo cortamos y lo decimos en la nota.
 
+## El tablero completo
+
+El proyecto original no muestra un gráfico, muestra cuatro, y cada uno lleva arriba una ficha: qué es, en qué unidad está, cuánto va en el año, hasta qué fecha, y el mínimo y el máximo de toda su historia. Esa ficha convierte un dibujo en algo que se puede consultar todas las mañanas.
+
+[[lado|A la izquierda, el tablero del autor en marzo de 2026. A la derecha, el que sale del código de este capítulo.]]
+
+El original usa petróleo, oro, el S&P 500 y el IPSA. Aquí el petróleo es el mismo, el WTI. Los otros tres son precios inventados, un metal y dos bolsas, que se mueven como los de verdad. Los juntamos en una sola tabla y les aplicamos `preparar`, la función del comienzo. No hubo que cambiarle nada.
+
+<<activos>>
+
+Cada línea trae cuántos años tiene la serie, su mínimo y su máximo, cuánto va en 2026 y en qué lugar queda ese año. Son los números que van en la ficha. El petróleo está sexto de 39. Los otros tres andan por la mitad de la tabla.
+
+La ficha se escribe con texto puesto a mano sobre el gráfico. La posición no se mide en días ni en porcentajes sino en fracciones del panel: 0 es el borde izquierdo, 1 el derecho y 1,33 queda un tercio más arriba del techo. Así la ficha cae siempre en el mismo sitio, aunque un panel llegue a 60% y otro a 190%.
+
+<<ficha>>
+
+El color del número tiene una regla y solo una: verde si el año va en alza y rojo si va en baja. Lleva además el signo, para quien no distingue los dos colores.
+
+<<tablero>>
+
+[[tablero|Cuatro precios, cada uno contra su propia historia.]]
+
+Aquí cada panel tiene su propia escala, al revés de lo que hicimos con las monedas. La razón es la pregunta. Un tablero no pregunta cuál subió más. Pregunta si cada uno está dentro de **su** normal, y para eso la nube gris de cada panel es la única vara que importa. El costo es que no se pueden comparar alturas entre paneles, y por eso el porcentaje va escrito.
+
+En el original se puede pasar el cursor para saber qué año es cada línea gris. Aquí también. En el teléfono, toca una línea.
+
+<div class="tablero-vivo"></div>
+
+Con esto el papel y la pantalla hacen trabajos distintos. El papel lleva la conclusión en el título. La pantalla deja que cada uno busque el año que recuerda.
+
 ## Tu versión
 
 Este gráfico sirve para cualquier cosa que se repita cada año: la inflación acumulada mes a mes, las ventas de una tienda, la lluvia, los turistas que llegan, el gasto de un ministerio. Elige una con al menos diez años y ponla con el año en curso encima. Antes de dibujar, anota si crees que este año es normal. Después cuenta el lugar que ocupa y compara.
@@ -127,6 +157,7 @@ Este gráfico sirve para cualquier cosa que se repita cada año: la inflación a
 - [ ] ¿El título dice en qué momento del año fue verdad?
 - [ ] ¿Avisé si un porcentaje alto viene de una base muy baja?
 - [ ] ¿Está dicho qué datos quedaron fuera del marco?
+- [ ] Si es un tablero, ¿cada panel dice su unidad, su fecha y su fuente?
 
 Hasta aquí, cada gráfico partió de una serie o de una red. Queda un último desafío, en que cada fecha trae una curva entera. El dato de un mes ya no es un punto, son nueve, y hay que decidir qué pasa entre ellos. Es la curva que mira el mercado cuando se pregunta si viene una recesión, y la vamos a ver darse vuelta.
 
@@ -148,6 +179,6 @@ El artículo de Live Science muestra el gráfico del océano y explica su récor
 - Tufte, E. R. (1990). *Envisioning Information*. Graphics Press.
 - Wilke, C. O. (2019). [Handling overlapping points](https://clauswilke.com/dataviz/overlapping-points.html), en *Fundamentals of Data Visualization*. O'Reilly.
 
-**Datos.** Petróleo: U.S. Energy Information Administration. Monedas: Reserva Federal, publicación H.10. Ambos son de dominio público y se tomaron de las copias de [Data Packaged Core Datasets](https://github.com/datasets) el 30 de diciembre de 2026.
+**Datos.** El metal y las dos bolsas del tablero son simulados, con semilla fija. Petróleo: U.S. Energy Information Administration. Monedas: Reserva Federal, publicación H.10. Ambos son de dominio público y se tomaron de las copias de [Data Packaged Core Datasets](https://github.com/datasets) el 30 de diciembre de 2026.
 
-Código completo: [cap15.R](codigo/cap15.R) y [cap15.py](codigo/cap15.py). Datos: [precios_diarios.csv](datos/precios_diarios.csv).
+Código completo: [cap15.R](codigo/cap15.R) y [cap15.py](codigo/cap15.py). Datos: [precios_diarios.csv](datos/precios_diarios.csv) y [activos_simulados.csv](datos/activos_simulados.csv).

@@ -1,88 +1,111 @@
-csv|datos/ipc_chile.csv|data/cpi_chile.csv
-csv2|datos/empresas.csv|data/firms.csv
-csv3|datos/precios_diarios.csv|data/daily_prices.csv
+csv|datos/bolsa.csv|data/market.csv
 f|cap17|ch17
-ipc|ipc|cpi
-precios|precios|prices
+bolsa|bolsa|market
+hoy|hoy|today
+ayer|ayer|yesterday
+cierre_anio|cierre_anio|year_end
+hace_1|hace_1|ago_1
+hace_5|hace_5|ago_5
+hace_10|hace_10|ago_10
+fechas|fechas|dates
 fecha|fecha|date
-doce|var_12m|annual
-estilo|estilo|house_style
-guardar|guardar|save_chart
-uso|uso|use
-medidas|medidas|sizes
-informe|informe|report
-lamina|lamina|slide
-grafico|grafico|chart
+plazos|plazos|horizons
+plazo|plazo|horizon
+q1|1 día|1 day
+q2|Este año|This year
+q3|1 año|1 year
+q4|5 años|5 years
+q5|10 años|10 years
+peso|peso|weight
+valor|valor|value
+codigo|codigo|code
+empresa|empresa|company
+sector|sector|sector
+industria|industria|industry
+dia|dia|day
+antes|antes|before
+indice|indice|index
+aporte|aporte|contribution
+diez|diez|top_ten
+cuadrar|cuadrar|squarify
+area|area|area
+ancho|ancho|width
+alto|alto|height
+cajas|cajas|boxes
+caja|caja|box
+lado|lado|side
+peor|peor|worst
+fila|fila|row
+filas|filas|rows
+grosor|grosor|thickness
+pos|pos|pos
+largo|largo|length
+c1|primero, de peso a píxeles cuadrados|first, from weight to square pixels
+c2|la caja más estirada de la fila; 1 es un cuadrado|the most stretched box in the row; 1 is a square
+c3|cabe otra si la fila no empeora|one more fits if the row gets no worse
+c4|se sigue en el espacio que queda|carry on in the space that is left
+tec|tec|tech
+tecnologia|Tecnología|Technology
+corte|corte|cut
+tiras|tiras|strips
+ejes|ejes|axes
+tt1|En tiras|In strips
+tt2|Casi cuadradas|Nearly square
+t_tiras|La misma área se compara mejor si es casi un cuadrado|The same area is easier to compare when it is nearly square
+n_tiras|Las 32 empresas del sector tecnología. Cada caja tiene la misma área en los dos dibujos. Datos simulados.|The 32 technology companies. Each box has the same area in both drawings. Simulated data.
+ANCHO|ANCHO|WIDTH
+ALTO|ALTO|HEIGHT
+anidar|anidar|nest
+niveles|niveles|levels
+nivel|nivel|level
+franja|franja|strip
+grupo|grupo|group
+nombre|nombre|name
+mapa|mapa|boxes_map
+c5|reparte el primer nivel y, dentro de cada caja, el siguiente|share out the first level and, inside each box, the next one
+c6|franja para el nombre|strip for the name
+tope|tope|cap
+pintar|pintar|paint
+c7|sin dato|no data
+fuerza|fuerza|strength
+puro|puro|pure
+letra|letra|letter
+texto|texto|label
+c8|alto de la letra: lo que permita el lado más apretado de la caja|letter height: whatever the tighter side of the box allows
+sectores|sectores|sectors
+datos|datos|data
+tinta|tinta|ink
+dibujar|dibujar|draw_map
+c9|k achica letras y bordes en los mapas pequeños|k shrinks letters and borders in the small maps
+coma|.replace(".", ",")|
+es_sector|es_sector|is_sector
+cabe|cabe|fits
+s1|1. Once sectores|1. Eleven sectors
+s2|2. Adentro, 43 industrias|2. Inside, 43 industries
+s3|3. Adentro, 240 empresas|3. Inside, 240 companies
+s4|4. El retorno, en el color|4. The return, as colour
+lamina|lamina|sheet
 titulo|titulo|title
 bajada|bajada|subtitle
 nota|nota|note
-base|base|base
-ancho|ancho|width
-alto|alto|height
-azul|azul|blue
-linea|linea|line_chart
-col|columna|column
-c_sin|Sin estilo|No style
-c_con|Con estilo|With style
-t_inf|La inflación volvió a pasar de 4%|Inflation is back above 4%
-s_inf|Variación en doce meses, %|Twelve-month change, %
-t_pet|El petróleo cierra el año sobre 90 dólares|Oil ends the year above 90 dollars
-s_pet|Brent, dólares por barril, 2026|Brent, dollars per barrel, 2026
-n_inf|Fuente: INE.|Source: INE.
-n_pet|Fuente: EIA.|Source: EIA.
-lam_mal|Con letra de informe|With report-sized type
-lam_bien|Con letra de lámina|With slide-sized type
-meses|meses|months
-meses_t|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre|January,February,March,April,May,June,July,August,September,October,November,December
-num|numero|number
-sep|,|.
-parrafo|parrafo|paragraph
-frase|En {mes} los precios subieron {v}% en doce meses, {compara}. {lugar}|In {month} prices were {v}% higher than a year earlier, {compare}. {place}
-sobre|{d} puntos por encima de la meta de 3%|{d} points above the 3% target
-bajo|{d} puntos por debajo de la meta de 3%|{d} points below the 3% target
-igual|justo en la meta de 3%|exactly on the 3% target
-desde|Es la cifra más alta desde {m}.|That is the highest figure since {m}.
-sube|Son {d} puntos más que el mes anterior.|That is {d} points more than the month before.
-baja|Son {d} puntos menos que el mes anterior.|That is {d} points less than the month before.
-queda|Es la misma cifra que el mes anterior.|That is the same figure as the month before.
-de|de |
-mes_f|mes_anio|month_year
-revisar|revisar|check
-cierre|cierre|cutoff
-problemas|problemas|problems
-p1|faltan meses|months are missing
-p2|hay valores vacíos|there are empty values
-p3|valores fuera de rango|values out of range
-p4|el último dato no es el de la fecha de cierre|the last figure is not from the cut-off date
-ok|Datos al día|Data are up to date
-empresas|empresas|firms
-sector|sector|sector
-ventas|ventas|sales
-peligro|peligro|risk
-total|total|total
-mayor|mayor|largest
-segunda|segunda|second
-error|error_pct|error_pct
-n|n|n
-publicar|publicar|release
-sale|sale|goes_out
-grupos|grupos|groups
-energia|Energía|Energy
-puertos|Puertos|Ports
-fusion|Energía y puertos|Energy and ports
-t_sec1|Lo que se iba a publicar|What was about to be released
-t_sec2|Lo que se puede publicar|What can be released
-t_sec|Dos barras entregaban las ventas de una empresa|Two bars gave away one firm's sales
-s_sec|Ventas por sector, millones. Datos simulados|Sales by sector, millions. Simulated data
-claro|claro|light
-compara|compara|compare
-antes|antes|before
-altos|altos|higher
-lugar|lugar|place
-ensayo|ensayo|trial
-todos|todos|all_months
-miles|.|,
-poner|poner|fill_in
-barras|barras|bars
-mes|mes|month
-inflacion|inflacion|inflation
+t_peso|Diez empresas son un tercio de esta bolsa|Ten companies make up a third of this market
+b_peso|240 empresas de una bolsa inventada. Área: peso en el índice. Color: sector|240 companies of an invented market. Area: weight in the index. Colour: sector
+n_peso|Datos simulados. El porcentaje de cada caja y de cada sector es sobre el índice completo.|Simulated data. The percentage in each box and sector is a share of the whole index.
+t_final|Subió la mayoría de las empresas y el índice bajó|Most companies rose and the index fell
+b_final|Retorno de un día de 240 empresas inventadas. Área: peso en el índice. Verde sube, rojo baja, oscuro casi no cambia|One-day return of 240 invented companies. Area: weight in the index. Green up, red down, dark barely moved
+n_final|Datos simulados. El color llega a su máximo en 3%.|Simulated data. Colour reaches full strength at 3%.
+suben|suben|up
+t_hor|A diez años casi todo es verde, y no es una buena noticia|Over ten years almost everything is green, and that is not good news
+b_hor|El mismo mapa con cuatro plazos. En gris, empresas que aún no existían|The same map over four horizons. Grey marks companies that did not exist yet
+n_hor|Datos simulados. El color llega a su máximo en 40, 60, 150 y 300%, según el plazo.|Simulated data. Colour reaches full strength at 40, 60, 150 and 300%, depending on the horizon.
+lista|lista|rows
+muestra|muestra|sample_rows
+decimal|decimal|decimals
+formato|formato|fmt
+coma_r|sub(".", ",", sprintf(formato, v), fixed = TRUE)|sprintf(fmt, v)
+negro|negro|black
+capa|capa|layer
+cual|cual|which_level
+rotulos|rotulos|labels
+paneles|paneles|panels
+mediana|mediana|median

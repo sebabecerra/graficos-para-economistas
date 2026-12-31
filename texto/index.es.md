@@ -28,7 +28,7 @@ La segunda parte se ocupa de los datos que un economista usa todos los días. Ap
 
 La tercera parte es un desafío. Son seis gráficos que se ven difíciles, y lo son: un embudo con el petróleo que cruza Ormuz ([capítulo 11](#oil-funnel)), un histograma hecho de años ([capítulo 12](#histogram-of-years)), una serie con sus episodios anotados ([capítulo 13](#series-with-episodes)), una red de cientos de fondos ([capítulo 14](#fund-network)), un año contra todos los anteriores ([capítulo 15](#year-against-years)) y una curva de tasas que se da vuelta ([capítulo 16](#yield-curve)). Vienen de proyectos del autor. En cada uno ves primero el gráfico terminado, intentas resolverlo con pistas y después lo construimos por partes.
 
-La última parte trata de lo que pasa después de hacer un buen gráfico: hacer muchos con el mismo estilo, rehacerlos cuando cambian los datos y no revelar lo que no se debe ([capítulo 17](#publish-it-well)). El libro termina con un proyecto en que haces tu propio informe de una página ([capítulo 18](#final-project)).
+La última parte trata de lo que pasa después de hacer un buen gráfico: hacer muchos con el mismo estilo, rehacerlos cuando cambian los datos y no revelar lo que no se debe ([capítulo 18](#publish-it-well)). El libro termina con un proyecto en que haces tu propio informe de una página ([capítulo 19](#final-project)).
 
 Los capítulos están pensados para leerse en orden, porque las ideas y varios datos vuelven. El petróleo que comparamos con las monedas en el capítulo 7, por ejemplo, es el mismo que recorre los estrechos del mapa del capítulo 9. Aun así, si buscas algo puntual puedes entrar directamente ahí.
 
@@ -40,13 +40,13 @@ Las figuras llevan el número de su capítulo, de modo que la figura 3.2 es la s
 
 ## Sobre los datos {-}
 
-La mayoría de las cifras viene de fuentes públicas y cada figura cita la suya. Los capítulos 2, 4, 10, 12, 13, 14 y 16 y una sección del 17 usan datos simulados, parecidos a los reales, y lo dicen. Los bancos, fondos y empresas de esos datos son inventados. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
+La mayoría de las cifras viene de fuentes públicas y cada figura cita la suya. Los capítulos 2, 4, 10, 12, 13, 14, 16 y 17 y secciones del 15 y del 18 usan datos simulados, parecidos a los reales, y lo dicen. Los bancos, fondos y empresas de esos datos son inventados. También avisamos cuando una cifra es un cálculo nuestro. Las opiniones no representan a ninguna institución.
 
 Puedes leer el libro completo aquí y usar su código para aprender. Todo está en el [repositorio de GitHub](https://github.com/sebabecerra/graficos-para-economistas). El texto y las figuras son © Sebastián Becerra, y para volver a publicarlos hay que pedir permiso. Cada dato mantiene las condiciones de uso de su fuente.
 
 ## Qué está listo {-}
 
-Los dieciocho capítulos están completos. El libro se sigue corrigiendo con lo que encuentran sus lectores.
+Los diecinueve capítulos están completos. El libro se sigue corrigiendo con lo que encuentran sus lectores.
 
 ## Comentarios y errores {-}
 

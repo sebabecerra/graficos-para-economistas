@@ -40,3 +40,38 @@ abre|{|{
 salto|salto|step
 por100|por_ciento|percent
 panel|panel|panel
+csv2|datos/activos_simulados.csv|data/simulated_assets.csv
+activos|activos|assets
+todos|todos|all_prices
+series|series|all_series
+nombres_s|nombres_series|series_names
+fin|fin|end
+ficha|ficha|card
+fichas|fichas|cards
+nombre|nombre|name
+unidad|unidad|unit
+fuente|fuente|source
+ejes|ejes|axes
+pon|pon|put
+alto|alto|height
+rango|rango|full_range
+menos|.replace("-", "−").replace(".", ",")|.replace("-", "−")
+menos_r|chartr("-.", "−,", t)|gsub("-", "−", t)
+este|2026:|2026:
+alfecha|al 22 dic|to 22 Dec
+minimo_t|mínimo|low
+maximo_t|máximo|high
+fuente_t|Fuente|Source
+sim|simulado|simulated
+bolsa_1|bolsa_1|market_1
+bolsa_2|bolsa_2|market_2
+a_metal|Un metal precioso|A precious metal
+a_b1|Bolsa grande|Large market
+a_b2|Bolsa pequeña|Small market
+u1|dólares por barril|dollars per barrel
+u2|dólares por onza|dollars per ounce
+u3|nivel del índice|index level
+t_tab|De cuatro precios, solo el petróleo tuvo un 2026 fuera de lo común|Of four prices, only oil had an unusual 2026
+s_tab|Variación desde el cierre del año anterior. 2026 en amarillo y los años anteriores en gris|Change since the previous year's close. 2026 in yellow and earlier years in grey
+n_tab|El petróleo es un dato real. El metal y las dos bolsas son simulados. Mínimo y máximo de toda la historia de cada serie.|Oil is real data. The metal and the two stock markets are simulated. Low and high over each series' full history.
+c_recorte|lo que cae bajo el marco no se dibuja, pero sí se informa|whatever falls below the frame is not drawn, but it is reported

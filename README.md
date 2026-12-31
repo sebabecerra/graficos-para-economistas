@@ -6,13 +6,13 @@
 
 Sebastián Becerra
 
-Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte con un gráfico que no funciona, descubre por qué y lo mejora paso a paso, con código en R y Python y ejercicios. La tercera parte propone seis desafíos con gráficos que parecen imposibles.
+Te enseñaron a estimar. Este libro te enseña a mostrar. Cada capítulo parte con un gráfico que no funciona, descubre por qué y lo mejora paso a paso, con código en R y Python y ejercicios. La tercera parte propone siete desafíos con gráficos que parecen imposibles.
 
-*They taught you to estimate. This book teaches you to show. Each chapter starts from a chart that does not work, finds out why and improves it step by step, with code in R and Python, and exercises. The third part sets six challenges with charts that look impossible.*
+*They taught you to estimate. This book teaches you to show. Each chapter starts from a chart that does not work, finds out why and improves it step by step, with code in R and Python, and exercises. The third part sets seven challenges with charts that look impossible.*
 
 **Leer / Read:** https://sebabecerra.github.io/libro/
 
-Son dieciocho capítulos en cuatro partes. Los datos son públicos y reales, salvo los de los capítulos 2, 4, 10, 12, 13, 14, 16 y una sección del 17, que son simulados. / *Eighteen chapters in four parts. The data are public and real, except in chapters 2, 4, 10, 12, 13, 14, 16 and one section of chapter 17, where they are simulated.*
+Son diecinueve capítulos en cuatro partes. Los datos son públicos y reales, salvo los de los capítulos 2, 4, 10, 12, 13, 14, 16, 17 y secciones del 15 y del 18, que son simulados. / *Nineteen chapters in four parts. The data are public and real, except in chapters 2, 4, 10, 12, 13, 14, 16, 17 and sections of chapters 15 and 18, where they are simulated.*
 
 ## Usar el código / Using the code
 

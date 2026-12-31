@@ -74,6 +74,36 @@ ggplot(d) +
 ## ---- r-guardar0 ----
 ggsave("{{out}}/{{f}}-pasos-r.png", width = 7, height = 3.2, dpi = 200, bg = "white")
 
+## ---- r-cuarenta ----
+{{ancla}} <- rgb(rbind(c(228, 26, 28), c(55, 126, 184), c(77, 175, 74), c(152, 78, 163), c(255, 127, 0), c(255, 255, 51),
+                   c(166, 86, 40), c(247, 129, 191), c(153, 153, 153)), maxColorValue = 255)  # {{c_ancla}}
+{{cuarenta}} <- colorRampPalette({{ancla}})(40)
+{{casa}} <- setNames({{cuarenta}}, sprintf("G%02d", 1:40))
+{{todos_c}} <- unname({{casa}}[{{fondos}}${{adm}}])
+{{todos_c}}[is.na({{todos_c}})] <- "#000000"
+{{grueso}} <- 0.2 + 8 * {{inv}}${{pct}} / 100
+{{cuarenta}}[1:3]
+round({{grueso}}[1:3], 2)
+
+## ---- r-total ----
+d <- data.frame(x = {{posicion}}[, 1], y = {{posicion}}[, 2], {{fondo}} = {{fondos}}${{fondo}}, {{tipo}} = {{fondos}}${{tipo}}, {{color}} = {{todos_c}})
+s <- data.frame({{posicion}}[{{arcos}}[, 1], ], {{posicion}}[{{arcos}}[, 2], ], {{color}} = {{todos_c}}[{{arcos}}[, 1]], w = {{grueso}})
+ggplot(d, aes(x, y)) +
+  geom_curve(aes(X1, X2, xend = X1.1, yend = X2.1, colour = {{color}}, linewidth = w * 0.35), s, curvature = 0.2, ncp = 5, alpha = 0.85,
+             arrow = arrow(length = unit(0.9, "mm"), type = "closed")) +
+  geom_point(aes(fill = {{color}}, shape = {{tipo}}, size = ifelse({{tipo}} == "{{privado}}", 2, 2.6)), colour = "#333333", stroke = 0.15) +
+  geom_text(aes(y = y - 0.24, label = {{fondo}}), size = 0.85, vjust = 1) +
+  scale_colour_identity() + scale_fill_identity() + scale_size_identity() + scale_linewidth_identity() +
+  scale_shape_manual(values = c({{mutuo}} = 21, {{inversion}} = 22, {{privado}} = 23), guide = "none") +
+  coord_equal() +
+  labs(title = "{{t_total}}", subtitle = "{{s_total}}") +
+  theme_void(base_size = 10) +
+  theme(plot.background = element_rect(fill = "#eeeeff", colour = NA), plot.margin = margin(8, 4, 2, 4),
+        plot.title = element_text(face = "bold", hjust = 0.5, size = 12), plot.subtitle = element_text(hjust = 0.5, size = 8))
+
+## ---- r-guardar4 ----
+ggsave("{{out}}/{{f}}-total-r.png", width = 7, height = 7.4, dpi = 300, bg = "#eeeeff")
+
 ## ---- r-final ----
 {{fondos}}$x <- {{posicion}}[, 1]
 {{fondos}}$y <- {{posicion}}[, 2]
@@ -103,6 +133,43 @@ ggplot({{fondos}}, aes(x, y)) +
 
 ## ---- r-guardar1 ----
 ggsave("{{out}}/{{f}}-final-r.png", width = 7, height = 8, dpi = 200, bg = "white")
+
+## ---- r-vecinos ----
+{{foco}} <- match("G01-04", {{fondos}}${{fondo}})
+{{lado}} <- function({{cuales}}, {{otro}}, x) {  # {{c_lado}}
+  t <- {{inv}}[{{cuales}}, ]
+  t <- t[order(-t${{pct}}), ]
+  i <- match(t[[{{otro}}]], {{fondos}}${{fondo}})
+  data.frame(x = x, y = seq(1, -1, length.out = nrow(t)), {{fondo}} = t[[{{otro}}]], {{pct}} = t${{pct}}, {{tipo}} = as.integer({{fondos}}${{tipo}}[i]),
+             {{color}} = {{todos_c}}[i])
+}
+{{entra}} <- {{lado}}({{arcos}}[, 2] == {{foco}}, "{{de}}", -1)
+{{sale}} <- {{lado}}({{arcos}}[, 1] == {{foco}}, "{{hacia}}", 1)
+c(nrow({{entra}}), nrow({{sale}}), sum({{sale}}${{pct}}), max({{sale}}${{pct}}))
+
+d <- rbind({{entra}}, {{sale}})
+d${{texto}} <- {{coma_r}}
+{{flecha}} <- arrow(length = unit(2.2, "mm"), type = "closed")
+ggplot(d) +
+  geom_segment(aes(x * 0.95, y * 0.95, xend = -0.085, yend = y * 0.085, linewidth = 0.2 + {{pct}} / 13), d[d$x < 0, ],
+               colour = "#257de0", alpha = 0.6, arrow = {{flecha}}) +
+  geom_segment(aes(0.06, y * 0.06, xend = x * 0.94, yend = y * 0.94, linewidth = 0.2 + {{pct}} / 13), d[d$x > 0, ],
+               colour = "#c42b3a", alpha = 0.6, arrow = {{flecha}}) +
+  geom_point(aes(x, y, fill = {{color}}, shape = {{tipo}} + 20), size = 3, colour = "#333333", stroke = 0.3) +
+  geom_text(aes(x * 1.06, y, label = {{texto}}, hjust = ifelse(x < 0, 1, 0)), size = 3.05) +
+  annotate("point", x = 0, y = 0, size = 6.5, shape = 21, fill = {{casa}}["G01"], colour = "#333333") +
+  annotate("text", x = 0, y = -0.15, label = "G01-04", fontface = "bold", size = 3.5) +
+  annotate("text", x = c(-1, 1), y = 1.16, label = c("{{v_entra}}", "{{v_sale}}"), colour = c("#12519b", "#a11d2b"), fontface = "bold", size = 3.35) +
+  scale_fill_identity() + scale_shape_identity() + scale_linewidth_identity() +
+  coord_cartesian(xlim = c(-1.5, 1.5), ylim = c(-1.05, 1.22)) +
+  labs(title = "{{t_vec}}", subtitle = "{{s_vec}}", caption = "{{n_vec}}") +
+  theme_void(base_size = 10) +
+  theme(plot.background = element_rect(fill = "#eeeeff", colour = NA), plot.margin = margin(10, 8, 8, 10),
+        plot.title = element_text(face = "bold", size = 12), plot.subtitle = element_text(colour = "#555555", size = 8.6, margin = margin(4, 0, 4, 0)),
+        plot.caption = element_text(colour = "#555555", size = 7.6, hjust = 0))
+
+## ---- r-guardar5 ----
+ggsave("{{out}}/{{f}}-vecinos-r.png", width = 7, height = 4.9, dpi = 200, bg = "#eeeeff")
 
 ## ---- r-ola ----
 {{cartera}} <- matrix(0, n, n)

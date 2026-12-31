@@ -4,7 +4,7 @@ os.environ['LC_ALL']='C.UTF-8'
 R=os.path.dirname(os.path.abspath(__file__));os.chdir(R);sys.path.insert(0,'texto')
 from partes import PARTES
 import matplotlib;matplotlib.use('agg');matplotlib.rcParams['figure.max_open_warning']=0
-if '--sin-codigo' not in sys.argv: subprocess.run([sys.executable,'codigo/generar.py'],check=True,stdout=subprocess.DEVNULL);subprocess.run([sys.executable,'codigo/taller.py'],check=True)
+if '--sin-codigo' not in sys.argv: subprocess.run([sys.executable,'codigo/generar.py'],check=True,stdout=subprocess.DEVNULL);subprocess.run([sys.executable,'codigo/taller.py'],check=True);subprocess.run([sys.executable,'comun/lados.py'],check=True)
 def trozos(p):
     d,k={},None
     for l in open(p,encoding='utf8'):
@@ -54,14 +54,14 @@ for i,g in enumerate(('es','en')):
       ROT[g,num]=re.findall(r'\(\\#fig:(\w+)\)',t)
       return re.sub(r'^<<(\w+)>>$',tabs,t,flags=re.M)
     from concurrent.futures import ThreadPoolExecutor
-    listos=range(1,19)
+    listos=range(1,20)
     with ThreadPoolExecutor(4) as ex:RO=dict(zip(listos,ex.map(lambda q:salidas_r(trozos(f"{g}/{v['cod']}/{v['n']}{q:02d}.R"),b),listos)))
     hechos={q:capitulo(q) for q in listos}
     # los bloques ```r son texto: nada se ejecuta de nuevo en knitr
     idx=open(f'texto/index.{g}.md',encoding='utf8').read()
     open(f'{b}/index.Rmd','w',encoding='utf8').write(f'---\ntitle: "{v["t"]}"\nsubtitle: "{v["s"]}"\nauthor: "Sebastián Becerra"\ndate: "{v["fecha"]}"\nsite: bookdown::bookdown_site\ndocumentclass: book\nlang: {g}\n---\n\n'+idx)
     fs=['index.Rmd']
-    for n in range(1,19):
+    for n in range(1,20):
         part=f'# (PART) {PARTES[n][i]} {{-}}\n\n' if n in PARTES else ''
         s=hechos[n]
         f=f'{n:02d}.Rmd';fs.append(f);open(f'{b}/{f}','w',encoding='utf8').write(part+s)

@@ -99,3 +99,127 @@ fig.text(0.025, 0.022, "{{n_final}}", color="#b8b8b8", fontsize=7.6)
 
 ## ---- py-guardar2 ----
 fig.savefig("{{out}}/{{f}}-final-py.png", dpi=200, facecolor=fig.get_facecolor())
+
+## ---- py-zoom ----
+{{cerca}} = pd.DataFrame([  # {{c_cerca}}
+    (2830, 2705, 1.35, "{{z1}}"), (2925, 2790, 1.85, "{{z2}}"), (2975, 2880, 2.35, "{{z3}}"), (3045, 3045, 2.45, "{{z4}}"),
+    (3090, 3175, 2.10, "{{z5}}"), (3150, 3270, 1.65, "{{z6}}"), (3230, 3130, 0.32, "{{z7}}"), (3265, 3385, 1.42, "{{z8}}"),
+    (3380, 3325, -0.2, "{{z9}}"), (3480, 3560, 1.22, "{{z10}}")], columns=["{{dia}}", "x", "y", "{{texto}}"])
+{{cerca}}["{{valor}}"] = [{{serie}}.loc[{{serie}}["{{dia}}"].between(d, d + 25), "{{media}}"].max() for d in {{cerca}}["{{dia}}"]]
+
+def {{chocan}}(t):  # {{c_chocan}}
+    w = [4.7 * max(len(l) for l in e.split("\n")) for e in t["{{texto}}"]]
+    x, y = t["x"].to_numpy(), t["y"].to_numpy()
+    return [(i, j) for i in range(len(t)) for j in range(i) if abs(x[i] - x[j]) < w[i] + w[j] and abs(y[i] - y[j]) < 0.3]
+
+print({{cerca}}["{{valor}}"].round(2).tolist(), {{chocan}}({{cerca}}))
+
+## ---- py-detalle ----
+fig, ({{arriba}}, {{abajo}}) = plt.subplots(2, 1, figsize=(7, 5.6), height_ratios=[6, 1], facecolor="white")
+for {{desde}}, {{hasta}}, {{color}} in [(2830, 2975, "#d9d9d9"), (2975, 3230, "#bdbdbd")]:
+    {{arriba}}.axvspan({{desde}}, {{hasta}}, color={{color}}, linewidth=0)
+{{arriba}}.axhline(0, color="black", linewidth=1)
+{{arriba}}.plot({{serie}}["{{dia}}"], {{serie}}["{{media}}"], color="#ffa500", linewidth=2.6)
+for e in {{cerca}}.itertuples():
+    {{arriba}}.annotate(e.{{texto}}, xy=(e.{{dia}} + 10, e.{{valor}}), xytext=(e.x, e.y), ha="center", va="center", fontsize=7.6,
+                    linespacing=1.05, color="#333333", arrowprops=dict(arrowstyle="-|>", color="#333333", linewidth=0.9, shrinkA=1, shrinkB=3))
+{{arriba}}.set(xlim=(2640, 3650), ylim=(-0.45, 2.7), yticks=[0, 1, 2])
+{{arriba}}.set_xticks({{anios}}[8:10], ["{{comienza}} 9", "{{comienza}} 10"])
+{{abajo}}.plot({{serie}}["{{dia}}"], {{serie}}["{{media}}"], color="#ffa500", linewidth=1.1)
+{{abajo}}.axvspan(0, 2640, color="#8c8c8c", alpha=0.35, linewidth=0)  # {{c_velo}}
+{{abajo}}.axvspan(3650, 4015, color="#8c8c8c", alpha=0.35, linewidth=0)
+{{abajo}}.set(xlim=(0, 4015), yticks=[])
+{{abajo}}.set_xticks({{anios}} + 182, range(1, 12))
+for ax in ({{arriba}}, {{abajo}}):
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, labelsize=8, colors="#444444")
+fig.subplots_adjust(left=0.045, right=0.985, top=0.885, bottom=0.095, hspace=0.18)
+fig.text(0.02, 0.955, "{{t_det}}", fontsize=12, fontweight="bold")
+fig.text(0.02, 0.918, "{{s_det}}", color="#666666", fontsize=8.6)
+fig.text(0.02, 0.015, "{{n_det}}", color="#666666", fontsize=7.6)
+
+## ---- py-guardar3 ----
+fig.savefig("{{out}}/{{f}}-detalle-py.png", dpi=200, facecolor="white")
+
+## ---- py-otras ----
+{{otras}} = pd.read_csv("{{csv2}}")
+{{actividad}} = pd.read_csv("{{csv3}}")
+{{actividad}}["{{dia}}"] = (({{actividad}}["{{mes}}"] - 0.5) * 365 / 12).round()  # {{c_mitad}}
+{{serie}}["{{estrecha}}"] = {{otras}}["{{economia}}"].rolling(30).mean()
+print({{actividad}}["{{var}}"].agg(["min", "max"]).tolist(), {{actividad}}.loc[{{actividad}}["{{var}}"].idxmin(), "{{mes}}"])
+print({{serie}}[["{{media}}", "{{estrecha}}"]].max().round(2).tolist())
+
+## ---- py-doble ----
+fig, ax = plt.subplots(figsize=(7, 3.7))
+{{derecho}} = ax.twinx()
+l1, = ax.plot({{serie}}["{{dia}}"], {{serie}}["{{estrecha}}"], color="#1f3fd6", linewidth=1.5)
+l2, = ax.plot({{serie}}["{{dia}}"], {{serie}}["{{media}}"], color="#ffa500", linewidth=1.8)
+l3, = {{derecho}}.plot({{actividad}}["{{dia}}"], {{actividad}}["{{var}}"], "o-", color="#1c7c2c", linewidth=1.5, markersize=2.2)
+ax.axhline(0, color="black", linewidth=1)
+ax.set(xlim=(0, 4015), ylim=(-3, 3))
+{{derecho}}.set(ylim=(-24, 24), yticks=range(-24, 25, 6))  # {{c_ceros}}
+{{derecho}}.tick_params(axis="y", colors="#1c7c2c", length=0, labelsize=8)
+ax.tick_params(length=0, labelsize=8)
+ax.set_xticks({{anios}} + 182, [f"{{anio_n}} {i + 1}" for i in range(11)])
+for a in (ax, {{derecho}}):
+    a.spines[:].set_visible(False)
+ax.legend([l1, l2, l3], ["{{l_e}}", "{{l_m}}", "{{l_a}}"], loc="lower left", frameon=False, fontsize=8)
+fig.tight_layout()
+fig.suptitle("{{t_doble}}", x=0.02, y=1.07, ha="left", fontweight="bold", fontsize=12)
+fig.text(0.02, 0.98, "{{s_doble}}", color="#666666", fontsize=8.8)
+fig.text(0.02, -0.03, "{{n_sim}}", color="#666666", fontsize=8)
+
+## ---- py-guardar4 ----
+fig.savefig("{{out}}/{{f}}-doble-py.png", dpi=200, bbox_inches="tight", facecolor="white")
+
+## ---- py-apilado ----
+fig, ({{arriba}}, {{abajo}}) = plt.subplots(2, 1, figsize=(7, 4), sharex=True)
+{{arriba}}.plot({{serie}}["{{dia}}"], {{serie}}["{{media}}"], color="#ffa500", linewidth=1.8)
+{{abajo}}.bar({{actividad}}["{{dia}}"], {{actividad}}["{{var}}"], width=24, color=np.where({{actividad}}["{{var}}"] < 0, "#b3261e", "#1c7c2c"))
+for ax, t in (({{arriba}}, "{{l_m}}"), ({{abajo}}, "{{l_a2}}")):
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.axvspan(2975, 3230, color="#dcdcdc", linewidth=0, zorder=0)
+    ax.set_title(t, loc="left", fontsize=9)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, labelsize=8)
+{{abajo}}.set(xlim=(0, 4015))
+{{abajo}}.set_xticks({{anios}} + 182, [f"{{anio_n}} {i + 1}" for i in range(11)])
+fig.tight_layout()
+fig.suptitle("{{t_api}}", x=0.02, y=1.06, ha="left", fontweight="bold", fontsize=12)
+fig.text(0.02, 0.975, "{{s_api}}", color="#666666", fontsize=8.8)
+fig.text(0.02, -0.03, "{{n_sim}}", color="#666666", fontsize=8)
+
+## ---- py-guardar5 ----
+fig.savefig("{{out}}/{{f}}-apilado-py.png", dpi=200, bbox_inches="tight", facecolor="white")
+
+## ---- py-paises ----
+{{paises}} = ["{{pais_1}}", "{{pais_2}}", "{{pais_3}}"]
+print({{otras}}[{{paises}}].mean().round(1).tolist())
+{{base}} = {{otras}}.loc[{{otras}}["{{dia}}"] <= 7 * 365, {{paises}}].mean()  # {{c_base}}
+{{cien}} = (100 * {{otras}}[{{paises}}] / {{base}}).rolling(30).mean()
+print({{cien}}.max().round(0).tolist(), ({{cien}}.idxmax() + 1).tolist())
+print([int(({{cien}}.loc[2974:, p] > 200).sum()) for p in {{paises}}])
+
+fig, ax = plt.subplots(figsize=(7, 3.9))
+for p, c, t, (x, y) in zip({{paises}}, ("#ffa500", "#1f3fd6", "#1c7c2c"), ("{{lp1}}", "{{lp2}}", "{{lp3}}"), (({{x1}}), ({{x2}}), ({{x3}}))):
+    ax.plot({{otras}}["{{dia}}"], {{cien}}[p], color=c, linewidth=1.7)
+    ax.text(x, y, t, color="#b36b00" if c == "#ffa500" else c, fontsize=9, fontweight="bold", va="center")
+ax.axhline(100, color="#666666", linestyle=":", linewidth=1)
+ax.set(xlim=(0, 4015), ylim=(0, 400))
+ax.set_xticks({{anios}} + 182, [f"{{anio_n}} {i + 1}" for i in range(11)])
+ax.tick_params(length=0, labelsize=8)
+ax.grid(axis="y", color="#ececec")
+ax.set_axisbelow(True)
+ax.spines[:].set_visible(False)
+fig.tight_layout()
+fig.suptitle("{{t_pai}}", x=0.02, y=1.07, ha="left", fontweight="bold", fontsize=12)
+fig.text(0.02, 0.98, "{{s_pai}}", color="#666666", fontsize=8.8)
+fig.text(0.02, -0.03, "{{n_pai}}", color="#666666", fontsize=8)
+
+## ---- py-guardar6 ----
+fig.savefig("{{out}}/{{f}}-paises-py.png", dpi=200, bbox_inches="tight", facecolor="white")
+import json
+with open("{{out}}/{{f}}-serie.js", "w", encoding="utf8") as o:
+    o.write("window.SERIE=" + json.dumps(dict(y=[None if np.isnan(v) else round(v, 2) for v in {{serie}}["{{media}}"]],
+        e=[[int(a), b.replace("\n", " ")] for a, b in sorted(({{eventos}}.set_index("{{dia}}")["{{texto}}"].to_dict() | {{cerca}}.set_index("{{dia}}")["{{texto}}"].to_dict()).items())]),
+        ensure_ascii=False, separators=(",", ":")) + ";\n")

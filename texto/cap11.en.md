@@ -100,6 +100,10 @@ With the function ready, the chart from the beginning takes a few lines. Half of
 
 The title is a sum that readers should not have to do. China, India, South Korea, Japan and the rest of Asia and Oceania buy 13.2 of the 14.7 million, or 89%. Green and red separate the two sides and nothing else, and for anyone who cannot tell them apart, the words "origin" and "destination" are there too.
 
+[[lado|On the left, the original chart. On the right, the one this code produces.]]
+
+Put them side by side. The shape is the same. The numbers change slightly because the original uses the first quarter of 2025 and here we have the half-year. We also changed three things on purpose: the order, from largest to smallest so that it is clear who dominates; the title, which states the conclusion; and the names of the narrow ribbons, which touch in the original and here go through `spread`.
+
 ## The next level: six funnels
 
 This is where writing functions pays off. The [original](https://sebabecerra.github.io/oil-price/chokepoints/) has a menu to choose the chokepoint. On a printed page we show them all together, and it is enough to call the same function six times.

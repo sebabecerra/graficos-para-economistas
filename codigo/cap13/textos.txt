@@ -37,7 +37,7 @@ e7|Guerra\\ncomercial|Trade\\nwar
 e8|Dólar en\\nmáximo|Dollar at\\nrecord high
 e9|Protestas|Protests
 e10|Cuarentena|Lockdown
-e11|Actividad\\ncae 15%|Activity\\nfalls 15%
+e11|Actividad\\ncae 14%|Activity\\nfalls 14%
 e12|Fin de la\\ncuarentena|Lockdown\\nends
 e13|Plebiscito|Referendum
 e14|Guerra en\\nel exterior|War\\nabroad
@@ -61,3 +61,69 @@ color|color|colour
 eje_dias|días desde el comienzo de las protestas|days since the protests began
 choca|choca|clash
 izq|izq|left
+csv2|datos/incertidumbre_paises.csv|data/uncertainty_countries.csv
+csv3|datos/actividad.csv|data/activity.csv
+cerca|cerca|close_up
+c_cerca|día del hecho, y dónde va su texto|day of the event, and where its text goes
+c_chocan|parejas de textos que se tapan|pairs of labels that overlap
+chocan|chocan|overlaps
+arriba|arriba|top
+abajo|abajo|bottom
+c_velo|un velo sobre lo que no se está mirando|a veil over what is not being looked at
+z1|Protestas|Protests
+z2|Primeros casos\\nen el exterior|First cases\\nabroad
+z3|Cuarentena|Lockdown
+z4|Primer retiro\\nde ahorros|First savings\\nwithdrawal
+z5|Actividad\\ncae 14%|Activity\\nfalls 14%
+z6|Segundo\\nretiro|Second\\nwithdrawal
+z7|Fin de la cuarentena\\n(255 días)|End of lockdown\\n(255 days)
+z8|Informe de\\nestabilidad|Stability\\nreport
+z9|Plan de\\nvacunas|Vaccine\\nplan
+z10|Plebiscito\\n(62%)|Referendum\\n(62%)
+comienza|comienza el año|start of year
+t_det|Diez hechos en menos de dos años, y el máximo llega tras la cuarentena|Ten events in under two years, and the peak comes after the lockdown
+s_det|Acercamiento a la crisis. En gris claro, las protestas; en gris oscuro, la cuarentena|A close-up of the crisis. Light grey marks the protests; dark grey, the lockdown
+n_det|Abajo, los once años completos; sin velo, el tramo ampliado. Datos y episodios simulados.|Below, all eleven years; the part without a veil is the one enlarged. Simulated data and episodes.
+otras|otras|others
+actividad|actividad|activity
+mes|mes|month
+var|variacion|change
+c_mitad|un mes se dibuja en su día del medio|a month is drawn on its middle day
+estrecha|estrecha|narrow
+economia|economia|economy
+derecho|derecho|right_axis
+c_ceros|24 es 8 veces 3: así los dos ceros coinciden|24 is 8 times 3: this makes the two zeros coincide
+l_e|solo noticias económicas|economic news only
+l_m|índice completo|full index
+l_a|actividad, % anual (eje derecho)|activity, % a year (right axis)
+l_a2|actividad, variación anual en %|activity, annual change in %
+t_doble|Cuando sube la incertidumbre, la actividad cae. ¿O es el eje?|When uncertainty rises, activity falls. Or is it the axis?
+s_doble|Dos medidas de incertidumbre (eje izquierdo) y la variación anual de la actividad (eje derecho)|Two measures of uncertainty (left axis) and the annual change in activity (right axis)
+t_api|La actividad cayó durante la cuarentena y rebotó un año después|Activity fell during the lockdown and rebounded a year later
+s_api|Los mismos datos, cada uno con su eje. En gris, la cuarentena|The same data, each with its own axis. Grey marks the lockdown
+paises|paises|countries
+pais_1|pais_1|country_1
+pais_2|pais_2|country_2
+pais_3|pais_3|country_3
+base|base|base
+c_base|los siete años tranquilos valen 100|the seven quiet years equal 100
+cien|cien|hundred
+lp1|País 1|Country 1
+lp2|País 2|Country 2
+lp3|País 3|Country 3
+x1|3190, 335|3190, 335
+x2|2600, 330|2550, 330
+x3|1730, 262|1730, 262
+t_pai|La misma crisis en tres países, y en uno duró más del doble|The same crisis in three countries, and in one it lasted more than twice as long
+s_pai|Índice de incertidumbre de tres países inventados. El promedio de los años 1 a 7 de cada uno vale 100|Uncertainty index of three invented countries. Each one's average over years 1 to 7 equals 100
+n_pai|Media de los últimos 30 días. Datos simulados.|Average of the last 30 days. Simulated data.
+sin_nombre|sin_nombre|unnamed
+velo|velo|veil
+capa|capa|layer
+limpio|limpio|clean
+largo|largo|long
+filtro|filtro|trailing
+rotulos|rotulos|name_tags
+x1r|3190, 2600, 1730|3190, 2550, 1730
+x1v|335, 330, 262|335, 330, 262
+c_flecha|la flecha sale del borde del texto y llega a la serie|the arrow leaves the edge of the label and reaches the series

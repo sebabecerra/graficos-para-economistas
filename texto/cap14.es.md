@@ -86,9 +86,39 @@ La decisión más útil fue renunciar. Hay cuarenta administradoras y el ojo no 
 
 Las líneas son curvas y transparentes por una razón práctica. Donde se juntan muchas, la zona se oscurece sola, y dos fondos que invierten uno en el otro muestran dos arcos y no una línea encima de otra.
 
-En el original se puede elegir un fondo y ver sus conexiones. Aquí también. Toca un punto o elige una administradora.
+## El mapa completo
+
+Hay lectores que no quieren la conclusión. Quien supervisa fondos busca uno por su nombre, y para esa persona nuestro gris es información que falta. El original está hecho para ella: todos los fondos con su nombre, un color para cada administradora y flechas más gruesas donde hay más plata comprometida.
+
+Cuarenta colores no caben en una paleta que el ojo distinga. El truco es partir de nueve que sí se distinguen y rellenar los espacios entre ellos con mezclas. R lo trae en `colorRampPalette`. En Python son dos líneas.
+
+<<cuarenta>>
+
+El color deja de identificar por sí solo. Lo que hace es mostrar vecindarios, y el nombre bajo cada figura confirma cuál es. Las posiciones ya las tenemos, así que falta dibujar.
+
+<<total>>
+
+[[lado|A la izquierda, el gráfico original, achicado a propósito para que no se lean los nombres reales. A la derecha, el que produce este código.]]
+
+[[total|Los 659 fondos con su nombre y las cuarenta administradoras con su color.]]
+
+La figura {f:total} es un archivo grande. En papel los nombres se leen con lupa, y en pantalla hay que acercarse. Es normal. Un mapa así funciona como la guía de calles de una ciudad, que nadie lee entera.
+
+¿Cuál de los dos usar? La figura {f:final} va en un informe, porque dice una cosa. La {f:total} va en una herramienta de consulta. El error es poner la segunda donde iba la primera.
+
+## Buscar un fondo
+
+El original tiene una lista para elegir un fondo y apagar todo lo demás. Es lo que convierte la maraña en algo que se consulta. Aquí está la nuestra. Escribe un código, toca un punto, acércate con los botones o arrastra una figura para despejar la zona.
 
 <div class="red-viva"></div>
+
+En papel no se puede tocar nada, así que hay que elegir por el lector. Tomemos G01-04 y dibujemos solo a sus vecinos. Quienes invierten en él van a la izquierda y aquellos en que invierte, a la derecha. Ahora que son veintitrés flechas, la posición sí puede significar algo: están ordenados por porcentaje.
+
+<<vecinos>>
+
+[[vecinos|Quiénes invierten en G01-04 y en quiénes invierte.]]
+
+En la figura {f:vecinos} hay algo que en el mapa no se ve. G01-27 y G01-31 aparecen en los dos lados. G01-31 puso 10,6% de su cartera en G01-04, que a su vez tiene 0,4% en G01-31. Son fondos que se compran entre ellos, y un supervisor empezaría por ahí.
 
 ## Qué se puede leer y qué no
 
@@ -120,7 +150,8 @@ Hay redes en todas partes: qué países comercian entre sí, qué directores se 
 
 - [ ] ¿Tengo una conclusión en números que no depende del dibujo?
 - [ ] ¿Un color, un tamaño y una forma significan una sola cosa cada uno?
-- [ ] ¿Uso ocho colores o menos, con el resto en gris?
+- [ ] En el gráfico que lleva la conclusión, ¿uso ocho colores o menos y el resto en gris?
+- [ ] Si alguien va a consultar el mapa, ¿puede buscar un nombre?
 - [ ] ¿El gráfico avisa que la posición no tiene unidades?
 - [ ] ¿Sale igual si lo vuelvo a correr?
 - [ ] ¿Distinguí entre estar conectado y tener algo en juego?
@@ -135,7 +166,9 @@ Con seiscientos puntos aprendimos a apagar casi todo para que se vean ocho. El p
     b. ¿Cuál de esas dos cosas pondrías en el título?
 2. Cambia la gravedad de 0,05 a 0,5 y luego a 0. Describe lo que hace en una frase.
 3. Repite el cálculo de exposición con G10-12, el segundo más buscado. ¿Cuántos fondos arriesgan más de 0,1%?
-4. Más difícil: muestra el 75% sin ninguna red, con una tabla de colores en que las filas son las administradoras que invierten y las columnas las que reciben. ¿Cuál entiende más rápido alguien que nunca vio una red?
+4. Dibuja los vecinos de G01-17 y escribe el título. ¿Cuántos fondos aparecen a los dos lados?
+5. Haz el mapa completo con ocho colores repetidos cinco veces en lugar de las mezclas. ¿Qué error puede cometer alguien que lo mira rápido?
+6. Más difícil: muestra el 75% sin ninguna red, con una tabla de colores en que las filas son las administradoras que invierten y las columnas las que reciben. ¿Cuál entiende más rápido alguien que nunca vio una red?
 
 ## Para seguir leyendo
 

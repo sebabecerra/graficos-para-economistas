@@ -98,6 +98,70 @@ Hay tres maneras distintas de marcar el tiempo y cada una significa algo. La lí
 
 El título no dice "Índice de incertidumbre, años 1 a 11". Dice lo que medimos: antes de las protestas, la serie nunca había pasado de 0,32, y tardó 797 días en volver a estar por debajo. Eso es una duración, y es lo único que la línea sola no permite calcular a ojo.
 
+## Acercarse a la crisis
+
+El gráfico anterior cuenta once años. Pero la crisis dura dos, y ahí pasaron muchas más cosas de las que caben en una escalera. El [gráfico original](https://sebabecerra.github.io/depu/) las anota todas, con flechas en ángulo que llegan desde cualquier lado, y abajo pone una franja con la serie completa para elegir qué tramo se mira.
+
+[[lado|A la izquierda, el gráfico original para Chile. A la derecha, el acercamiento que sale del código de este capítulo.]]
+
+Con diez hechos en 650 días ya no hay regla que los ordene sola. Hay que hacer lo que hace un diseñador, poner cada texto donde quede bien. La diferencia es que lo dejamos escrito en una tabla, con el día del hecho y la posición de su texto. Si mañana cambia algo, se corrige un número y no se arrastra una caja con el ratón.
+
+<<zoom>>
+
+La función `chocan` es el revisor. Compara cada texto con todos los demás y avisa cuáles se tapan. El resultado de abajo es la altura a la que llega cada flecha y, después, la cuenta de choques. Cero. Mueve un texto cerca de otro y vuelve a correrla para verla trabajar.
+
+<<detalle>>
+
+[[detalle|Diez hechos de la crisis y, abajo, la serie completa.]]
+
+La franja de abajo resuelve el problema de todo acercamiento, que es perder de vista el resto. El lector ve de una mirada que los años anteriores fueron planos y que está mirando la parte excepcional. Los tramos que quedan fuera llevan un velo gris.
+
+En pantalla esa franja se puede mover. Arrastra los bordes azules, o corre la ventana entera.
+
+<div class="serie-viva"></div>
+
+Pon la ventana en los años tranquilos. La escala no cambia, y eso es a propósito. Si el eje se ajustara al tramo, un vaivén de 0,3 llenaría la pantalla y parecería otra crisis.
+
+## Ponerla junto a la actividad
+
+El segundo gráfico del proyecto original pregunta si la incertidumbre se mueve con la economía. Junta tres series: el índice completo, una versión más estrecha que solo cuenta noticias económicas, y la variación anual de la actividad. Las dos primeras van de −1 a 2. La tercera va de −14 a 17.
+
+<<otras>>
+
+La solución del original es un **segundo eje**. Se dibujan en el mismo cuadro y cada una se lee en su lado.
+
+<<doble>>
+
+[[doble|Dos medidas de incertidumbre y la actividad, con dos ejes.]]
+
+Hay un detalle del original que vale oro. El eje izquierdo va de −3 a 3 y el derecho de −24 a 24. Uno es ocho veces el otro, así que **los dos ceros quedan a la misma altura**. Sin eso, una actividad que crece 1% podría aparecer debajo de la línea negra y el lector la leería como una caída.
+
+Aun así, un gráfico de dos ejes tiene un problema que no se arregla. ¿Por qué 24 y no 12? Con 12, la caída de la actividad se saldría del cuadro y parecería el doble de grande que el alza de la incertidumbre. Con 60, sería un temblor. El punto donde se cruzan las líneas depende de un número que elegimos nosotros, y el lector cree que lo dicen los datos.
+
+La alternativa son dos paneles, uno sobre otro, con el mismo tiempo.
+
+<<apilado>>
+
+[[apilado|Los mismos datos en dos paneles que comparten el tiempo.]]
+
+En la figura {f:apilado} nadie compara alturas, porque no hay cómo. Se comparan fechas, que es lo único que estos datos permiten. La franja gris ayuda a bajar la vista de un panel al otro. Usa dos ejes cuando tu público los espera y los sabe leer, y escribe de qué lado va cada serie. En los demás casos, dos paneles.
+
+## Compararla con otros países
+
+El tercer gráfico pone a Chile junto al Reino Unido y a Estados Unidos. Aquí son tres países inventados. Cada uno mide la incertidumbre a su manera, contando artículos en diarios distintos, y los números no se parecen: el promedio del País 1 es 6,9, el del País 2 es 33,4 y el del País 3 es 2,6. Eso no dice que el País 2 viva más asustado. Dice que sus diarios escriben más.
+
+La salida es la de Baker, Bloom y Davis. Se elige un período tranquilo y se declara que ahí todos valen 100.
+
+<<paises>>
+
+[[paises|Tres países llevados a la misma base.]]
+
+Ahora 300 significa lo mismo en los tres: tres veces lo normal *para ese país*. La figura {f:paises} muestra que el golpe llegó a la vez y con una fuerza parecida, y que después se separan. Desde la cuarentena, el País 1 pasó 232 días por encima de 200. El País 2, 52, y el País 3, 94. El título sale de esa cuenta.
+
+Hay también un salto que es de uno solo, el del País 3 en el año 5. Tener vecinos en el gráfico sirve para eso, para distinguir lo que le pasó al mundo de lo que le pasó a un país.
+
+**La base es una decisión.** Usamos los años 1 a 7. Si usáramos los once, la crisis entraría en el promedio y todos los países parecerían más tranquilos de lo que estuvieron. Escríbela siempre en el subtítulo.
+
 ## ¿Esto causó aquello?
 
 En nuestro país inventado sabemos qué causó cada salto. Pusimos un golpe de cierto tamaño el día 2.830 y lo llamamos "protestas". Con datos reales nunca se tiene esa certeza. El gráfico muestra que dos cosas pasaron a la vez, y el lector completa el resto sin que nadie se lo pida.
@@ -116,6 +180,9 @@ Toma una serie que conozcas: el dólar, la inflación, las visitas a una página
 - [ ] ¿Las líneas de las etiquetas no cruzan otros textos?
 - [ ] ¿Los períodos son bandas y los días son líneas?
 - [ ] ¿El título afirma algo que se puede medir y no una causa que no probé?
+- [ ] Si amplié un tramo, ¿se ve de dónde salió y mantuve la escala?
+- [ ] Si hay dos ejes, ¿coinciden los ceros y se sabe qué serie va en cuál?
+- [ ] Si comparo países, ¿está escrita la base?
 - [ ] ¿Está dicho si los datos o los episodios son simulados?
 
 Hasta aquí todos los datos tuvieron un lugar natural: una columna, un día. En el capítulo siguiente eso se acaba. Vamos a dibujar seiscientos puntos que no tienen un lugar propio, solo relaciones entre ellos.
@@ -127,16 +194,19 @@ Hasta aquí todos los datos tuvieron un lugar natural: una columna, un día. En 
     b. ¿En cuánto cambia el título, medido en días?
 2. Agrega a la tabla tres hechos inventados en días al azar. ¿Cuántos parecen tener relación con la serie? ¿Qué te dice eso?
 3. Escribe el título de tres maneras, como hecho, como causa y como duda. ¿Cuál puedes defender con lo que muestra el gráfico?
-4. Más difícil: haz que `asignar_pisos` elija sola el día en que las banderas cambian de lado. Pista: prueba todos los días posibles y quédate con el que necesite menos pisos.
+4. En el gráfico de dos ejes, cambia el derecho para que vaya de −12 a 12 y después de −60 a 60. Escribe el título que pondría alguien que solo viera cada versión.
+5. Lleva los tres países a base 100 usando los once años. ¿Cuánto cambia el máximo de cada uno?
+6. Más difícil: haz que `asignar_pisos` elija sola el día en que las banderas cambian de lado. Pista: prueba todos los días posibles y quédate con el que necesite menos pisos.
 
 ## Para seguir leyendo
 
-El artículo de Sagner y Becerra está en inglés y es de acceso abierto. ChartAccent estudia qué anotaciones usan los medios y propone una clasificación útil para saber cuál falta.
+El artículo de Sagner y Becerra está en inglés y es de acceso abierto. La nota de Datawrapper explica con ejemplos por qué los dos ejes confunden y qué usar en su lugar. ChartAccent estudia qué anotaciones usan los medios y propone una clasificación útil para saber cuál falta.
 
 - Baker, S. R., Bloom, N. y Davis, S. J. (2016). [Measuring Economic Policy Uncertainty](https://doi.org/10.1093/qje/qjw024). *The Quarterly Journal of Economics*, 131(4).
 - Becerra, J. S. y Sagner, A. (2023). [Twitter-based economic policy uncertainty index for Chile](https://doi.org/10.4067/S0718-88702023000100041). *Revista de Análisis Económico*, 38(1), 41–69.
+- Datawrapper. [Why not to use two axes, and what to use instead](https://www.datawrapper.de/blog/dualaxis).
 - Ren, D., Brehmer, M., Lee, B., Höllerer, T. y Choe, E. K. (2017). [ChartAccent: Annotation for Data-Driven Storytelling](https://doi.org/10.1109/PACIFICVIS.2017.8031599). *IEEE PacificVis*.
 
 **Datos.** Simulados para este libro con semilla fija, con el guion [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py). Los episodios son inventados.
 
-Código completo: [cap13.R](codigo/cap13.R) y [cap13.py](codigo/cap13.py). Datos: [incertidumbre.csv](datos/incertidumbre.csv).
+Código completo: [cap13.R](codigo/cap13.R) y [cap13.py](codigo/cap13.py). Datos: [incertidumbre.csv](datos/incertidumbre.csv), [incertidumbre_paises.csv](datos/incertidumbre_paises.csv) y [actividad.csv](datos/actividad.csv).

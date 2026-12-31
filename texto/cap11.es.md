@@ -100,6 +100,10 @@ Con la función lista, el gráfico del comienzo son unas pocas líneas. La mitad
 
 El título es una suma que el lector no tiene por qué hacer. China, India, Corea del Sur, Japón y el resto de Asia y Oceanía compran 13,2 de los 14,7 millones, un 89%. El verde y el rojo separan los dos lados y nada más, y por si alguien no los distingue también están las palabras "origen" y "destino".
 
+[[lado|A la izquierda, el gráfico original. A la derecha, el que produce este código.]]
+
+Ponlos uno al lado del otro. La forma es la misma. Los números cambian un poco porque el original usa el primer trimestre de 2025 y aquí tenemos el semestre. También cambiamos tres cosas a propósito: el orden, que va de mayor a menor para que se note quién manda; el título, que dice la conclusión; y los nombres de las cintas angostas, que en el original se tocan y aquí pasan por `separar`.
+
 ## El nivel siguiente: seis embudos
 
 Aquí se paga el trabajo de haber escrito funciones. El [original](https://sebabecerra.github.io/oil-price/chokepoints/) tiene un menú para elegir el paso. En una página impresa los mostramos todos juntos, y basta con llamar seis veces a la misma función.

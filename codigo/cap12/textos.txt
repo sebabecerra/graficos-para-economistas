@@ -1,42 +1,59 @@
-csv|datos/retornos.csv|data/returns.csv
+csv|datos/indice_mensual.csv|data/monthly_index.csv
 f|cap12|ch12
-datos|retornos|returns
+mensual|mensual|monthly
+mes|mes|month
+nivel|nivel|level
+dic|diciembre|december
+ret_d|retornos|returns
 anio|anio|year
 ret|retorno|return_pct
-tramo|tramo|bin
-fila|fila|row
-fichas|apilar|stack_years
-ancho|ancho|width
-ficha|ficha|tile
-radio|radio|radius
-color|color|colour
-tinta|tinta|ink
-colores|colores|colours
-borde|borde|edge
-ultimo|ultimo|latest
-esquinas|esquinas|corners
-centro|centro|centre
-cuerpo|cuerpo|shapes
-bordes|bordes|edges
-marco|marco|frame
-grupo|grupo|group
-paneles|paneles|panels
-promedio|promedio|average
+prom|promedio|average
 cerca|cerca|near
-colorear|colorear|colour_for
-angulo|angulo|angle
 t_primero|Lo que entrega el programa|What the software gives you
 eje_y|años|years
-t_anchos|El mismo índice con tres anchos de tramo|The same index with three bin widths
-p5|5 puntos: muchos picos|5 points: many peaks
-p10|10 puntos: se ve la forma|10 points: the shape shows
-p20|20 puntos: se pierde la forma|20 points: the shape is lost
-n_sim|Datos simulados: índice inventado de 150 años.|Simulated data: an invented index over 150 years.
-t_final|El año promedio casi nunca ocurre|The average year almost never happens
-s_final|Retorno anual de un índice inventado, años 1 a 150. El promedio es 8,4%,\\ny solo 16 años quedaron a menos de 2 puntos de él|Annual return of an invented index, years 1 to 150. The average is 8.4%,\\nand only 16 years came within 2 points of it
-n_final|Cada ficha es un año. La oscura es el último, el 150. Datos simulados.|Each tile is one year. The dark one is the latest, year 150. Simulated data.
-eje|retorno del año|return for the year
+columna|columna|bin
+columnar|en_columna|to_bin
+ancho|ancho|width
+topar|topar|cap_ends
+ficha|fichas|tiles
+fila|fila|row
+c_orden|de peor a mejor dentro de cada columna|worst to best within each column
+c_cero|la primera ficha va en la fila 0|the first tile goes in row 0
+an|an|tile_w
+al|al|tile_h
+hueco|hueco|gap
+c_med|medidas de una ficha, las del original|size of one tile, as in the original
+esquinas|esquinas|corners
+doc|esquina inferior izquierda de la ficha; r: radio|bottom left corner of the tile; r: radius
+t_ficha|Una ficha son 32 puntos, ocho por esquina|A tile is 32 points, eight per corner
+cuerpo|cuerpo|shapes
+una|una|one
+c_cuerpo|los 32 puntos de cada una de las 151 fichas|the 32 points of each of the 151 tiles
+colores|colores|colours
+color|color|colour
+tinta|tinta|ink
 luz|luz|light
-letra|letra|letter
-doc|esquina inferior izquierda; r: radio de las esquinas|bottom left corner; r: radius of the corners
 doc2|negro o blanco, según la luminosidad del fondo|black or white, depending on how light the background is
+ultimo|ultimo|latest
+borde|borde|edge
+letra|letra|letter
+c_ult|la ficha del último año es oscura, con borde claro|the tile for the latest year is dark with a light edge
+base|lienzo|canvas
+p1|1. Un punto por año|1. One point per year
+p2|2. Del punto a la ficha|2. From point to tile
+p3|3. El color de la columna|3. The colour of the column
+p4|4. El año, y el último destacado|4. The year, with the latest highlighted
+paso|paso|step
+pasos|pasos|steps
+d12|datos_anchos|width_data
+pn|paneles|panels
+gr|grupo|group
+t_anchos|El mismo índice con tres anchos de columna|The same index with three column widths
+a5|5 puntos: muchos picos|5 points: many peaks
+a10|10 puntos: se ve la forma|10 points: the shape shows
+a20|20 puntos: se pierde la forma|20 points: the shape is lost
+n_sim|Datos simulados: índice inventado.|Simulated data: an invented index.
+ejes|marcas|ticks
+t_final|El año promedio casi nunca ocurre|The average year almost never happens
+s_final|Retorno anual de un índice inventado, 1875 a 2025. El promedio es 11,1%,\\ny solo 13 de 151 años quedaron a menos de 2 puntos de él|Annual return of an invented index, 1875 to 2025. The average is 11.1%,\\nand only 13 of 151 years came within 2 points of it
+n_final|Cada columna parte en el número de abajo y abarca 10 puntos; las de los extremos juntan el resto.\\nDatos simulados: no corresponden a lo que pasó en esos años.|Each column starts at the number below it and spans 10 points; the end columns gather the rest.\\nSimulated data: they are not what happened in those years.

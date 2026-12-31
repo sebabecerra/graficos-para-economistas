@@ -27,6 +27,8 @@ def correr(t):
     r = subprocess.run(t[1], cwd=t[0], capture_output=True, text=True, env={**os.environ, "MPLBACKEND": "agg", "LC_ALL": "C.UTF-8"})
     return t, r
 with ThreadPoolExecutor(4) as ex:
-    for t, r in ex.map(correr, tareas):
-        print("==", *t, r.returncode, r.stderr[-800:])
-        if r.returncode: sys.exit(1)
+    # primero R y después Python: en el capítulo 18 los dos usan los mismos archivos de paso
+    for programa in ("Rscript", sys.executable):
+        for t, r in ex.map(correr, [t for t in tareas if t[1][0] == programa]):
+            print("==", *t, r.returncode, r.stderr[-800:])
+            if r.returncode: sys.exit(1)

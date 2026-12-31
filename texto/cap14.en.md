@@ -86,9 +86,39 @@ The most useful decision was to give something up. There are forty managers and 
 
 The lines are curved and transparent for a practical reason. Where many meet, the area darkens by itself, and two funds that invest in each other show two arcs instead of one line on top of another.
 
-In the original you can choose a fund and see its connections. You can here too. Tap a point or choose a manager.
+## The full map
+
+Some readers do not want the conclusion. Someone who supervises funds looks one up by name, and for that person our grey is missing information. The original is made for them: every fund with its name, a colour for each manager and thicker arrows where more money is committed.
+
+Forty colours do not fit in a palette the eye can tell apart. The trick is to start from nine that can be told apart and fill the gaps between them with blends. R has this in `colorRampPalette`. In Python it takes two lines.
+
+<<cuarenta>>
+
+Colour no longer identifies on its own. What it does is show neighbourhoods, and the name under each shape confirms which one it is. We already have the positions, so all that is left is to draw.
+
+<<total>>
+
+[[lado|On the left, the original chart, shrunk on purpose so that the real names cannot be read. On the right, the one this code produces.]]
+
+[[total|The 659 funds with their names and the forty managers with their colours.]]
+
+Figure {f:total} is a large file. On paper you need a magnifying glass for the names, and on screen you have to zoom in. That is normal. A map like this works like a city street guide, which nobody reads from cover to cover.
+
+Which of the two should you use? Figure {f:final} goes in a report, because it says one thing. Figure {f:total} goes in a reference tool. The mistake is to put the second where the first belonged.
+
+## Finding a fund
+
+The original has a list to choose a fund and switch off everything else. That is what turns the tangle into something you can look things up in. Here is ours. Type a code, tap a point, zoom in with the buttons, or drag a shape to clear the area.
 
 <div class="red-viva"></div>
+
+On paper nothing can be tapped, so we have to choose for the reader. Take G01-04 and draw only its neighbours. Those who invest in it go on the left and those it invests in go on the right. Now that there are twenty-three arrows, position can mean something: they are sorted by percentage.
+
+<<vecinos>>
+
+[[vecinos|Who invests in G01-04 and whom it invests in.]]
+
+Figure {f:vecinos} shows something the map hides. G01-27 and G01-31 appear on both sides. G01-31 put 10.6% of its portfolio into G01-04, which in turn holds 0.4% in G01-31. These are funds that buy each other, and a supervisor would start there.
 
 ## What you can and cannot read
 
@@ -120,7 +150,8 @@ Networks are everywhere: which countries trade with each other, which directors 
 
 - [ ] Do I have a conclusion in numbers that does not depend on the drawing?
 - [ ] Do colour, size and shape each mean a single thing?
-- [ ] Am I using eight colours or fewer, with the rest in grey?
+- [ ] In the chart that carries the conclusion, am I using eight colours or fewer, with the rest in grey?
+- [ ] If someone will consult the map, can they look up a name?
 - [ ] Does the chart warn that position has no units?
 - [ ] Does it come out the same if I run it again?
 - [ ] Did I separate being connected from having something at stake?
@@ -135,7 +166,9 @@ With six hundred points we learned to turn almost everything off so that eight c
     b. Which of those two would you put in the title?
 2. Change gravity from 0.05 to 0.5 and then to 0. Describe what it does in one sentence.
 3. Repeat the exposure calculation with G10-12, the second most sought after. How many funds have more than 0.1% at risk?
-4. Harder: show the 75% without any network, using a coloured table in which rows are the managers that invest and columns the ones that receive. Which one does someone who has never seen a network understand faster?
+4. Draw the neighbours of G01-17 and write the title. How many funds appear on both sides?
+5. Make the full map with eight colours repeated five times instead of the blends. What mistake can someone make at a quick glance?
+6. Harder: show the 75% without any network, using a coloured table in which rows are the managers that invest and columns the ones that receive. Which one does someone who has never seen a network understand faster?
 
 ## Further reading
 

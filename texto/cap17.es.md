@@ -1,163 +1,207 @@
-# Publicar bien {#publish-it-well}
+# El desafío del mapa de retornos por empresa {#returns-map}
 
-En 2010 dos economistas de Harvard, Carmen Reinhart y Kenneth Rogoff, publicaron un artículo corto con un resultado fácil de recordar. Cuando la deuda de un país pasa de 90% de su producto, el crecimiento promedio se vuelve negativo, −0,1%. La cifra se citó en parlamentos y ministerios durante los años de ajuste que vinieron después de la crisis.
+En 1990, en un laboratorio de la Universidad de Maryland, varias personas compartían un disco duro de 80 megabytes, y Ben Shneiderman quería saber quién lo estaba ocupando. Un árbol de carpetas no servía, porque mostraba dónde estaba cada archivo y no cuánto pesaba. Se le ocurrió repartir la pantalla completa: un rectángulo por carpeta, adentro uno por archivo, y el tamaño de cada uno según lo que ocupaba. Lo llamó *treemap*, mapa de árbol. En 1998 Martin Wattenberg usó la misma idea para mostrar la bolsa en la página de SmartMoney, con el precio de cada empresa cambiando de color en vivo. Desde entonces es la manera más conocida de ver un mercado entero de una mirada.
 
-Tres años más tarde Thomas Herndon, un estudiante de doctorado de la Universidad de Massachusetts, trató de repetir el cálculo y no pudo. Les pidió la planilla a los autores, que se la mandaron. Adentro había una fórmula de promedio que terminaba antes de tiempo y dejaba fuera a cinco países. Junto con sus profesores Michael Ash y Robert Pollin encontró además diferencias en qué años se habían incluido y en cómo se ponderaban. Con sus correcciones, el crecimiento sobre el umbral era de 2,2%. Reinhart y Rogoff reconocieron el error de la planilla y rechazaron las otras críticas.
+[[lado|A la izquierda, el gráfico del autor. A la derecha, el que sale del código de este capítulo.]]
 
-El debate de fondo siguió. Para nosotros importa otra cosa. **Nadie que mirara el resultado podía ver la falla**, y se descubrió solo porque alguien pudo rehacer el trabajo. Este capítulo trata de lo que pasa entre un buen gráfico y un gráfico publicado. Son tres problemas: que muchos gráficos parezcan de la misma mano, que un informe se pueda rehacer sin copiar nada y que no salga lo que no debía salir.
+El de la izquierda de la figura {f:lado} viene de [*What Does the S&P 500 Really Tell You?*](https://sebabecerra.github.io/sp500/market-map/), uno de los proyectos del autor. Cada caja es una empresa. El área es su peso en el índice y el color es cuánto subió o bajó. Las cajas se agrupan por industria y las industrias por sector. El desafío es construirlo entero, incluida la parte que casi siempre se le deja a un paquete: decidir dónde va cada caja.
 
-## Un estilo que vive en el código
+::: {.aviso}
+**Los datos del gráfico de la derecha son simulados.** Son 240 empresas inventadas, con nombres como Empresa 1. Los sectores, los pesos y el tamaño de los movimientos se parecen a los de una bolsa real, y nada más.
+:::
 
-Al principio, el equipo de datos de la BBC ajustaba a mano cada gráfico hecho en R para llevarlo del aspecto del programa al de la cadena. Lo resolvió con una función. Hoy cualquiera del equipo hace su gráfico, agrega una línea y queda con el estilo de la casa. Muchas instituciones todavía tienen lo contrario, un PDF de cuarenta páginas que dice qué azul usar y que nadie abre.
+## Qué lo hace difícil
 
-La nuestra cabe en una pantalla.
+1. **Hay tres niveles.** Una empresa va dentro de una industria, que va dentro de un sector. Las tres cajas tienen que calzar sin dejar huecos.
+2. **El área está fija y la forma no.** Una caja de 100 puede medir 10 por 10 o 100 por 1. Las dos son correctas y solo una se puede leer.
+3. **El color tiene que aguantar escalas muy distintas.** En un día una empresa se mueve 1%. En diez años, 400%.
+4. **El texto no cabe.** Hay 240 nombres y la mayoría de las cajas son más chicas que una uña.
+
+## Inténtalo primero
+
+Dibuja en un papel un rectángulo de 6 por 4. Repártelo entero en siete cajas de áreas 6, 6, 4, 3, 2, 2 y 1. Trata de que ninguna quede como una tira. Anota en qué orden las pusiste y cuándo decidiste empezar una fila nueva.
+
+<details>
+<summary>Pista 1: ¿por cuál se empieza?</summary>
+
+Por la más grande. Las chicas caben en cualquier hueco y las grandes no.
+
+</details>
+
+<details>
+<summary>Pista 2: ¿a lo largo de qué lado se pone la primera fila?</summary>
+
+Del más corto. Si apilas las cajas contra el lado corto, quedan más anchas y menos estiradas.
+
+</details>
+
+<details>
+<summary>Pista 3: ¿cuándo se cierra una fila?</summary>
+
+Prueba a meter la caja que sigue. Si la más estirada de la fila mejora, déjala. Si empeora, sácala y empieza otra fila en el espacio que queda.
+
+</details>
+
+## Paso 1: del precio al retorno
+
+El archivo trae una fila por empresa: su código, a qué sector e industria pertenece, cuánto vale hoy en la bolsa y su precio en seis fechas.
 
 <<datos>>
 
-<<estilo>>
+El retorno compara el precio de hoy con el de cada fecha. Son cinco plazos y la cuenta es la misma, así que va en una sola línea. El peso es la parte de la empresa en el valor total.
 
-Fíjate en lo que recibe. Hay un tamaño de letra, `base`, y todos los demás se calculan a partir de él. En un momento veremos por qué.
+<<retornos>>
 
-<<comparar>>
+La última línea cuenta los datos que faltan. Ocho empresas no existían hace cinco años y 28 no existían hace diez. No las botamos. En el mapa van a ir en gris, porque una caja que desaparece deja un hueco que nadie sabe explicar.
 
-[[estilo|Arriba, los gráficos como salen del programa. Abajo, los mismos con la función de estilo.]]
+## Paso 2: la cuenta antes del dibujo
 
-En la figura {f:estilo} ningún gráfico de abajo es una obra maestra. Pero parecen parte del mismo informe, y el lector que aprendió a leer el primero ya sabe leer el segundo. Eso es lo que compra un estilo, **menos cosas que aprender en cada página**.
+Un mapa con 240 cajas entrega la impresión de que uno ya entendió. Conviene saber la respuesta antes de mirarlo.
 
-Una buena función de estilo decide lo que se repite, como letras, colores, líneas y la posición del título. No decide lo que cambia, que es la forma, el título y qué se destaca. Si empiezas a agregarle opciones para cada caso raro, déjala como estaba y arregla el caso raro aparte.
+<<cuenta>>
 
-### Un gráfico, dos tamaños {-}
+Ese día subieron 134 de las 240 empresas y el retorno promedio fue de 0,19%. El índice, sin embargo, cayó 0,39%. No hay error. **El índice no es el promedio de las empresas, es un promedio en que cada una pesa lo que vale.** Diez empresas suman 30,9% del total y le quitaron 0,34 puntos. Las otras 230, todas juntas, le quitaron 0,05.
 
-El mismo gráfico va al informe y a la presentación. Lo habitual es copiarlo de uno y estirarlo en la otra.
+El retorno del índice se calcula con el valor de ayer. Para cada empresa buscamos cuánto valía antes del movimiento, sumamos y comparamos los dos totales. Usar los pesos de hoy es un error común y pequeño en un día. En diez años es enorme.
 
-[[lamina|El mismo gráfico proyectado, con dos tamaños de letra.]]
+Ya hay un título, y es de los que un gráfico de barras no puede mostrar: *subió la mayoría y el índice bajó*.
 
-La lámina de la izquierda usa la letra del informe. En el papel se leía muy bien, porque el papel está a cuarenta centímetros. La de la derecha se lee desde la última fila. Como en la función todo depende de `base`, alcanza con decir dónde se va a usar.
+## Paso 3: repartir un rectángulo
 
-<<medidas>>
+Esta es la pieza central. Shneiderman cortaba en tiras, primero a lo largo y después a lo ancho. Es fácil de programar y deja cajas como hilos. En 2000, Mark Bruls, Kees Huizing y Jarke van Wijk propusieron la regla de las tres pistas, que busca cajas casi cuadradas.
 
-Los números son un punto de partida. La prueba verdadera es proyectar la lámina y pararse al fondo de la sala.
+<<cuadrar>>
 
-## Un informe que se escribe solo
+El resultado es el ejercicio del papel. Cada fila tiene la posición, el ancho y el alto de una caja. Compáralo con tu dibujo. Las dos primeras, de área 6, quedaron apiladas a la izquierda y miden 3 por 2.
 
-Es la noche antes de publicar y cambia un dato. Hay que rehacer el gráfico, y también la frase del segundo párrafo que lo menciona, y el resumen, y la lámina siete. Casi todos los errores de los informes nacen ahí, en una cifra que se copió a mano y quedó vieja.
+La función `peor` mide cuánto se estira la caja más fea de la fila. Un cuadrado vale 1. Una caja de 10 por 1 vale 10. El resto del código pregunta, antes de aceptar una caja más, si ese número baja.
 
-La solución es no copiar nunca. Si el gráfico sale del dato, la frase también puede.
+¿Vale la pena tanto trabajo? Mira el sector tecnología repartido de las dos maneras.
 
-<<parrafo>>
+<<tiras>>
 
-La función tiene más que ver con escribir que con programar. Alguien tuvo que pensar qué palabras corresponden cuando la inflación está sobre la meta, bajo ella o justo en ella, y cuándo vale la pena decir "la más alta desde". Probémosla con un dato distinto y con el informe de cuatro meses atrás.
+[[tiras|Las mismas 32 empresas en tiras y en cajas casi cuadradas.]]
 
-<<cambio>>
+En la figura {f:tiras}, las dos mitades muestran lo mismo. En la izquierda se comparan bien las primeras cinco y el resto es una persiana. En la derecha caben los nombres. Hay un costo, y es que las cajas ya no comparten una base. Como vimos en el [capítulo 2](#how-the-eye-reads), el ojo compara mal las áreas. Este gráfico no sirve para saber si una empresa pesa 1,5% o 1,6%.
 
-El número cambió y el "por encima" pasó a ser "por debajo". Con una frase escrita a mano, el número se corrige y la palabra se queda.
+## Paso 4: cajas dentro de cajas
 
-No escribas así todo el informe. Sirve para lo que se repite todos los meses. La interpretación, el *por qué* y el *qué significa*, la escribe una persona, y cada vez de nuevo.
+Con la función hecha, los tres niveles salen de un truco. Repartimos la pantalla entre los sectores. Después tomamos la caja de cada sector y la repartimos entre sus industrias, con la misma función. Y otra vez, para las empresas.
 
-### El documento {-}
+<<anidar>>
 
-[Quarto](https://quarto.org) es un programa gratuito que junta texto y código, y entrega un PDF, un Word o una página web. El archivo es un texto común. El párrafo de arriba quedaría así:
+`anidar` se llama a sí misma con un nivel menos cada vez. Se detiene cuando ya no quedan niveles. Antes de bajar, reserva una franja arriba para el nombre: 22 puntos para el sector y 14 para la industria, igual que el original.
 
-<pre class="sourceCode"><code>---
-title: "Informe mensual de precios"
-format: pdf
----
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-from informe import ipc, parrafo, linea, revisar
-assert revisar(ipc, "2026-11-01") == "Datos al día"
-&#96;&#96;&#96;
-&#8203;
-&#96;{python} parrafo(ipc)&#96;
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-linea()
-&#96;&#96;&#96;</code></pre>
+Esa franja tiene un efecto que hay que conocer. Le quita área a las empresas, y más a las de las industrias chicas. Por eso una caja de Materiales mide cerca de 20% menos que una de Tecnología con el mismo peso. Es el precio de los nombres. Por eso cada caja lleva su número escrito, y el tamaño queda como una primera impresión.
 
-Aquí `informe.py` sería un archivo tuyo con las funciones de este capítulo. En R se escribe igual, cambiando `{python}` por `{r}`. Cuando llega el dato nuevo se vuelve a generar el documento y todo cambia junto. Este libro está hecho con la misma idea: ningún resultado que ves debajo de un código fue copiado a mano.
+## Paso 5: el color
 
-### Que se detenga cuando algo está mal {-}
+El verde sube y el rojo baja. Falta decidir qué tan fuerte. El color parte oscuro, casi como el fondo, y llega a su máximo en un tope que depende del plazo. Para un día el tope es 3%. Para diez años, 300%.
 
-Automatizar tiene un peligro. Un informe que se arma solo también se arma solo con datos malos. Por eso, antes del primer gráfico, va una revisión.
+<<color>>
 
-<<revisar>>
+Sin un tope, una sola empresa que sube 40% en un día dejaría a las demás del mismo tono. Con el tope, todo lo que pasa de 3% se ve igual, y la nota al pie tiene que decirlo.
 
-La primera línea es la serie de verdad. La segunda es una copia estropeada a propósito, sin un mes, con un 48% de inflación y con el cierre equivocado. Una planilla la habría dibujado sin protestar. Esta función la detiene y dice por qué. La fecha de cierre parece un detalle, y es la que atrapa el error más común, publicar el informe de diciembre con los datos de noviembre.
+El rojo y el verde son la peor pareja posible para quien no los distingue, cerca de uno de cada doce hombres. Aquí se mantienen porque es la costumbre del oficio y porque el mapa no depende solo de ellos. Cada caja con espacio lleva el retorno escrito, **con su signo**. En los ejercicios los cambias por azul y naranja.
 
-## Lo que no se puede mostrar
+## Paso 6: que la letra quepa
 
-Quien trabaja en un banco central, un regulador o una oficina de estadísticas ve datos de empresas y personas con nombre. Puede publicar totales y nunca los casos. Parece fácil: se suman las ventas por sector y listo.
+Un tamaño fijo de letra no funciona. Si es grande, se sale de las cajas chicas. Si es chico, TEC1 parece una hormiga en un estadio. La regla es que la letra crezca con la caja hasta un máximo, y que desaparezca cuando ya no se podría leer.
 
-::: {.aviso}
-**Las treinta empresas de esta sección son inventadas.** Es la única manera de mostrar un error de confidencialidad sin cometerlo.
-:::
+<<letra>>
 
-[[secreto|Ventas por sector, antes y después de agrupar.]]
+El primer caso llega al máximo. El segundo no cabe y devuelve cero, que significa *sin nombre*. Dejar cajas mudas no es un defecto. Quien busca una empresa chica la va a buscar en la versión interactiva, y en papel un nombre ilegible solo ensucia.
 
-El gráfico de arriba no nombra a nadie y revela a varias. Hay dos puertos. El gerente de uno conoce sus propias ventas, 172, las resta del total de 412 y obtiene las de su competencia, 240, sin error alguno. En energía hay tres empresas, lo que parece mejor. Pero una es enorme. La segunda resta lo suyo, 61, y llega a 948, cuando la cifra verdadera es 910. Se equivoca en un 4%.
+## El gráfico, paso a paso
 
-Entonces no basta con contar empresas. Hay que ponerse en el lugar del segundo más grande y preguntar cuánto podría acercarse.
+La función que dibuja recorre las cajas. A cada una le pone su color, su nombre y su número, si caben. La tinta es clara sobre los tonos oscuros y negra sobre los claros, con la idea del [capítulo 12](#histogram-of-years).
 
-<<secreto>>
+<<dibujar>>
 
-La columna del error dice en qué porcentaje se equivocaría ese competidor. Aquí pedimos dos cosas para publicar, al menos cuatro empresas y un error de 20% o más. Son umbrales de ejemplo. Cada oficina fija los suyos, y muchas no los hacen públicos. Las oficinas de estadística llaman a estas pruebas *regla de frecuencia* y *regla p%*.
+<<pasos>>
 
-¿Y si borramos las dos barras de color naranja? Haz la resta. Si en alguna parte se publicó el total de la economía, 4.264, alguien puede quitarle los cuatro sectores visibles y obtener la suma de los dos escondidos. Con un solo sector borrado tendría la cifra exacta. **Un dato oculto que se puede calcular no está oculto.**
+[[pasos|Las cuatro capas del mapa.]]
 
-La salida más limpia es agrupar.
+Los tres primeros paneles de la figura {f:pasos} son la misma función aplicada tres veces. El cuarto agrega el color. Si algo sale mal en tu versión, dibuja las capas por separado y vas a ver en cuál se rompió.
 
-<<agrupar>>
+## Todo junto
 
-<<barras>>
+Primero el mapa de los pesos, con un color por sector. Es el que explica cómo está hecha la bolsa.
 
-Se perdió detalle y ahora se puede publicar. El grupo nuevo tiene cinco empresas, y la segunda más grande se equivocaría en casi 30%. La nota debería decir que dos sectores van juntos y por qué. El lector lo entiende, y así nadie cree que se escondió algo por conveniencia.
+<<peso>>
 
-El mismo cuidado vale para los mapas con un punto por empresa, los promedios de grupos chicos y los gráficos donde se ve un caso extremo. También para los archivos: un gráfico pegado en una presentación a veces lleva la planilla completa adentro.
+[[peso|Cuánto pesa cada empresa, con un color por sector.]]
 
-## Tener permiso
+Aquí el color solo separa sectores, y por eso puede haber once. No hay que ir y volver de una leyenda, porque el nombre está escrito encima de cada grupo.
 
-Que un dato se pueda descargar no significa que se pueda volver a publicar. Al preparar este libro encontramos tres situaciones distintas.
+Ahora las mismas cajas, en el mismo lugar, con el retorno del día.
 
-- El Instituto Nacional de Estadísticas de Chile permite reutilizar sus datos si se lo cita y si lo derivado se comparte con la misma licencia. Van incluidos.
-- El Banco Central de Chile pide autorización para distribuir su material. No la necesitábamos para enseñar un método, y por eso la tasa del [capítulo 4](#setting-up-the-workshop) y las proyecciones del [capítulo 10](#inflation-fan) son inventadas.
-- Los datos de la EIA, del gobierno de Estados Unidos, son de dominio público. Se citan igual, porque la cita es para el lector y no para el abogado.
+<<final>>
 
-Cuando no hay permiso queda un camino que usamos en los capítulos 4, 10, 12, 13 y 14, simular datos con la misma forma y decirlo en la propia figura. Sirve para enseñar un método. No sirve para afirmar nada sobre el mundo.
+[[final|El retorno de un día en cada empresa.]]
 
-## Antes de publicar
+La figura {f:final} muestra lo que calculamos en el paso 2. Hay más cajas verdes que rojas y, aun así, el mapa se ve rojo, porque el rojo está en las grandes. El lector ve la contradicción y su explicación en el mismo lugar. Las barras del promedio por sector habrían mostrado una de las dos.
 
-- [ ] ¿Otra persona puede rehacer todo con lo que le entrego?
-- [ ] ¿Cada número del texto sale del código?
-- [ ] ¿El informe se detiene si los datos llegan incompletos o atrasados?
-- [ ] ¿La fecha de cierre está a la vista?
-- [ ] ¿Se lee desde el fondo de la sala, si es una lámina?
-- [ ] ¿Alguien podría deducir el dato de una empresa o persona restando?
-- [ ] ¿Tengo permiso para publicar cada dato, y cité a todos?
-- [ ] ¿Lo leyó alguien que no lo hizo?
+Que las cajas no se muevan entre un mapa y otro es una decisión. Si las ordenáramos por retorno, cada día sería un mapa nuevo y habría que aprenderlo otra vez.
 
-La última es la más barata y la que más errores encuentra. Falta usar todo esto junto y sin guía. En el capítulo que viene, el informe es tuyo.
+## Tócalo tú
+
+El original permite cambiar de plazo, buscar una empresa y acercarse a un sector. Este también. Pasa por los cinco plazos sin mover la vista de TEC1. Después toca el nombre de un sector para entrar en él.
+
+<div class="mapa-vivo"></div>
+
+## El mapa verde
+
+En papel hay que elegir un plazo, o ponerlos todos en pequeño.
+
+<<horizontes>>
+
+[[horizontes|Las mismas empresas en cuatro plazos.]]
+
+En la figura {f:horizontes} el mapa se pone más verde mientras más atrás empieza. A un año sube 77% de las empresas y a diez, 94%. Se puede leer como una lección de paciencia: el que espera, gana. Es una lectura falsa, y el gráfico la invita.
+
+**El mapa muestra las empresas que están hoy.** Las que quebraron, las que se achicaron y las que salieron del índice en estos diez años no tienen caja. Las grandes son grandes justamente porque subieron. Si se sacara la foto de hace diez años y se siguiera a *esas* empresas, habría mucho más rojo. Se llama **sesgo de supervivencia** y aparece en cualquier gráfico que elige a sus protagonistas al final de la historia.
+
+El mapa de un día no tiene ese problema, porque casi nadie quiebra entre ayer y hoy. Mientras más largo el plazo, más grande debe ser la advertencia.
+
+## Cuándo no usarlo
+
+Un mapa así ocupa toda la pantalla y contesta preguntas de conjunto: dónde está el peso, dónde está el movimiento, si coinciden. Para saber cuál sector subió más, once barras ordenadas contestan mejor y más rápido. Para seguir a una empresa en el tiempo hace falta una línea. Y con menos de treinta elementos casi siempre gana una lista.
+
+## Tu versión
+
+Busca algo que tenga partes adentro de partes y además un cambio: el presupuesto de tu país por ministerio y programa, los gastos de tu casa por tipo y tienda, las exportaciones por sector y producto. El área es el monto de este año y el color, cuánto varió. Haz antes la cuenta del paso 2. Si el total y la mayoría dicen cosas distintas, tienes un título.
+
+## Antes de entregar
+
+- [ ] ¿Las áreas suman el total y ninguna caja quedó fuera?
+- [ ] ¿Las cajas se quedan en su lugar cuando cambia el color?
+- [ ] ¿Está dicho en qué valor llega el color a su máximo?
+- [ ] ¿El signo está escrito, para quien no distingue rojo de verde?
+- [ ] ¿Las empresas sin dato aparecen en gris y está explicado?
+- [ ] ¿El retorno del total usa los pesos del comienzo y no los del final?
+- [ ] Si el plazo es largo, ¿avisé que solo están las que sobrevivieron?
+
+Con esto terminan los siete desafíos. Vistos de lejos, los siete se resolvieron igual. Ninguno salió de un botón. Se hizo una pregunta, se eligió qué dejar al fondo, se escribió una regla para lo que el programa no sabía hacer y se comprobó el título con una cuenta. Falta lo último, que es sacar el gráfico de tu computador. Un gráfico que se hace una vez es una imagen. Uno que se puede volver a hacer mañana, sin errores y con permiso, es un trabajo publicado.
 
 ## Ejercicios
 
-1. Aplica `estilo` a tres gráficos tuyos antiguos. Anota qué hubo que arreglar a mano en cada uno. ¿Algo se repite y debería estar en la función?
-2. Agrega a `parrafo` el caso en que la inflación lleva tres meses seguidos subiendo. ¿Qué frase le corresponde?
-3. Escribe una revisión más para `revisar`, la que habría atrapado un error que ya cometiste.
-4. Con los datos de `empresas.csv`:
-    a. Suma también transporte al grupo. ¿Cuánto cambia el error? ¿Qué se pierde?
-    b. Sube el umbral de 20% a 35%. ¿Qué agrupaciones siguen cumpliendo?
-5. Más difícil: supón que se publica el total por sector y también el total por región. ¿Cómo podría alguien combinar las dos tablas para descubrir una empresa?
+1. Cambia el tope del día de 3% a 1% y después a 10%.
+    a. ¿Cuántas empresas quedan con el color al máximo en cada caso?
+    b. ¿Cuál de los tres mapas asusta más? ¿Cambió algún dato?
+2. Reemplaza el verde y el rojo por azul y naranja. ¿Qué se pierde para un lector de finanzas? ¿Quién gana?
+3. Dibuja el mapa con todas las cajas del mismo tamaño. ¿Qué título pondrías ahora?
+4. Calcula el retorno del índice a diez años de dos maneras, con los pesos de hoy y con los de hace diez años. Explica la diferencia en una frase.
+5. Más difícil: escribe la versión en tiras y mide, con la función `peor`, cuánto se estira en promedio cada caja en los dos métodos.
 
 ## Para seguir leyendo
 
-El artículo de Herndon, Ash y Pollin se lee bien sin saber macroeconomía y es la mejor defensa que hay de entregar el código. La guía de la oficina de estadística de Australia explica las reglas de confidencialidad con ejemplos cortos.
+El artículo de Bruls, Huizing y van Wijk son diez páginas y trae el ejemplo de las siete cajas dibujado paso a paso. La historia de Observable muestra el camino desde el disco duro hasta la bolsa.
 
-- Australian Bureau of Statistics. [Treating aggregate data](https://www.abs.gov.au/about/data-services/data-confidentiality-guide/treating-aggregate-data).
-- BBC Visual and Data Journalism. [How the BBC Visual and Data Journalism team works with graphics in R](https://medium.com/bbc-visual-and-data-journalism/how-the-bbc-visual-and-data-journalism-team-works-with-graphics-in-r-ed0b35693535).
-- Herndon, T., Ash, M. y Pollin, R. (2014). [Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff](https://doi.org/10.1093/cje/bet075). *Cambridge Journal of Economics*, 38(2).
-- Wickham, H. (2010). [A Layered Grammar of Graphics](https://doi.org/10.1198/jcgs.2009.07098). *Journal of Computational and Graphical Statistics*, 19(1).
+- Bruls, M., Huizing, K. y van Wijk, J. J. (2000). [Squarified Treemaps](https://doi.org/10.1007/978-3-7091-6783-0_4). *Data Visualization 2000*. Springer.
+- Observable. [La historia de los treemaps](https://observablehq.com/blog/treemaps-history).
+- Wattenberg, M. [Map of the Market](https://bewitched.com/marketmap.html). El mapa de la bolsa de 1998.
 
-**Datos.** Inflación: INE. Petróleo: EIA. Empresas: simuladas para este libro con [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py).
+**Datos.** Simulados para este libro con semilla fija. El guion que los genera es [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py). Las empresas no existen.
 
-Código completo: [cap17.R](codigo/cap17.R) y [cap17.py](codigo/cap17.py). Datos: [ipc_chile.csv](datos/ipc_chile.csv), [precios_diarios.csv](datos/precios_diarios.csv) y [empresas.csv](datos/empresas.csv).
+Código completo: [cap17.R](codigo/cap17.R) y [cap17.py](codigo/cap17.py). Datos: [bolsa.csv](datos/bolsa.csv).

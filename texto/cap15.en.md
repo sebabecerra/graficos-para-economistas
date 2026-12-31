@@ -6,7 +6,7 @@ The question that chart answers is one of the most common in economics: **is wha
 
 [[final|Oil in 2026 against the thirty-eight years before it.]]
 
-The form comes from [Macro Plots](https://sebabecerra.github.io/macro-plots/), a project by the author of this book that uses it for commodities and currencies. The data in this chapter are real and public.
+The form comes from [Macro Plots](https://sebabecerra.github.io/macro-plots/), a project by the author of this book that puts four of these charts on one dashboard. By the end of the chapter we will have the full dashboard, with its data cards, and the code that makes it. Oil and the currencies are real, public data. The other three series on the dashboard are simulated, and say so.
 
 ## What makes it hard
 
@@ -114,6 +114,36 @@ Each row has its own scale. If everything shared the oil scale, the currencies w
 
 One case leaves the frame. On 20 April 2020 WTI closed at −36.98 dollars: you had to pay for someone to take the barrel away. As a percentage that is a fall of 160%, which in principle cannot exist. Stretching the axis to show it would flatten everything else. We cut it and say so in the note.
 
+## The full dashboard
+
+The original project does not show one chart, it shows four, and each has a card on top: what it is, its unit, how far it has gone this year, up to what date, and the low and high of its whole history. That card turns a drawing into something you can consult every morning.
+
+[[lado|On the left, the author's dashboard in March 2026. On the right, the one this chapter's code produces.]]
+
+The original uses oil, gold, the S&P 500 and the IPSA, Chile's main stock index. Here the oil is the same, WTI. The other three are invented prices, a metal and two stock markets, that move like real ones. We join them in a single table and apply `prepare`, the function from the start. Nothing in it had to change.
+
+<<activos>>
+
+Each line shows how many years the series has, its low and its high, how far 2026 has gone and where that year ranks. These are the numbers that go on the card. Oil is sixth out of 39. The other three sit around the middle of the table.
+
+The card is written with text placed by hand on the chart. Its position is not measured in days or percentages but in fractions of the panel: 0 is the left edge, 1 the right one, and 1.33 is a third above the ceiling. That way the card always lands in the same spot, even if one panel reaches 60% and another 190%.
+
+<<ficha>>
+
+The colour of the number has one rule and only one: green if the year is up and red if it is down. It also carries its sign, for those who cannot tell the two colours apart.
+
+<<tablero>>
+
+[[tablero|Four prices, each against its own history.]]
+
+Here every panel has its own scale, the opposite of what we did with the currencies. The reason is the question. A dashboard does not ask which one rose most. It asks whether each one is within **its own** normal, and for that the grey cloud in each panel is the only yardstick that matters. The cost is that heights cannot be compared across panels, which is why the percentage is written out.
+
+In the original you can move the cursor to find out which year each grey line is. Here too. On a phone, tap a line.
+
+<div class="tablero-vivo"></div>
+
+Paper and screen now do different jobs. Paper carries the conclusion in its title. The screen lets each reader look for the year they remember.
+
 ## Your version
 
 This chart works for anything that repeats every year: inflation accumulated month by month, a shop's sales, rainfall, tourist arrivals, a ministry's spending. Choose one with at least ten years and put the current year on top. Before drawing, write down whether you think this year is normal. Then count where it ranks and compare.
@@ -127,6 +157,7 @@ This chart works for anything that repeats every year: inflation accumulated mon
 - [ ] Does the title say at what point in the year it was true?
 - [ ] Did I warn the reader if a high percentage comes from a very low base?
 - [ ] Does it say which data fall outside the frame?
+- [ ] If it is a dashboard, does each panel state its unit, its date and its source?
 
 So far, each chart began with a series or a network. One last challenge remains, in which every date brings a whole curve. The figure for a month is no longer one point but nine, and we have to decide what happens between them. It is the curve the market looks at when it wonders whether a recession is coming, and we are going to watch it flip.
 
@@ -148,6 +179,6 @@ The Live Science article shows the ocean chart and explains its record. Tufte, i
 - Tufte, E. R. (1990). *Envisioning Information*. Graphics Press.
 - Wilke, C. O. (2019). [Handling overlapping points](https://clauswilke.com/dataviz/overlapping-points.html), in *Fundamentals of Data Visualization*. O'Reilly.
 
-**Data.** Oil: U.S. Energy Information Administration. Currencies: Federal Reserve, H.10 release. Both are in the public domain and were taken from the copies at [Data Packaged Core Datasets](https://github.com/datasets) on 30 December 2026.
+**Data.** The metal and the two stock markets on the dashboard are simulated with a fixed seed. Oil: U.S. Energy Information Administration. Currencies: Federal Reserve, H.10 release. Both are in the public domain and were taken from the copies at [Data Packaged Core Datasets](https://github.com/datasets) on 30 December 2026.
 
-Full code: [ch15.R](code/ch15.R) and [ch15.py](code/ch15.py). Data: [daily_prices.csv](data/daily_prices.csv).
+Full code: [ch15.R](code/ch15.R) and [ch15.py](code/ch15.py). Data: [daily_prices.csv](data/daily_prices.csv) and [simulated_assets.csv](data/simulated_assets.csv).

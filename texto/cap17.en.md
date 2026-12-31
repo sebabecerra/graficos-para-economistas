@@ -1,163 +1,207 @@
-# Publish it well {#publish-it-well}
+# The challenge of the returns map by company {#returns-map}
 
-In 2010 two Harvard economists, Carmen Reinhart and Kenneth Rogoff, published a short paper with a result that was easy to remember. When a country's debt goes above 90% of its output, average growth turns negative, −0.1%. The figure was quoted in parliaments and ministries during the austerity years that followed the crisis.
+In 1990, in a laboratory at the University of Maryland, several people shared an 80-megabyte hard disk, and Ben Shneiderman wanted to know who was filling it. A tree of folders did not help, because it showed where each file was and not how much it weighed. He thought of sharing out the whole screen: one rectangle per folder, inside it one per file, and the size of each according to the space it took. He called it a *treemap*. In 1998 Martin Wattenberg used the same idea to show the stock market on the SmartMoney website, with each company's price changing colour live. It has been the best-known way to see an entire market at a glance ever since.
 
-Three years later Thomas Herndon, a doctoral student at the University of Massachusetts, tried to repeat the calculation and could not. He asked the authors for the spreadsheet and they sent it. Inside was an averaging formula that stopped too early and left five countries out. With his professors Michael Ash and Robert Pollin he also found differences in which years had been included and in how they were weighted. With their corrections, growth above the threshold was 2.2%. Reinhart and Rogoff acknowledged the spreadsheet error and rejected the other criticisms.
+[[lado|On the left, the author's chart. On the right, the one this chapter's code produces.]]
 
-The underlying debate went on. What matters to us is something else. **Nobody looking at the result could see the flaw**, and it was found only because someone was able to redo the work. This chapter is about what happens between a good chart and a published chart. There are three problems: making many charts look like the work of one hand, being able to redo a report without copying anything, and keeping in what should not go out.
+The one on the left of figure {f:lado} comes from [*What Does the S&P 500 Really Tell You?*](https://sebabecerra.github.io/sp500/market-map/), one of the author's projects. Each box is a company. Its area is its weight in the index and its colour is how much it rose or fell. Boxes are grouped by industry, and industries by sector. The challenge is to build all of it, including the part that is almost always left to a package: deciding where each box goes.
 
-## A style that lives in code
+::: {.aviso}
+**The data in the chart on the right are simulated.** They are 240 invented companies, with names like Company 1. The sectors, the weights and the size of the moves resemble those of a real market, and nothing more.
+:::
 
-At first, the BBC data team adjusted every chart made in R by hand to take it from the look of the program to the look of the broadcaster. They solved it with a function. Today anyone on the team makes a chart, adds one line and gets the house style. Many institutions still have the opposite, a forty-page PDF saying which blue to use that nobody opens.
+## What makes it hard
 
-Ours fits on one screen.
+1. **There are three levels.** A company sits inside an industry, which sits inside a sector. All three sets of boxes must fit without leaving gaps.
+2. **The area is fixed and the shape is not.** A box of 100 can measure 10 by 10 or 100 by 1. Both are correct and only one can be read.
+3. **The colour has to cope with very different scales.** In a day a company moves 1%. In ten years, 400%.
+4. **The text does not fit.** There are 240 names, and most boxes are smaller than a fingernail.
+
+## Try it first
+
+Draw a rectangle of 6 by 4 on paper. Share all of it out among seven boxes with areas 6, 6, 4, 3, 2, 2 and 1. Try not to let any of them become a strip. Write down the order in which you placed them and when you decided to start a new row.
+
+<details>
+<summary>Hint 1: which one goes first?</summary>
+
+The largest. Small ones fit in any gap and large ones do not.
+
+</details>
+
+<details>
+<summary>Hint 2: along which side does the first row go?</summary>
+
+The shorter one. If you stack the boxes against the short side, they end up wider and less stretched.
+
+</details>
+
+<details>
+<summary>Hint 3: when is a row closed?</summary>
+
+Try adding the next box. If the most stretched box in the row improves, keep it. If it gets worse, take it out and start another row in the space that is left.
+
+</details>
+
+## Step 1: from price to return
+
+The file has one row per company: its code, the sector and industry it belongs to, how much it is worth on the market today and its price on six dates.
 
 <<datos>>
 
-<<estilo>>
+The return compares today's price with the one on each date. There are five horizons and the sum is the same, so it takes a single line. The weight is the company's share of total value.
 
-Look at what it takes. There is one type size, `base`, and all the others are computed from it. We will see why in a moment.
+<<retornos>>
 
-<<comparar>>
+The last line counts the missing data. Eight companies did not exist five years ago and 28 did not exist ten years ago. We do not throw them away. On the map they will be grey, because a box that disappears leaves a gap nobody can explain.
 
-[[estilo|Above, the charts as the program draws them. Below, the same ones with the style function.]]
+## Step 2: the sum before the drawing
 
-None of the lower charts in figure {f:estilo} is a masterpiece. But they look like parts of the same report, and a reader who learned to read the first already knows how to read the second. That is what a style buys, **fewer things to learn on each page**.
+A map with 240 boxes gives the impression that one has already understood. It pays to know the answer before looking.
 
-A good style function decides what repeats, such as type, colours, lines and the position of the title. It does not decide what changes, which is the form, the title and what to highlight. If you find yourself adding options for every odd case, leave it as it was and fix the odd case separately.
+<<cuenta>>
 
-### One chart, two sizes {-}
+That day 134 of the 240 companies rose, and the average return was 0.19%. The index, however, fell 0.39%. There is no mistake. **The index is not the average of the companies, it is an average in which each one counts for what it is worth.** Ten companies add up to 30.9% of the total and took away 0.34 points. The other 230, all together, took away 0.05.
 
-The same chart goes into the report and into the presentation. The usual thing is to copy it from one and stretch it in the other.
+The return of the index is calculated with yesterday's value. For each company we find what it was worth before the move, add up and compare the two totals. Using today's weights is a common mistake, and a small one over a day. Over ten years it is enormous.
 
-[[lamina|The same chart on a projector, with two type sizes.]]
+We already have a title, and it is one that a bar chart cannot show: *most companies rose and the index fell*.
 
-The slide on the left uses the report's type. On paper it was easy to read, because paper is forty centimetres away. The one on the right can be read from the back row. Since everything in the function depends on `base`, it is enough to say where the chart will be used.
+## Step 3: sharing out a rectangle
 
-<<medidas>>
+This is the central piece. Shneiderman cut strips, first one way and then the other. It is easy to program and leaves boxes like threads. In 2000 Mark Bruls, Kees Huizing and Jarke van Wijk proposed the rule in the three hints, which looks for boxes that are nearly square.
 
-The numbers are a starting point. The real test is to project the slide and stand at the back of the room.
+<<cuadrar>>
 
-## A report that writes itself
+The result is the exercise on paper. Each row has the position, width and height of one box. Compare it with your drawing. The first two, with area 6, were stacked on the left and measure 3 by 2.
 
-It is the night before publication and a figure changes. The chart has to be redone, and so does the sentence in the second paragraph that mentions it, and the summary, and slide seven. Most errors in reports are born there, in a number that was copied by hand and went stale.
+The function `worst` measures how stretched the ugliest box in the row is. A square scores 1. A box of 10 by 1 scores 10. The rest of the code asks, before accepting one more box, whether that number goes down.
 
-The solution is never to copy. If the chart comes from the data, the sentence can too.
+Is it worth all this work? Look at the technology sector shared out both ways.
 
-<<parrafo>>
+<<tiras>>
 
-The function has more to do with writing than with programming. Someone had to think about which words fit when inflation is above the target, below it or exactly on it, and when it is worth saying "the highest since". Let us try it with a different figure and with the report from four months earlier.
+[[tiras|The same 32 companies in strips and in nearly square boxes.]]
 
-<<cambio>>
+In figure {f:tiras} both halves show the same thing. On the left the first five compare well and the rest is a window blind. On the right the names fit. There is a cost: the boxes no longer share a baseline. As we saw in [chapter 2](#how-the-eye-reads), the eye is poor at comparing areas. This chart will not tell you whether a company weighs 1.5% or 1.6%.
 
-The number changed and "above" became "below". With a sentence written by hand, the number gets corrected and the word stays.
+## Step 4: boxes inside boxes
 
-Do not write the whole report like this. It works for what repeats every month. The interpretation, the *why* and the *what it means*, is written by a person, and afresh each time.
+With the function written, the three levels come from one trick. We share the screen among the sectors. Then we take each sector's box and share it among its industries, with the same function. And once more, for the companies.
 
-### The document {-}
+<<anidar>>
 
-[Quarto](https://quarto.org) is a free program that combines text and code and produces a PDF, a Word file or a web page. The file is plain text. The paragraph above would look like this:
+`nest` calls itself with one level fewer each time. It stops when there are no levels left. Before going down, it sets aside a strip at the top for the name: 22 points for the sector and 14 for the industry, as in the original.
 
-<pre class="sourceCode"><code>---
-title: "Monthly price report"
-format: pdf
----
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-from report import cpi, paragraph, line_chart, check
-assert check(cpi, "2026-11-01") == "Data are up to date"
-&#96;&#96;&#96;
-&#8203;
-&#96;{python} paragraph(cpi)&#96;
-&#8203;
-&#96;&#96;&#96;{python}
-&#35;| echo: false
-line_chart()
-&#96;&#96;&#96;</code></pre>
+That strip has an effect worth knowing. It takes area away from the companies, and more from those in small industries. This is why a box in Materials measures about 20% less than one in Technology with the same weight. That is the price of the names. It is why each box carries its number in writing, and size is left as a first impression.
 
-Here `report.py` would be a file of yours with the functions from this chapter. In R you write the same, changing `{python}` to `{r}`. When the new figure arrives you build the document again and everything changes together. This book is made with the same idea: no result you see below a block of code was copied by hand.
+## Step 5: colour
 
-### Make it stop when something is wrong {-}
+Green rises and red falls. What remains is how strong. The colour starts dark, almost like the background, and reaches full strength at a cap that depends on the horizon. For one day the cap is 3%. For ten years, 300%.
 
-Automation has a danger. A report that builds itself also builds itself from bad data. That is why a check comes before the first chart.
+<<color>>
 
-<<revisar>>
+Without a cap, a single company rising 40% in a day would leave all the others the same shade. With the cap, everything beyond 3% looks the same, and the footnote has to say so.
 
-The first line is the real series. The second is a copy damaged on purpose, with a month missing, 48% inflation and the wrong cut-off date. A spreadsheet would have drawn it without complaint. This function stops it and says why. The cut-off date looks like a detail, and it is the one that catches the most common error, publishing the December report with November data.
+Red and green are the worst possible pair for those who cannot tell them apart, about one man in twelve. We keep them here because they are the custom of the trade and because the map does not rely on them alone. Every box with room carries its return in writing, **with its sign**. In the exercises you will swap them for blue and orange.
 
-## What you cannot show
+## Step 6: making the letters fit
 
-People who work at a central bank, a regulator or a statistics office see data on firms and people by name. They may publish totals and never individual cases. It sounds easy: add up sales by sector and that is it.
+A fixed letter size does not work. If it is large, it spills out of the small boxes. If it is small, TEC1 looks like an ant in a stadium. The rule is that the letters grow with the box up to a maximum, and disappear when they could no longer be read.
 
-::: {.aviso}
-**The thirty firms in this section are invented.** It is the only way to show a confidentiality error without committing one.
-:::
+<<letra>>
 
-[[secreto|Sales by sector, before and after grouping.]]
+The first case reaches the maximum. The second does not fit and returns zero, which means *no name*. Leaving boxes silent is not a flaw. Anyone looking for a small company will look for it in the interactive version, and on paper an illegible name is only dirt.
 
-The upper chart names nobody and gives several firms away. There are two ports. The manager of one knows its own sales, 172, subtracts them from the total of 412 and gets the competitor's, 240, with no error at all. In energy there are three firms, which looks better. But one is huge. The second subtracts its own 61 and reaches 948, when the true figure is 910. It is off by 4%.
+## The chart, step by step
 
-So counting firms is not enough. You have to put yourself in the place of the second largest and ask how close it could get.
+The drawing function goes through the boxes. It gives each one its colour, its name and its number, if they fit. The ink is light on dark shades and black on light ones, the idea from [chapter 12](#histogram-of-years).
 
-<<secreto>>
+<<dibujar>>
 
-The error column says by what percentage that competitor would miss. Here we ask for two things before publishing, at least four firms and an error of 20% or more. These thresholds are examples. Each office sets its own, and many do not disclose them. Statistics offices call these tests the *frequency rule* and the *p% rule*.
+<<pasos>>
 
-What if we delete the two orange bars? Do the subtraction. If the total for the economy, 4,264, was published anywhere, someone can take away the four visible sectors and get the sum of the two hidden ones. With a single sector deleted they would have the exact figure. **A hidden number that can be calculated is not hidden.**
+[[pasos|The four layers of the map.]]
 
-The cleanest way out is to group.
+The first three panels of figure {f:pasos} are the same function applied three times. The fourth adds the colour. If something goes wrong in your version, draw the layers separately and you will see which one broke.
 
-<<agrupar>>
+## All together
 
-<<barras>>
+First the map of weights, with one colour per sector. It is the one that explains how the market is made.
 
-Some detail was lost, and now it can be published. The new group has five firms, and the second largest would be off by almost 30%. The note should say that two sectors go together and why. Readers understand, and nobody thinks something was hidden for convenience.
+<<peso>>
 
-The same care applies to maps with one dot per firm, averages of small groups and charts where an extreme case can be seen. It also applies to files: a chart pasted into a presentation sometimes carries the whole spreadsheet inside.
+[[peso|How much each company weighs, with one colour per sector.]]
 
-## Having permission
+Here the colour only separates sectors, which is why there can be eleven. Nobody has to go back and forth to a legend, because the name is written above each group.
 
-Being able to download a dataset does not mean you can publish it again. While preparing this book we met three different situations.
+Now the same boxes, in the same place, with the return of the day.
 
-- Chile's National Statistics Institute allows its data to be reused if it is cited and if anything derived from them is shared under the same licence. They are included.
-- The Central Bank of Chile requires permission to distribute its material. We did not need it to teach a method, and so the rate in [chapter 4](#setting-up-the-workshop) and the projections in [chapter 10](#inflation-fan) are invented.
-- Data from the EIA, part of the US government, are in the public domain. We cite them anyway, because the citation is for the reader and not for the lawyer.
+<<final>>
 
-When there is no permission, one path remains, the one we used in chapters 4, 10, 12, 13 and 14: simulate data with the same shape and say so in the figure itself. It works for teaching a method. It does not work for claiming anything about the world.
+[[final|The one-day return of each company.]]
 
-## Before you publish
+Figure {f:final} shows what we calculated in step 2. There are more green boxes than red ones and even so the map looks red, because the red is in the large ones. The reader sees the contradiction and its explanation in the same place. Bars with the average by sector would have shown one of the two.
 
-- [ ] Can someone else redo everything with what I hand over?
-- [ ] Does every number in the text come from code?
-- [ ] Does the report stop if the data arrive incomplete or late?
-- [ ] Is the cut-off date in plain view?
-- [ ] Can it be read from the back of the room, if it is a slide?
-- [ ] Could anyone work out a firm's or a person's figure by subtracting?
-- [ ] Do I have permission to publish every dataset, and did I cite them all?
-- [ ] Has someone who did not make it read it?
+Keeping the boxes still between one map and the next is a decision. If we sorted them by return, every day would be a new map to learn all over again.
 
-The last one is the cheapest, and it finds the most errors. What remains is to use all of this together and without a guide. In the next chapter, the report is yours.
+## Your turn to touch it
+
+The original lets you change the horizon, search for a company and zoom into a sector. So does this one. Go through the five horizons without taking your eyes off TEC1. Then tap the name of a sector to go inside.
+
+<div class="mapa-vivo"></div>
+
+## The green map
+
+On paper you must choose one horizon, or show them all in small.
+
+<<horizontes>>
+
+[[horizontes|The same companies over four horizons.]]
+
+In figure {f:horizontes} the map turns greener the further back it starts. Over one year 77% of the companies rise, and over ten, 94%. It can be read as a lesson in patience: those who wait, win. That reading is false, and the chart invites it.
+
+**The map shows the companies that are here today.** Those that went bankrupt, shrank or left the index during these ten years have no box. The large ones are large precisely because they rose. If we took the picture from ten years ago and followed *those* companies, there would be much more red. This is called **survivorship bias**, and it appears in any chart that picks its characters at the end of the story.
+
+The one-day map does not have this problem, because hardly anybody goes bankrupt between yesterday and today. The longer the horizon, the larger the warning should be.
+
+## When not to use it
+
+A map like this fills the whole screen and answers questions about the whole: where the weight is, where the movement is, whether they coincide. To know which sector rose most, eleven sorted bars answer better and faster. Following one company over time calls for a line. And with fewer than thirty items a list almost always wins.
+
+## Your version
+
+Look for something with parts inside parts and also a change: your country's budget by ministry and programme, your household spending by type and shop, exports by sector and product. The area is this year's amount and the colour, how much it changed. Do the sum in step 2 first. If the total and the majority say different things, you have a title.
+
+## Before you hand it in
+
+- [ ] Do the areas add up to the total, with no box left out?
+- [ ] Do the boxes stay in place when the colour changes?
+- [ ] Does it say at what value the colour reaches full strength?
+- [ ] Is the sign written, for those who cannot tell red from green?
+- [ ] Do companies without data appear in grey, and is it explained?
+- [ ] Does the return of the total use the weights at the start and not at the end?
+- [ ] If the horizon is long, did I warn that only the survivors are there?
+
+With this the seven challenges come to an end. Seen from a distance, all seven were solved in the same way. None came out of a button. We asked a question, chose what to leave in the background, wrote a rule for what the program did not know how to do and checked the title with a sum. One last thing remains, which is getting the chart out of your computer. A chart made once is a picture. One that can be made again tomorrow, without errors and with permission, is published work.
 
 ## Exercises
 
-1. Apply `house_style` to three old charts of yours. Note what had to be fixed by hand in each. Does anything repeat, so that it should be in the function?
-2. Add to `paragraph` the case where inflation has risen for three months in a row. Which sentence fits?
-3. Write one more test for `check`, the one that would have caught an error you have already made.
-4. With the data in `firms.csv`:
-    a. Add transport to the group as well. How much does the error change? What is lost?
-    b. Raise the threshold from 20% to 35%. Which groupings still comply?
-5. Harder: suppose the total by sector is published and so is the total by region. How could someone combine the two tables to uncover a firm?
+1. Change the one-day cap from 3% to 1% and then to 10%.
+    a. How many companies are at full colour in each case?
+    b. Which of the three maps is the most frightening? Did any figure change?
+2. Replace green and red with blue and orange. What is lost for a reader from finance? Who gains?
+3. Draw the map with all the boxes the same size. What title would you write now?
+4. Calculate the ten-year return of the index in two ways, with today's weights and with those of ten years ago. Explain the difference in one sentence.
+5. Harder: write the version in strips and measure, with the function `worst`, how stretched the average box is under each method.
 
 ## Further reading
 
-The paper by Herndon, Ash and Pollin reads well without any macroeconomics and is the best defence there is of handing over your code. The guide by Australia's statistics office explains the confidentiality rules with short examples.
+The paper by Bruls, Huizing and van Wijk is ten pages long and draws the example of the seven boxes step by step. The Observable history shows the road from the hard disk to the stock market.
 
-- Australian Bureau of Statistics. [Treating aggregate data](https://www.abs.gov.au/about/data-services/data-confidentiality-guide/treating-aggregate-data).
-- BBC Visual and Data Journalism. [How the BBC Visual and Data Journalism team works with graphics in R](https://medium.com/bbc-visual-and-data-journalism/how-the-bbc-visual-and-data-journalism-team-works-with-graphics-in-r-ed0b35693535).
-- Herndon, T., Ash, M. and Pollin, R. (2014). [Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff](https://doi.org/10.1093/cje/bet075). *Cambridge Journal of Economics*, 38(2).
-- Wickham, H. (2010). [A Layered Grammar of Graphics](https://doi.org/10.1198/jcgs.2009.07098). *Journal of Computational and Graphical Statistics*, 19(1).
+- Bruls, M., Huizing, K. and van Wijk, J. J. (2000). [Squarified Treemaps](https://doi.org/10.1007/978-3-7091-6783-0_4). *Data Visualization 2000*. Springer.
+- Observable. [The history of treemaps](https://observablehq.com/blog/treemaps-history).
+- Wattenberg, M. [Map of the Market](https://bewitched.com/marketmap.html). The stock market map of 1998.
 
-**Data.** Inflation: INE. Oil: EIA. Firms: simulated for this book with [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py).
+**Data.** Simulated for this book with a fixed seed. The script that generates them is [simular.py](https://github.com/sebabecerra/graficos-para-economistas/blob/main/datos/simular.py). The companies do not exist.
 
-Full code: [ch17.R](code/ch17.R) and [ch17.py](code/ch17.py). Data: [cpi_chile.csv](data/cpi_chile.csv), [daily_prices.csv](data/daily_prices.csv) and [firms.csv](data/firms.csv).
+Full code: [ch17.R](code/ch17.R) and [ch17.py](code/ch17.py). Data: [market.csv](data/market.csv).

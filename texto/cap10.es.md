@@ -146,7 +146,7 @@ La línea del centro no se mueve en ningún momento, y aun así la conclusión p
 - [ ] ¿Están la fuente y la fecha del último dato?
 - [ ] ¿Se lee en blanco y negro?
 
-Aquí termina la segunda parte. Con lo que ya sabes se puede hacer bien casi todo lo que aparece en un informe económico. Quedan los otros, los gráficos que uno ve, admira y cree que no podría hacer: el petróleo que cruza un estrecho dibujado como un río, siglo y medio de bolsa en una sola figura, seiscientos fondos unidos por líneas. La tercera parte son seis desafíos con ese tipo de gráficos. El primero vuelve a un lugar conocido, el estrecho de Ormuz.
+Aquí termina la segunda parte. Con lo que ya sabes se puede hacer bien casi todo lo que aparece en un informe económico. Quedan los otros, los gráficos que uno ve, admira y cree que no podría hacer: el petróleo que cruza un estrecho dibujado como un río, siglo y medio de bolsa en una sola figura, seiscientos fondos unidos por líneas. La tercera parte son siete desafíos con ese tipo de gráficos. El primero vuelve a un lugar conocido, el estrecho de Ormuz.
 
 ## Ejercicios
 

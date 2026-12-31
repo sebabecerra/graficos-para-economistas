@@ -110,6 +110,68 @@ In the left-hand panel of figure {f:forward} the two curves almost cover each ot
 
 Nelson and Siegel miss each point by a little and in exchange tell a believable future. **To go through every point is to obey the error as well.** The lesson holds for any smooth line you draw over noisy data.
 
+## One more piece
+
+In 1994 Lars Svensson added a fourth piece, another hump with its own $\lambda$. It helps when the curve bends twice, and several central banks use it. The original terminal sets it at $\lambda_2 = 0.2$, very close to the start.
+
+<<svensson>>
+
+The typical error falls from 0.046 to 0.041. Is it better, then? With more pieces the error always falls, so that number cannot answer. We need a harder test: hide one maturity, fit with the other eight, and see how far off the model is at the one it did not see.
+
+<<prueba>>
+
+[[prueba|The error at the points each method saw and at the one it did not.]]
+
+In figure {f:prueba} the lines cross. The spline never misses what it already knows and is the worst when it has to guess. Svensson beats Nelson-Siegel on the points it saw and loses by a little on the ones it did not. These data were made with three pieces, and the fourth spends its time chasing noise. With other data the result may differ, and the test is the same.
+
+## A model with a memory
+
+So far each month is fitted on its own, as if the previous one did not exist. But if the curvature was −1.5 last month, it is odd for it to be 2 today. A jump like that is probably noise.
+
+The first step is to measure the memory. For each weight we ask how much of one month's value carries over to the next. It is another regression, of each month on the previous one.
+
+<<memoria>>
+
+The first group of numbers is the memory. The slope keeps 99% from one month to the next and the curvature 85%. The second is how much each weight moves by surprise in a month. The third is the noise in each maturity.
+
+With that we can build a **Kalman filter**. The name comes from Rudolf Kalman, who published it in 1960, and the idea is what any sensible person does with a piece of news. They expect something, look at the data, measure the surprise and correct their opinion only in part. They correct more if the data are reliable and less if they tend to be noisy.
+
+<<kalman>>
+
+The first four steps go forward, month by month. The fifth goes back, because what we learned in March helps us understand February. The result is the same three weights, only calmer.
+
+<<factores>>
+
+[[factores|The three weights, with one regression per month and with a memory.]]
+
+In figure {f:factores} the level and the slope barely change. The curvature, which was the most nervous one, used to move 0.54 points a month and now moves 0.41. We did not lose the big turns. We lost some of the trembling.
+
+## What about next year?
+
+Memory also works forwards. If we know how much each weight keeps from one month to the next, we repeat it twelve times and build the curve with the weights that come out. Doubt grows at every step, and we can keep track of it.
+
+<<proyeccion>>
+
+<<abanico>>
+
+[[abanico|Two rates and what the model expects from them.]]
+
+The central line in figure {f:abanico} is boring. It goes from 4.32 to 4.22%. The important part is the band, which runs from 2.59 to 5.85%. The ten-year rate has a narrower band, from 4.41 to 6.42%, because it depends almost entirely on the level. The one-month rate adds up the surprises in the level and those in the slope. Anyone who shows only the line is hiding what the model really knows, which is little. We saw this with inflation in [chapter 10](#inflation-fan).
+
+## The terminal
+
+We now have every piece of the original project: the model, the forward rate, the filter, the comparison between dates and the projection. All that is left is to put them together.
+
+<<terminal>>
+
+[[lado|On the left, the original terminal fed with this chapter's simulated data. On the right, the one this code produces.]]
+
+[[terminal|Today against a year ago, and what comes next.]]
+
+For figure {f:lado} to compare like with like, we loaded our 240 months into the terminal, gave them dates and projected one month at a time. We also had to write $\lambda$ differently. The terminal measures maturities in years, and 0.0609 per month is 0.7308 per year. **A parameter without its unit is half a piece of information.** With the wrong number the program gives no warning, and draws a smooth, false curve.
+
+In figure {f:terminal} both rows use the same scale. You can see that over a year short rates fell and long ones rose a little, and that the projection expects almost the same curve, slightly lower.
+
 ## Checking the title
 
 Before drawing the final chart we need to know what it says. We subtract the 1-month rate from the 10-year rate and count the months in a row in which the result is negative.
@@ -130,11 +192,13 @@ Do not expect to read an exact rate on the map. The panels above are there for t
 
 ## The film
 
-The original project also has an animation with every date. On paper it cannot be done, and on a screen it is useful for one very specific thing, which is to see *how* the curve flips. Move the control or play the film from month 176.
+The original project can be moved. You choose the date, the model and what to compare with, and there is an animation with every month. On paper we keep figure {f:terminal}. On a screen you can drive your own.
+
+The animation is useful for one very specific thing, which is to see *how* the curve flips. Play the film from month 176.
 
 <div class="curva-viva"></div>
 
-Notice which end moves more. The long maturity moves much less. The short one goes up and down as if the curve were a ruler held at its tip. The curve does not flip because long rates fall, but because short ones rise until they pass them. The faint lines are the previous twelve months.
+Notice which end moves more. The long maturity moves much less. The short one goes up and down as if the curve were a ruler held at its tip. The curve does not flip because long rates fall, but because short ones rise until they pass them. The faint lines are the previous twelve months. Then stop at 209, switch the model to spline and look only at the panel on the right.
 
 ## Does this announce a recession?
 
@@ -154,12 +218,15 @@ The United States Treasury publishes its curve every day, and its data are publi
 - [ ] Can the observed data be seen as well as the model's line?
 - [ ] Did I say which model it is and how wrong it is?
 - [ ] Did I look at the forward rate before trusting a smooth curve?
+- [ ] Did I test the model on data it had not seen?
+- [ ] If I projected, is the band visible and not just the line?
+- [ ] Does every parameter have its unit?
 - [ ] Does the map use a single hue, and can each highlighted date be found in it?
 - [ ] Does the title come from observed data, and can it be counted?
 - [ ] Did I avoid announcing a recession that the chart does not show?
 - [ ] Does it say that the data are simulated?
 
-With this the six challenges come to an end. Seen from a distance, all six were solved in the same way. None came out of a button. We asked a question, chose what to leave in the background, wrote a rule for what the program did not know how to do and checked the title with a calculation. The last thing remains, which is getting the chart out of your computer. A chart made once is an image. One that can be made again tomorrow, without errors and with permission, is published work.
+Until now time was in almost every challenge. The last one puts it aside. It is a whole stock market seen on a single day, with hundreds of companies that fit on one screen because each takes up exactly what it weighs.
 
 ## Exercises
 
@@ -171,16 +238,21 @@ With this the six challenges come to an end. Seen from a distance, all six were 
     a. Can the two episodes be seen?
     b. To whom would you show this chart, and to whom the one in the chapter?
 4. Change the vertical axis of the map to a logarithmic scale. Which maturities gain space, and which part of the story can be seen better?
-5. Harder: add Svensson's fourth piece, another hump with its own $\lambda$. How much does the error fall, and what happens to the forward rate?
+5. Try Svensson with other values of $\lambda_2$, from 0.01 to 0.5.
+    a. Does any of them beat Nelson-Siegel at the hidden point?
+    b. With 0.01, look at the four weights in month 240. Can they still be read as level and slope?
+6. Harder: project twelve months ahead from month 200 and compare with what happened. Did the 1-month rate stay inside the band? Repeat from other months and count how often it does.
 
 ## Further reading
 
-The article by Diebold and Li explains why the three pieces can be read as level, slope and curvature, and uses them for forecasting. The one by Alfaro, Becerra and Sagner applies the same model to Chile.
+The article by Diebold and Li explains why the three pieces can be read as level, slope and curvature, and uses them for forecasting. The one by Diebold, Rudebusch and Aruoba adds the Kalman filter. The one by Alfaro, Becerra and Sagner applies the same model to Chile.
 
 - Alfaro, R., Becerra, S. and Sagner, A. (2011). [Estimación de la estructura de tasas nominales de Chile: aplicación del modelo dinámico Nelson-Siegel](https://ideas.repec.org/a/chb/bcchec/v14y2011i3p57-74.html). *Economía Chilena*, 14(3), 57–74.
 - Diebold, F. X. and Li, C. (2006). [Forecasting the term structure of government bond yields](https://www.nber.org/papers/w10048). *Journal of Econometrics*, 130(2), 337–364.
+- Diebold, F. X., Rudebusch, G. D. and Aruoba, S. B. (2006). [The macroeconomy and the yield curve: a dynamic latent factor approach](https://www.nber.org/papers/w10616). *Journal of Econometrics*, 131(1-2), 309–338.
 - Estrella, A. and Mishkin, F. S. (1998). [Predicting U.S. Recessions: Financial Variables as Leading Indicators](https://doi.org/10.1162/003465398557320). *The Review of Economics and Statistics*, 80(1).
 - Nelson, C. R. and Siegel, A. F. (1987). [Parsimonious Modeling of Yield Curves](https://doi.org/10.1086/296409). *The Journal of Business*, 60(4).
+- Svensson, L. E. O. (1994). [Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994](https://www.nber.org/papers/w4871). NBER Working Paper 4871.
 
 **Sources for the story.** The fall of 14 August 2019: [PBS NewsHour](https://www.pbs.org/newshour/economy/dow-slumps-800-points-as-bond-yield-spooks-investors). Harvey's thesis: [NPR](https://www.npr.org/sections/money/2018/08/09/637226188/the-og-yield-curve-whisperer).
 
