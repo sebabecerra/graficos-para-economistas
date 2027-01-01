@@ -4,7 +4,7 @@
 
 [Un libro para aprender a hacer gráficos de economía que se entienden. Es para estudiantes, analistas en su primer trabajo y cualquiera que use datos y nunca tuvo un curso de esto. Se lee gratis en línea.]{.entrada}
 
-[Empezar a leer](#a-chart-is-an-argument){.boton} [Código y datos](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
+[Empezar a leer](#a-chart-is-an-argument){.boton} [Comprar en Amazon (Kindle, en inglés)](https://www.amazon.com/dp/B0HYP1YRC6){.boton .suave} [Código y datos](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
 
 Los economistas pasamos años aprendiendo a estimar y casi nada aprendiendo a mostrar. En la carrera se discute con cuidado si un coeficiente está bien identificado, y después el resultado se pega en una lámina con los colores que trae el programa. El problema aparece en el primer trabajo. Quien lee un informe, una noticia o una presentación no revisa la regresión: mira los gráficos, lee los títulos y decide. Si el gráfico no se entiende, el análisis que hay detrás no llega a existir para esa persona.
 

@@ -4,7 +4,7 @@
 
 [A book for learning to make economic charts that people understand. It is for students, analysts in their first job, and anyone who uses data and never had a course on this. Free to read online.]{.entrada}
 
-[Start reading](#a-chart-is-an-argument){.boton} [Code and data](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
+[Start reading](#a-chart-is-an-argument){.boton} [Buy on Amazon (Kindle)](https://www.amazon.com/dp/B0HYP1YRC6){.boton .suave} [Code and data](https://github.com/sebabecerra/graficos-para-economistas){.boton .suave}
 
 Economists spend years learning to estimate and almost no time learning to show. At university we argue carefully about whether a coefficient is well identified, and then paste the result into a slide in whatever colours the software gives us. The problem surfaces in the first job. People who read a report, a news story or a presentation do not check the regression. They look at the charts, read the titles and decide. If the chart cannot be understood, the analysis behind it might as well not exist.
 
